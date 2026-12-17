@@ -1,0 +1,6 @@
+numpy>=1.24
+sentencepiece>=0.1.99
+soundfile>=0.12
+scipy>=1.10
+# preinstalled on AX650 BSP images; wheel available from AXERA
+axengine>=0.1.3

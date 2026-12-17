@@ -1,0 +1,596 @@
++-----------------+------------------------------------+
+|   Model Name    |             OnnxModel              |
++-----------------+------------------------------------+
+|   Model Info    |     Op Set: 17 / IR Version: 8     |
++-----------------+------------------------------------+
+|     IN: wav     |      float32: (1, 1, 115200)       |
+|   OUT: latent   | float32: ('Transposelatent_dim_0', |
+|                 |    'Transposelatent_dim_0', 64)    |
++-----------------+------------------------------------+
+|       Add       |                 40                 |
+|      Cast       |                 30                 |
+|     Concat      |                 58                 |
+|    Constant     |                408                 |
+| ConstantOfShape |                 30                 |
+|      Conv       |                 30                 |
+|     Gather      |                 56                 |
+|    Identity     |                 28                 |
+|       Mul       |                 56                 |
+|       Pad       |                 30                 |
+|       Pow       |                 28                 |
+|   Reciprocal    |                 28                 |
+|     Reshape     |                116                 |
+|      Shape      |                 28                 |
+|       Sin       |                 28                 |
+|      Slice      |                 30                 |
+|    Transpose    |                 31                 |
+|    Unsqueeze    |                 56                 |
++-----------------+------------------------------------+
+|   Model Size    |             161.57 MB              |
++-----------------+------------------------------------+
+2026-12-17 19:21:52.158 | WARNING  | axnn.yamain.command.build:fill_default:247 - force onnxsim due to found op_type in {'Constant', 'ConstantOfShape'}
+2026-12-17 19:21:52.158 | WARNING  | axnn.yamain.command.build:fill_default:318 - apply default output processor configuration to ['latent']
+2026-12-17 19:21:52.169 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile_4p8/calib_packed/audio_vae_encode/wav.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work_4p8/audio_vae_encode/quant/dataset/wav]...
+2026-12-17 19:21:52.219 | WARNING  | axnn.yamain.command.load_model:optimize_onnx_model:900 - parse onnx with random data, because parse_input_samples is None or opt.input_tensor_infos is not None
+2026-12-17 19:21:52.722 | INFO     | axnn.frontend.parsers.onnx_parser:parse_onnx_model_proto:112 - onnxslim...
++-----------------+------------------------------------+----------------------------+
+|   Model Name    |             OnnxModel              |         OnnxModel          |
++-----------------+------------------------------------+----------------------------+
+|   Model Info    |     Op Set: 17 / IR Version: 8     | Op Set: 17 / IR Version: 8 |
++-----------------+------------------------------------+----------------------------+
+|     IN: wav     |      float32: (1, 1, 115200)       |  float32: (1, 1, 115200)   |
+|   OUT: latent   | float32: ('Transposelatent_dim_0', |    float32: (1, 60, 64)    |
+|                 |    'Transposelatent_dim_0', 64)    |                            |
++-----------------+------------------------------------+----------------------------+
+|       Add       |                 40                 |             40             |
+|      Cast       |                 30                 |             0              |
+|     Concat      |                 58                 |             0              |
+|    Constant     |                408                 |             0              |
+| ConstantOfShape |                 30                 |             0              |
+|      Conv       |                 30                 |             30             |
+|     Gather      |                 56                 |             0              |
+|    Identity     |                 28                 |             0              |
+|       Mul       |                 56                 |             56             |
+|       Pad       |                 30                 |             0              |
+|       Pow       |                 28                 |             28             |
+|   Reciprocal    |                 28                 |             0              |
+|     Reshape     |                116                 |             0              |
+|      Shape      |                 28                 |             0              |
+|       Sin       |                 28                 |             28             |
+|      Slice      |                 30                 |             0              |
+|    Transpose    |                 31                 |             1              |
+|    Unsqueeze    |                 56                 |             0              |
++-----------------+------------------------------------+----------------------------+
+|   Model Size    |             161.57 MB              |         161.61 MB          |
++-----------------+------------------------------------+----------------------------+
+|  Elapsed Time   |                              1.41 s                             |
++-----------------+------------------------------------+----------------------------+
+Building onnx ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:30
+2026-12-17 19:22:29.931 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [latent], (1, 60, 64), float32 successfully!
+2026-12-17 19:22:30.258 | WARNING  | axnn.yamain.command.load_model:optimize_onnx_model:920 - modify input shape to {'wav': (1, 1, 115200)}
+2026-12-17 19:22:45.400 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [latent], (1, 60, 64), float32 successfully!
+2026-12-17 19:22:45.413 | INFO     | axnn.yamain.command.build:quant:867 - save optimized onnx to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work_4p8/audio_vae_encode/frontend/optimized.onnx]
+                               Quant Config Table                               
+┏━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━┳━━━━━┓
+┃       ┃              ┃ Dataset     ┃             ┃ Tensor       ┃      ┃     ┃
+┃ Input ┃ Shape        ┃ Directory   ┃ Data Format ┃ Format       ┃ Mean ┃ Std ┃
+┡━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━╇━━━━━┩
+│ wav   │ [1, 1,       │ /ai_data/A… │ Numpy       │              │ []   │ []  │
+│       │ 115200]      │             │             │              │      │     │
+└───────┴──────────────┴─────────────┴─────────────┴──────────────┴──────┴─────┘
+Quantization calibration will be executed on cpu
+                               Layer Config Table                               
+┏━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┓
+┃ Op Type   ┃ Layer Name                          ┃ Input Dtype ┃ Output Dtype ┃
+┡━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━━━┩
+│ Conv      │ /encoder/block/block.0/Conv         │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Snake     │ op_14:onnx.Snake                    │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Conv      │ /encoder/block/block.1/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Snake     │ op_15:onnx.Snake                    │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Conv      │ /encoder/block/block.1/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Add       │ /encoder/block/block.1/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Snake     │ op_16:onnx.Snake                    │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Conv      │ /encoder/block/block.1/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Snake     │ op_17:onnx.Snake                    │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Conv      │ /encoder/block/block.1/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Add       │ /encoder/block/block.1/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Snake     │ op_18:onnx.Snake                    │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Conv      │ /encoder/block/block.1/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Snake     │ op_19:onnx.Snake                    │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Conv      │ /encoder/block/block.1/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Add       │ /encoder/block/block.1/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Snake     │ op_20:onnx.Snake                    │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Conv      │ /encoder/block/block.1/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Snake     │ op_21:onnx.Snake                    │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Conv      │ /encoder/block/block.2/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Snake     │ op_22:onnx.Snake                    │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Conv      │ /encoder/block/block.2/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Add       │ /encoder/block/block.2/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Snake     │ op_23:onnx.Snake                    │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Conv      │ /encoder/block/block.2/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Snake     │ op_24:onnx.Snake                    │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Conv      │ /encoder/block/block.2/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Add       │ /encoder/block/block.2/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Snake     │ op_25:onnx.Snake                    │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Conv      │ /encoder/block/block.2/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Snake     │ op_26:onnx.Snake                    │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Conv      │ /encoder/block/block.2/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Add       │ /encoder/block/block.2/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Snake     │ op_27:onnx.Snake                    │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Conv      │ /encoder/block/block.2/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Snake     │ op_28:onnx.Snake                    │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Conv      │ /encoder/block/block.3/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Snake     │ op_1:onnx.Snake                     │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Conv      │ /encoder/block/block.3/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Add       │ /encoder/block/block.3/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Snake     │ op_2:onnx.Snake                     │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Conv      │ /encoder/block/block.3/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Snake     │ op_3:onnx.Snake                     │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Conv      │ /encoder/block/block.3/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Add       │ /encoder/block/block.3/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Snake     │ op_4:onnx.Snake                     │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Conv      │ /encoder/block/block.3/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Snake     │ op_5:onnx.Snake                     │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Conv      │ /encoder/block/block.3/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Add       │ /encoder/block/block.3/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Snake     │ op_6:onnx.Snake                     │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Conv      │ /encoder/block/block.3/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Snake     │ op_7:onnx.Snake                     │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Conv      │ /encoder/block/block.4/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Snake     │ op_8:onnx.Snake                     │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Conv      │ /encoder/block/block.4/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Add       │ /encoder/block/block.4/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Snake     │ op_9:onnx.Snake                     │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Conv      │ /encoder/block/block.4/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Snake     │ op_10:onnx.Snake                    │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Conv      │ /encoder/block/block.4/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Add       │ /encoder/block/block.4/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Snake     │ op_11:onnx.Snake                    │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Conv      │ /encoder/block/block.4/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Snake     │ op_12:onnx.Snake                    │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Conv      │ /encoder/block/block.4/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Add       │ /encoder/block/block.4/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Snake     │ op_13:onnx.Snake                    │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Conv      │ /encoder/block/block.4/block/block… │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Conv      │ /encoder/fc_mu/Conv                 │ U16         │ U16          │
+├───────────┼─────────────────────────────────────┼─────────────┼──────────────┤
+│ Transpose │ /Transpose                          │ U16         │ U16          │
+└───────────┴─────────────────────────────────────┴─────────────┴──────────────┘
+Enable Smooth Quant, this pass is used for outlier activation.
+Transformer optimize level: 0
+Statistics Inf tensor:   0%|          | 0/1 [00:00<?, ?it/s]Statistics Inf tensor: 100%|██████████| 1/1 [00:02<00:00,  2.63s/it]Statistics Inf tensor: 100%|██████████| 1/1 [00:02<00:00,  2.63s/it]
+Analysing Smooth Quantization Error(Phrase 1):   0%|          | 0/13 [00:00<?, ?it/s]Analysing Smooth Quantization Error(Phrase 1):   8%|▊         | 1/13 [00:02<00:24,  2.02s/it]Analysing Smooth Quantization Error(Phrase 1):  15%|█▌        | 2/13 [00:03<00:20,  1.91s/it]Analysing Smooth Quantization Error(Phrase 1):  23%|██▎       | 3/13 [00:05<00:19,  1.94s/it]Analysing Smooth Quantization Error(Phrase 1):  31%|███       | 4/13 [00:07<00:17,  1.91s/it]Analysing Smooth Quantization Error(Phrase 1):  38%|███▊      | 5/13 [00:09<00:14,  1.87s/it]Analysing Smooth Quantization Error(Phrase 1):  46%|████▌     | 6/13 [00:11<00:12,  1.83s/it]Analysing Smooth Quantization Error(Phrase 1):  54%|█████▍    | 7/13 [00:13<00:10,  1.83s/it]Analysing Smooth Quantization Error(Phrase 1):  62%|██████▏   | 8/13 [00:14<00:09,  1.84s/it]Analysing Smooth Quantization Error(Phrase 1):  69%|██████▉   | 9/13 [00:16<00:07,  1.83s/it]Analysing Smooth Quantization Error(Phrase 1):  77%|███████▋  | 10/13 [00:18<00:05,  1.88s/it]Analysing Smooth Quantization Error(Phrase 1):  85%|████████▍ | 11/13 [00:20<00:03,  1.84s/it]Analysing Smooth Quantization Error(Phrase 1):  92%|█████████▏| 12/13 [00:22<00:01,  1.83s/it]Analysing Smooth Quantization Error(Phrase 1): 100%|██████████| 13/13 [00:24<00:00,  1.84s/it]Analysing Smooth Quantization Error(Phrase 1): 100%|██████████| 13/13 [00:24<00:00,  1.86s/it]
+Get Outlier Progress:   0%|          | 0/13 [00:00<?, ?it/s]Get Outlier Progress:   8%|▊         | 1/13 [00:02<00:33,  2.76s/it]Get Outlier Progress:  15%|█▌        | 2/13 [00:05<00:31,  2.84s/it]Get Outlier Progress:  23%|██▎       | 3/13 [00:08<00:28,  2.82s/it]Get Outlier Progress:  31%|███       | 4/13 [00:11<00:25,  2.79s/it]Get Outlier Progress:  38%|███▊      | 5/13 [00:14<00:22,  2.81s/it]Get Outlier Progress:  46%|████▌     | 6/13 [00:16<00:19,  2.76s/it]Get Outlier Progress:  54%|█████▍    | 7/13 [00:19<00:16,  2.76s/it]Get Outlier Progress:  62%|██████▏   | 8/13 [00:22<00:13,  2.79s/it]Get Outlier Progress:  69%|██████▉   | 9/13 [00:25<00:11,  2.78s/it]Get Outlier Progress:  77%|███████▋  | 10/13 [00:27<00:08,  2.74s/it]Get Outlier Progress:  85%|████████▍ | 11/13 [00:30<00:05,  2.75s/it]Get Outlier Progress:  92%|█████████▏| 12/13 [00:33<00:02,  2.76s/it]Get Outlier Progress: 100%|██████████| 13/13 [00:36<00:00,  2.76s/it]Get Outlier Progress: 100%|██████████| 13/13 [00:36<00:00,  2.77s/it]
+[Info][smooth quant] op conatains outlier: /encoder/block/block.1/block/block.0/block/block.1/Conv ratio(max/mean): 5.8337867809942585
+[Info][smooth quant] op conatains outlier: /encoder/block/block.1/block/block.0/block/block.3/Conv ratio(max/mean): 7.141624819251198
+[Info][smooth quant] op conatains outlier: /encoder/block/block.1/block/block.1/block/block.1/Conv ratio(max/mean): 13.676303956255236
+[Info][smooth quant] op conatains outlier: /encoder/block/block.1/block/block.1/block/block.3/Conv ratio(max/mean): 6.5532337892719
+[Info][smooth quant] op conatains outlier: /encoder/block/block.1/block/block.2/block/block.1/Conv ratio(max/mean): 8.267968416955757
+[Info][smooth quant] op conatains outlier: /encoder/block/block.1/block/block.2/block/block.3/Conv ratio(max/mean): 9.372137559980292
+[Info][smooth quant] op conatains outlier: /encoder/block/block.1/block/block.4/Conv ratio(max/mean): 19.63440083993835
+[Info][smooth quant] op conatains outlier: /encoder/block/block.2/block/block.0/block/block.1/Conv ratio(max/mean): 19.051248257811363
+[Info][smooth quant] op conatains outlier: /encoder/block/block.2/block/block.0/block/block.3/Conv ratio(max/mean): 13.476551731136617
+[Info][smooth quant] op conatains outlier: /encoder/block/block.2/block/block.1/block/block.1/Conv ratio(max/mean): 18.548112227116487
+[Info][smooth quant] op conatains outlier: /encoder/block/block.2/block/block.1/block/block.3/Conv ratio(max/mean): 12.550230828715542
+[Info][smooth quant] op conatains outlier: /encoder/block/block.2/block/block.2/block/block.1/Conv ratio(max/mean): 16.905050646088387
+[Info][smooth quant] op conatains outlier: /encoder/block/block.2/block/block.2/block/block.3/Conv ratio(max/mean): 11.987620841768235
+[Info][smooth quant] op conatains outlier: /encoder/block/block.2/block/block.4/Conv ratio(max/mean): 23.771361124594907
+[Info][smooth quant] op conatains outlier: /encoder/block/block.3/block/block.0/block/block.1/Conv ratio(max/mean): 26.77582725368375
+[Info][smooth quant] op conatains outlier: /encoder/block/block.3/block/block.0/block/block.3/Conv ratio(max/mean): 16.180601356418883
+[Info][smooth quant] op conatains outlier: /encoder/block/block.3/block/block.1/block/block.1/Conv ratio(max/mean): 39.676672899854694
+[Info][smooth quant] op conatains outlier: /encoder/block/block.3/block/block.1/block/block.3/Conv ratio(max/mean): 19.56831884389799
+[Info][smooth quant] op conatains outlier: /encoder/block/block.3/block/block.2/block/block.1/Conv ratio(max/mean): 46.72306380743187
+[Info][smooth quant] op conatains outlier: /encoder/block/block.3/block/block.2/block/block.3/Conv ratio(max/mean): 25.083940417323582
+[Info][smooth quant] op conatains outlier: /encoder/block/block.3/block/block.4/Conv ratio(max/mean): 6.572704437353866
+[Info][smooth quant] op conatains outlier: /encoder/block/block.4/block/block.0/block/block.1/Conv ratio(max/mean): 10.828181935816724
+[Info][smooth quant] op conatains outlier: /encoder/block/block.4/block/block.0/block/block.3/Conv ratio(max/mean): 8.44432604656805
+[Info][smooth quant] op conatains outlier: /encoder/block/block.4/block/block.1/block/block.1/Conv ratio(max/mean): 7.000688134392947
+[Info][smooth quant] op conatains outlier: /encoder/block/block.4/block/block.1/block/block.3/Conv ratio(max/mean): 5.6947876697610615
+[Info][smooth quant] op conatains outlier: /encoder/block/block.4/block/block.2/block/block.1/Conv ratio(max/mean): 10.225403711892191
+[Info][smooth quant] op conatains outlier: /encoder/block/block.4/block/block.4/Conv ratio(max/mean): 10.724288442059146
+[Info][smooth quant] set do smoothquant op names /encoder/block/block.4/block/block.4/Conv
+Analysing Smooth Quantization Error(Phrase 2):   0%|          | 0/13 [00:00<?, ?it/s]Analysing Smooth Quantization Error(Phrase 2):   8%|▊         | 1/13 [00:01<00:22,  1.84s/it]Analysing Smooth Quantization Error(Phrase 2):  15%|█▌        | 2/13 [00:03<00:19,  1.80s/it]Analysing Smooth Quantization Error(Phrase 2):  23%|██▎       | 3/13 [00:05<00:18,  1.81s/it]Analysing Smooth Quantization Error(Phrase 2):  31%|███       | 4/13 [00:07<00:16,  1.82s/it]Analysing Smooth Quantization Error(Phrase 2):  38%|███▊      | 5/13 [00:09<00:14,  1.85s/it]Analysing Smooth Quantization Error(Phrase 2):  46%|████▌     | 6/13 [00:10<00:12,  1.83s/it]Analysing Smooth Quantization Error(Phrase 2):  54%|█████▍    | 7/13 [00:12<00:11,  1.84s/it]Analysing Smooth Quantization Error(Phrase 2):  62%|██████▏   | 8/13 [00:14<00:09,  1.81s/it]Analysing Smooth Quantization Error(Phrase 2):  69%|██████▉   | 9/13 [00:16<00:07,  1.80s/it]Analysing Smooth Quantization Error(Phrase 2):  77%|███████▋  | 10/13 [00:18<00:05,  1.79s/it]Analysing Smooth Quantization Error(Phrase 2):  85%|████████▍ | 11/13 [00:19<00:03,  1.81s/it]Analysing Smooth Quantization Error(Phrase 2):  92%|█████████▏| 12/13 [00:21<00:01,  1.83s/it]Analysing Smooth Quantization Error(Phrase 2): 100%|██████████| 13/13 [00:23<00:00,  1.84s/it]Analysing Smooth Quantization Error(Phrase 2): 100%|██████████| 13/13 [00:23<00:00,  1.82s/it]
+[19:24:22] AX Set Float Op Table Pass Running ...         
+[19:24:22] AX Outlier Recode Pass Running ...             
+Get Outlier Progress:   0%|          | 0/13 [00:00<?, ?it/s]Get Outlier Progress:   8%|▊         | 1/13 [00:02<00:34,  2.86s/it]Get Outlier Progress:  15%|█▌        | 2/13 [00:05<00:31,  2.84s/it]Get Outlier Progress:  23%|██▎       | 3/13 [00:08<00:28,  2.85s/it]Get Outlier Progress:  31%|███       | 4/13 [00:11<00:25,  2.85s/it]Get Outlier Progress:  38%|███▊      | 5/13 [00:14<00:22,  2.85s/it]Get Outlier Progress:  46%|████▌     | 6/13 [00:17<00:20,  2.87s/it]Get Outlier Progress:  54%|█████▍    | 7/13 [00:19<00:16,  2.83s/it]Get Outlier Progress:  62%|██████▏   | 8/13 [00:22<00:14,  2.81s/it]Get Outlier Progress:  69%|██████▉   | 9/13 [00:25<00:11,  2.81s/it]Get Outlier Progress:  77%|███████▋  | 10/13 [00:28<00:08,  2.80s/it]Get Outlier Progress:  85%|████████▍ | 11/13 [00:31<00:05,  2.81s/it]Get Outlier Progress:  92%|█████████▏| 12/13 [00:33<00:02,  2.82s/it]Get Outlier Progress: 100%|██████████| 13/13 [00:36<00:00,  2.85s/it]Get Outlier Progress: 100%|██████████| 13/13 [00:36<00:00,  2.83s/it]
+
+
+    Ratio of outliers in tensor【 level=Log(Max_Pertensor/Max_Perchannel) 】    
+┏━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━┓
+┃            ┃ Sparse     ┃            ┃            ┃            ┃             ┃
+┃            ┃ channel    ┃ level>=3   ┃ level>=4   ┃ level>=5   ┃ level>=6    ┃
+┃ Op outputs ┃ ratio      ┃ ratio      ┃ ratio      ┃ ratio      ┃ ratio       ┃
+┡━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━┩
+│ /encoder/… │ 0.0        │ 0.5652173… │ 0.1086956… │ 0.0108695… │ 0.0         │
+├────────────┼────────────┼────────────┼────────────┼────────────┼─────────────┤
+│ /encoder/… │ 0.0        │ 0.1739130… │ 0.0217391… │ 0.0        │ 0.0         │
+├────────────┼────────────┼────────────┼────────────┼────────────┼─────────────┤
+│ /encoder/… │ 0.0        │ 0.3478260… │ 0.0217391… │ 0.0        │ 0.0         │
+├────────────┼────────────┼────────────┼────────────┼────────────┼─────────────┤
+│ /encoder/… │ 0.0        │ 0.8206521… │ 0.6032608… │ 0.1032608… │ 0.0         │
+├────────────┼────────────┼────────────┼────────────┼────────────┼─────────────┤
+│ /encoder/… │ 0.0        │ 0.8043478… │ 0.6956521… │ 0.1413043… │ 0.01630434… │
+├────────────┼────────────┼────────────┼────────────┼────────────┼─────────────┤
+│ /encoder/… │ 0.0        │ 0.7445651… │ 0.4565217… │ 0.0597826… │ 0.0         │
+├────────────┼────────────┼────────────┼────────────┼────────────┼─────────────┤
+│ /encoder/… │ 0.0        │ 0.8043478… │ 0.6902173… │ 0.3532608… │ 0.00543478… │
+├────────────┼────────────┼────────────┼────────────┼────────────┼─────────────┤
+│ /encoder/… │ 0.0        │ 0.7010869… │ 0.3641304… │ 0.0326086… │ 0.0         │
+├────────────┼────────────┼────────────┼────────────┼────────────┼─────────────┤
+│ /encoder/… │ 0.0        │ 0.7826086… │ 0.6141304… │ 0.1684782… │ 0.0         │
+├────────────┼────────────┼────────────┼────────────┼────────────┼─────────────┤
+│ /encoder/… │ 0.0        │ 0.5978260… │ 0.1847826… │ 0.0        │ 0.0         │
+├────────────┼────────────┼────────────┼────────────┼────────────┼─────────────┤
+│ /encoder/… │ 0.0        │ 0.8532608… │ 0.7445651… │ 0.3777174… │ 0.00815217… │
+├────────────┼────────────┼────────────┼────────────┼────────────┼─────────────┤
+│ /encoder/… │ 0.0        │ 0.8668478… │ 0.7853260… │ 0.4755434… │ 0.07336956… │
+├────────────┼────────────┼────────────┼────────────┼────────────┼─────────────┤
+│ /encoder/… │ 0.0        │ 0.7989130… │ 0.4130434… │ 0.0135869… │ 0.0         │
+├────────────┼────────────┼────────────┼────────────┼────────────┼─────────────┤
+│ /encoder/… │ 0.0        │ 0.9239130… │ 0.8478260… │ 0.7119565… │ 0.22554348… │
+├────────────┼────────────┼────────────┼────────────┼────────────┼─────────────┤
+│ /encoder/… │ 0.0        │ 0.8695651… │ 0.4646739… │ 0.0244565… │ 0.0         │
+├────────────┼────────────┼────────────┼────────────┼────────────┼─────────────┤
+│ /encoder/… │ 0.0        │ 0.9510869… │ 0.8777173… │ 0.7391304… │ 0.27173912… │
+├────────────┼────────────┼────────────┼────────────┼────────────┼─────────────┤
+│ /encoder/… │ 0.0        │ 0.9347826… │ 0.6875     │ 0.0733695… │ 0.0         │
+├────────────┼────────────┼────────────┼────────────┼────────────┼─────────────┤
+│ /encoder/… │ 0.0        │ 0.0584239… │ 0.0        │ 0.0        │ 0.0         │
+├────────────┼────────────┼────────────┼────────────┼────────────┼─────────────┤
+│ /encoder/… │ 0.0        │ 0.4375     │ 0.0326086… │ 0.0027173… │ 0.0         │
+├────────────┼────────────┼────────────┼────────────┼────────────┼─────────────┤
+│ /encoder/… │ 0.0        │ 0.2839674… │ 0.0067934… │ 0.0        │ 0.0         │
+├────────────┼────────────┼────────────┼────────────┼────────────┼─────────────┤
+│ /encoder/… │ 0.0        │ 0.09375    │ 0.0027173… │ 0.0        │ 0.0         │
+├────────────┼────────────┼────────────┼────────────┼────────────┼─────────────┤
+│ /encoder/… │ 0.0        │ 0.0570652… │ 0.0013586… │ 0.0        │ 0.0         │
+├────────────┼────────────┼────────────┼────────────┼────────────┼─────────────┤
+│ /encoder/… │ 0.0        │ 0.4266304… │ 0.0489130… │ 0.0027173… │ 0.0         │
+└────────────┴────────────┴────────────┴────────────┴────────────┴─────────────┘
+[19:24:59] AX Set MixPrecision Pass Running ...           
+[19:24:59] AX Set LN Quant dtype Quant Pass Running ...   
+[19:24:59] AX Refine Operation Config Pass Running ...    
+[19:24:59] AX Tanh Operation Format Pass Running ...      
+[19:24:59] AX Confused Op Refine Pass Running ...         
+[19:25:00] AX Quantization Fusion Pass Running ...        
+[19:25:00] AX Quantization Simplify Pass Running ...      
+[19:25:00] AX Parameter Quantization Pass Running ...     
+[19:25:03] AX Runtime Calibration Pass Running ...        
+Calibration Progress(Phase 1):   0%|          | 0/13 [00:00<?, ?it/s]Calibration Progress(Phase 1):   8%|▊         | 1/13 [00:04<00:56,  4.69s/it]Calibration Progress(Phase 1):  15%|█▌        | 2/13 [00:09<00:51,  4.69s/it]Calibration Progress(Phase 1):  23%|██▎       | 3/13 [00:14<00:47,  4.71s/it]Calibration Progress(Phase 1):  31%|███       | 4/13 [00:18<00:42,  4.74s/it]Calibration Progress(Phase 1):  38%|███▊      | 5/13 [00:23<00:38,  4.75s/it]Calibration Progress(Phase 1):  46%|████▌     | 6/13 [00:28<00:33,  4.75s/it]Calibration Progress(Phase 1):  54%|█████▍    | 7/13 [00:33<00:28,  4.71s/it]Calibration Progress(Phase 1):  62%|██████▏   | 8/13 [00:37<00:23,  4.70s/it]Calibration Progress(Phase 1):  69%|██████▉   | 9/13 [00:42<00:18,  4.69s/it]Calibration Progress(Phase 1):  77%|███████▋  | 10/13 [00:47<00:14,  4.69s/it]Calibration Progress(Phase 1):  85%|████████▍ | 11/13 [00:51<00:09,  4.68s/it]Calibration Progress(Phase 1):  92%|█████████▏| 12/13 [00:56<00:04,  4.68s/it]Calibration Progress(Phase 1): 100%|██████████| 13/13 [01:01<00:00,  4.70s/it]Calibration Progress(Phase 1): 100%|██████████| 13/13 [01:01<00:00,  4.71s/it]
+[19:26:05] AX Quantization Alignment Pass Running ...     
+[19:26:05] AX Refine Int Parameter Pass Running ...       
+[19:26:06] AX Refine Scale Pass Running ...               
+[19:26:07] AX Passive Parameter Quantization Running ...  
+[19:26:07] AX Parameter Baking Pass Running ...           
+--------- Network Snapshot ---------
+Num of Op:                    [71]
+Num of Quantized Op:          [71]
+Num of Variable:              [160]
+Num of Quantized Var:         [160]
+------- Quantization Snapshot ------
+Num of Quant Config:          [242]
+BAKED:                        [30]
+OVERLAPPED:                   [83]
+ACTIVATED:                    [71]
+PASSIVE_BAKED:                [30]
+FP32:                         [28]
+Network Quantization Finished.
+Do quant optimization
+quant.axmodel export success: 
+	/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work_4p8/audio_vae_encode/quant/quant_axmodel.onnx
+	/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work_4p8/audio_vae_encode/quant/quant_axmodel.data
+===>export debug_data to folder: /ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work_4p8/audio_vae_encode/quant/debug/numpy/float
+===>export io data to folder: /ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work_4p8/audio_vae_encode/quant/debug/io
+Building native ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00
+                  Quant Precision Table【EndToEnd Reference】                   
+┏━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━┓
+┃         ┃          ┃ Output  ┃          ┃       ┃        ┃         ┃         ┃
+┃ Operat… ┃   Type   ┃ Tensor  ┃  Shape   ┃ DType ┃ QDType ┃ Cosin   ┃ MSE     ┃
+┡━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━╇━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━┩
+│ /encod… │ AxQuant… │ x       │ (1, 92,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
+│         │          │         │ 115200)  │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ op_14:… │ AxQuant… │ x.8     │ (1, 92,  │ FP32  │  U16   │ 0.99999 │ 0.00000 │
+│         │          │         │ 115200)  │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ x.12    │ (1, 92,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
+│         │          │         │ 115200)  │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ op_15:… │ AxQuant… │ x.20    │ (1, 92,  │ FP32  │  U16   │ 0.99997 │ 0.00000 │
+│         │          │         │ 115200)  │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ /encod… │ (1, 92,  │ FP32  │  U16   │ 0.99996 │ 0.00000 │
+│         │          │         │ 115200)  │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ x.24    │ (1, 92,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
+│         │          │         │ 115200)  │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ op_16:… │ AxQuant… │ x.32    │ (1, 92,  │ FP32  │  U16   │ 0.99998 │ 0.00000 │
+│         │          │         │ 115200)  │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ x.36    │ (1, 92,  │ FP32  │  U16   │ 0.99995 │ 0.00000 │
+│         │          │         │ 115200)  │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ op_17:… │ AxQuant… │ x.44    │ (1, 92,  │ FP32  │  U16   │ 0.99999 │ 0.00000 │
+│         │          │         │ 115200)  │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ /encod… │ (1, 92,  │ FP32  │  U16   │ 0.99997 │ 0.00000 │
+│         │          │         │ 115200)  │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ x.48    │ (1, 92,  │ FP32  │  U16   │ 0.99999 │ 0.00000 │
+│         │          │         │ 115200)  │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ op_18:… │ AxQuant… │ x.56    │ (1, 92,  │ FP32  │  U16   │ 0.99998 │ 0.00000 │
+│         │          │         │ 115200)  │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ x.60    │ (1, 92,  │ FP32  │  U16   │ 0.99996 │ 0.00000 │
+│         │          │         │ 115200)  │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ op_19:… │ AxQuant… │ x.68    │ (1, 92,  │ FP32  │  U16   │ 0.99996 │ 0.00001 │
+│         │          │         │ 115200)  │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ /encod… │ (1, 92,  │ FP32  │  U16   │ 0.99992 │ 0.00001 │
+│         │          │         │ 115200)  │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ x.72    │ (1, 92,  │ FP32  │  U16   │ 0.99994 │ 0.00002 │
+│         │          │         │ 115200)  │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ op_20:… │ AxQuant… │ x.80    │ (1, 92,  │ FP32  │  U16   │ 0.99986 │ 0.00003 │
+│         │          │         │ 115200)  │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ x.84    │ (1, 184, │ FP32  │  U16   │ 0.99995 │ 0.00004 │
+│         │          │         │  38400)  │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ op_21:… │ AxQuant… │ x.92    │ (1, 184, │ FP32  │  U16   │ 0.99992 │ 0.00009 │
+│         │          │         │  38400)  │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ x.96    │ (1, 184, │ FP32  │  U16   │ 0.99990 │ 0.00006 │
+│         │          │         │  38400)  │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ op_22:… │ AxQuant… │ x.104   │ (1, 184, │ FP32  │  U16   │ 0.99977 │ 0.00016 │
+│         │          │         │  38400)  │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ /encod… │ (1, 184, │ FP32  │  U16   │ 0.99987 │ 0.00010 │
+│         │          │         │  38400)  │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ x.108   │ (1, 184, │ FP32  │  U16   │ 0.99992 │ 0.00014 │
+│         │          │         │  38400)  │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ op_23:… │ AxQuant… │ x.116   │ (1, 184, │ FP32  │  U16   │ 0.99987 │ 0.00036 │
+│         │          │         │  38400)  │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ x.120   │ (1, 184, │ FP32  │  U16   │ 0.99988 │ 0.00013 │
+│         │          │         │  38400)  │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ op_24:… │ AxQuant… │ x.128   │ (1, 184, │ FP32  │  U16   │ 0.99982 │ 0.00026 │
+│         │          │         │  38400)  │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ /encod… │ (1, 184, │ FP32  │  U16   │ 0.99978 │ 0.00016 │
+│         │          │         │  38400)  │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ x.132   │ (1, 184, │ FP32  │  U16   │ 0.99986 │ 0.00030 │
+│         │          │         │  38400)  │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ op_25:… │ AxQuant… │ x.140   │ (1, 184, │ FP32  │  U16   │ 0.99977 │ 0.00063 │
+│         │          │         │  38400)  │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ x.144   │ (1, 184, │ FP32  │  U16   │ 0.99976 │ 0.00020 │
+│         │          │         │  38400)  │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ op_26:… │ AxQuant… │ x.152   │ (1, 184, │ FP32  │  U16   │ 0.99964 │ 0.00044 │
+│         │          │         │  38400)  │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ /encod… │ (1, 184, │ FP32  │  U16   │ 0.99972 │ 0.00024 │
+│         │          │         │  38400)  │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ x.156   │ (1, 184, │ FP32  │  U16   │ 0.99977 │ 0.00053 │
+│         │          │         │  38400)  │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ op_27:… │ AxQuant… │ x.164   │ (1, 184, │ FP32  │  U16   │ 0.99972 │ 0.00060 │
+│         │          │         │  38400)  │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ x.168   │ (1, 368, │ FP32  │  U16   │ 0.99971 │ 0.00029 │
+│         │          │         │  7680)   │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ op_28:… │ AxQuant… │ x.176   │ (1, 368, │ FP32  │  U16   │ 0.99962 │ 0.00042 │
+│         │          │         │  7680)   │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ x.180   │ (1, 368, │ FP32  │  U16   │ 0.99969 │ 0.00019 │
+│         │          │         │  7680)   │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ op_1:o… │ AxQuant… │ x.188   │ (1, 368, │ FP32  │  U16   │ 0.99963 │ 0.00023 │
+│         │          │         │  7680)   │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ /encod… │ (1, 368, │ FP32  │  U16   │ 0.99964 │ 0.00012 │
+│         │          │         │  7680)   │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ x.192   │ (1, 368, │ FP32  │  U16   │ 0.99969 │ 0.00041 │
+│         │          │         │  7680)   │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ op_2:o… │ AxQuant… │ x.200   │ (1, 368, │ FP32  │  U16   │ 0.99962 │ 0.00051 │
+│         │          │         │  7680)   │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ x.204   │ (1, 368, │ FP32  │  U16   │ 0.99957 │ 0.00018 │
+│         │          │         │  7680)   │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ op_3:o… │ AxQuant… │ x.212   │ (1, 368, │ FP32  │  U16   │ 0.99952 │ 0.00021 │
+│         │          │         │  7680)   │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ /encod… │ (1, 368, │ FP32  │  U16   │ 0.99963 │ 0.00006 │
+│         │          │         │  7680)   │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ x.216   │ (1, 368, │ FP32  │  U16   │ 0.99969 │ 0.00047 │
+│         │          │         │  7680)   │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ op_4:o… │ AxQuant… │ x.224   │ (1, 368, │ FP32  │  U16   │ 0.99961 │ 0.00052 │
+│         │          │         │  7680)   │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ x.228   │ (1, 368, │ FP32  │  U16   │ 0.99947 │ 0.00015 │
+│         │          │         │  7680)   │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ op_5:o… │ AxQuant… │ x.236   │ (1, 368, │ FP32  │  U16   │ 0.99940 │ 0.00017 │
+│         │          │         │  7680)   │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ /encod… │ (1, 368, │ FP32  │  U16   │ 0.99941 │ 0.00005 │
+│         │          │         │  7680)   │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ x.240   │ (1, 368, │ FP32  │  U16   │ 0.99966 │ 0.00052 │
+│         │          │         │  7680)   │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ op_6:o… │ AxQuant… │ x.248   │ (1, 368, │ FP32  │  U16   │ 0.99960 │ 0.00055 │
+│         │          │         │  7680)   │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ x.252   │ (1, 736, │ FP32  │  U16   │ 0.99979 │ 0.00014 │
+│         │          │         │   960)   │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ op_7:o… │ AxQuant… │ x.260   │ (1, 736, │ FP32  │  U16   │ 0.99976 │ 0.00013 │
+│         │          │         │   960)   │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ x.264   │ (1, 736, │ FP32  │  U16   │ 0.99964 │ 0.00007 │
+│         │          │         │   960)   │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ op_8:o… │ AxQuant… │ x.272   │ (1, 736, │ FP32  │  U16   │ 0.99951 │ 0.00010 │
+│         │          │         │   960)   │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ /encod… │ (1, 736, │ FP32  │  U16   │ 0.99973 │ 0.00005 │
+│         │          │         │   960)   │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ x.276   │ (1, 736, │ FP32  │  U16   │ 0.99976 │ 0.00019 │
+│         │          │         │   960)   │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ op_9:o… │ AxQuant… │ x.284   │ (1, 736, │ FP32  │  U16   │ 0.99969 │ 0.00017 │
+│         │          │         │   960)   │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ x.288   │ (1, 736, │ FP32  │  U16   │ 0.99948 │ 0.00008 │
+│         │          │         │   960)   │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ op_10:… │ AxQuant… │ x.296   │ (1, 736, │ FP32  │  U16   │ 0.99928 │ 0.00013 │
+│         │          │         │   960)   │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ /encod… │ (1, 736, │ FP32  │  U16   │ 0.99931 │ 0.00010 │
+│         │          │         │   960)   │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ x.300   │ (1, 736, │ FP32  │  U16   │ 0.99966 │ 0.00032 │
+│         │          │         │   960)   │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ op_11:… │ AxQuant… │ x.308   │ (1, 736, │ FP32  │  U16   │ 0.99944 │ 0.00033 │
+│         │          │         │   960)   │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ x.312   │ (1, 736, │ FP32  │  U16   │ 0.99911 │ 0.00014 │
+│         │          │         │   960)   │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ op_12:… │ AxQuant… │ x.320   │ (1, 736, │ FP32  │  U16   │ 0.99904 │ 0.00020 │
+│         │          │         │   960)   │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ /encod… │ (1, 736, │ FP32  │  U16   │ 0.99944 │ 0.00014 │
+│         │          │         │   960)   │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ x.324   │ (1, 736, │ FP32  │  U16   │ 0.99961 │ 0.00049 │
+│         │          │         │   960)   │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ op_13:… │ AxQuant… │ x.332   │ (1, 736, │ FP32  │  U16   │ 0.99932 │ 0.00051 │
+│         │          │         │   960)   │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ /encod… │   (1,    │ FP32  │  U16   │ 0.99965 │ 0.00001 │
+│         │          │         │  1472,   │       │        │         │         │
+│         │          │         │   60)    │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ /encod… │ AxQuant… │ /encod… │ (1, 64,  │ FP32  │  U16   │ 0.99982 │ 0.00315 │
+│         │          │         │   60)    │       │        │         │         │
+├─────────┼──────────┼─────────┼──────────┼───────┼────────┼─────────┼─────────┤
+│ latent… │ AxDequa… │ latent  │ (1, 60,  │ FP32  │  FP32  │ 0.99982 │ 0.00315 │
+│         │          │         │   64)    │       │        │         │         │
+└─────────┴──────────┴─────────┴──────────┴───────┴────────┴─────────┴─────────┘
+2026-12-17 19:26:38.650 | INFO     | axnn.yamain.command.precision_analysis:quant_precision_analysis:404 - save precision analysis table to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work_4p8/audio_vae_encode/quant/debug/precision_analysis_table.txt]
+2026-12-17 19:26:38.652 | INFO     | axnn.yamain.command.precision_analysis:quant_precision_analysis:412 - save precision analysis graph to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work_4p8/audio_vae_encode/quant/debug/precision_analysis.mmd]
+Building native ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00
+2026-12-17 19:26:38.771 | INFO     | axnn.yamain.command.build:compile_ptq_model:1169 - group 0 compiler transformation
+2026-12-17 19:26:38.772 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [latent]
+2026-12-17 19:26:38.774 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: wav, float32, (1, 1, 115200)
+2026-12-17 19:26:39.121 | INFO     | axnn.yamain.command.build:compile_ptq_model:1190 - group 0 QuantAxModel macs: 57,309,081,600
+2026-12-17 19:26:39.154 | INFO     | axnn.yamain.command.build:compile_ptq_model:1325 - subgraph [0], group: 0, type: GraphType.NPU
+2026-12-17 19:26:39.155 | INFO     | axnn.yamain.compiler.npu_backend_compiler:compile:207 - compile npu subgraph [0]
+tiling op...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73/73 0:03:31
+new_ddr_tensor = []
+build op serially...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3532/3532 0:10:12
+build op...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3612/3612 0:00:00
+add ddr swap...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 139287/139287 0:02:06
+calc input dependencies...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 162264/162264 0:01:01
+calc output dependencies...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 162264/162264 0:01:33
+assign eu heuristic   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 162264/162264 0:00:50
+assign eu onepass   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 162264/162264 0:00:18
+assign eu greedy   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 162264/162264 0:00:16
+2026-12-17 19:47:31.199 | INFO     | axnn.yasched.test_onepass:results2model_gen:3380 - clear job deps
+2026-12-17 19:47:31.199 | INFO     | axnn.yasched.test_onepass:results2model_gen:3381 - max_cycle = 218,388,900
+build jobs   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 162264/162264 0:03:34
+2026-12-17 19:52:03.314 | INFO     | axnn.yamain.compiler.npu_backend_compiler:compile:318 - assemble model [0] [subgraph_npu_0] b1
+2026-12-17 19:58:17.928 | INFO     | axnn.yamain.command.build:compile_ptq_model:1372 - fuse 1 subgraph(s)

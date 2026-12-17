@@ -1,0 +1,104 @@
+{
+  "input": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/export/onnx/hojo_dit_frame_cached_1.onnx",
+  "output_dir": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile",
+  "output_name": "hojo_dit_frame_cached_1.axmodel",
+  "work_dir": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_dit_frame_cached_1",
+  "model_type": "ONNX",
+  "target_hardware": "AX650",
+  "npu_mode": "NPU1",
+  "input_shapes": "noise:1x64;hidden:1x1024;previous:1x64;times:1x1024;delta:1x1024;strength:1x1024;step_condition:1x1024;modulation:4x1x6144",
+  "onnx_opt": {
+    "disable_onnx_optimization": false,
+    "enable_onnxsim": false,
+    "model_check": true
+  },
+  "quant": {
+    "calibration_method": "MinMax",
+    "input_configs": [
+      {
+        "tensor_name": "noise",
+        "calibration_dataset": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_dit_frame_cached_1/noise.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": 60,
+        "calibration_mean": [],
+        "calibration_std": []
+      },
+      {
+        "tensor_name": "hidden",
+        "calibration_dataset": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_dit_frame_cached_1/hidden.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": 60,
+        "calibration_mean": [],
+        "calibration_std": []
+      },
+      {
+        "tensor_name": "previous",
+        "calibration_dataset": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_dit_frame_cached_1/previous.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": 60,
+        "calibration_mean": [],
+        "calibration_std": []
+      },
+      {
+        "tensor_name": "times",
+        "calibration_dataset": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_dit_frame_cached_1/times.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": 60,
+        "calibration_mean": [],
+        "calibration_std": []
+      },
+      {
+        "tensor_name": "delta",
+        "calibration_dataset": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_dit_frame_cached_1/delta.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": 60,
+        "calibration_mean": [],
+        "calibration_std": []
+      },
+      {
+        "tensor_name": "strength",
+        "calibration_dataset": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_dit_frame_cached_1/strength.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": 60,
+        "calibration_mean": [],
+        "calibration_std": []
+      },
+      {
+        "tensor_name": "step_condition",
+        "calibration_dataset": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_dit_frame_cached_1/step_condition.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": 60,
+        "calibration_mean": [],
+        "calibration_std": []
+      },
+      {
+        "tensor_name": "modulation",
+        "calibration_dataset": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_dit_frame_cached_1/modulation.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": 60,
+        "calibration_mean": [],
+        "calibration_std": []
+      }
+    ],
+    "layer_configs": [
+      {
+        "start_tensor_names": [
+          "DEFAULT"
+        ],
+        "end_tensor_names": [
+          "DEFAULT"
+        ],
+        "data_type": "U16",
+        "weight_data_type": "S8",
+        "output_data_type": "U16"
+      }
+    ],
+    "highest_mix_precision": false,
+    "enable_smooth_quant": true,
+    "precision_analysis": true,
+    "precision_analysis_method": "EndToEnd"
+  },
+  "compiler": {
+    "check": 0
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "input": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/export/onnx/hojo_qwen_prefill_256.onnx",
+  "output_dir": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile",
+  "output_name": "hojo_qwen_prefill_256.axmodel",
+  "work_dir": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_prefill_256",
+  "model_type": "ONNX",
+  "target_hardware": "AX650",
+  "npu_mode": "NPU1",
+  "input_shapes": "inputs_embeds:1x256x1024",
+  "onnx_opt": {
+    "disable_onnx_optimization": false,
+    "enable_onnxsim": false,
+    "model_check": true
+  },
+  "quant": {
+    "calibration_method": "MinMax",
+    "input_configs": [
+      {
+        "tensor_name": "inputs_embeds",
+        "calibration_dataset": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_prefill_256/inputs_embeds.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": 13,
+        "calibration_mean": [],
+        "calibration_std": []
+      }
+    ],
+    "layer_configs": [
+      {
+        "start_tensor_names": [
+          "DEFAULT"
+        ],
+        "end_tensor_names": [
+          "DEFAULT"
+        ],
+        "data_type": "U16",
+        "weight_data_type": "S8",
+        "output_data_type": "U16"
+      }
+    ],
+    "highest_mix_precision": false,
+    "enable_smooth_quant": true,
+    "precision_analysis": true,
+    "precision_analysis_method": "EndToEnd",
+    "transformer_opt_level": 1
+  },
+  "compiler": {
+    "check": 0
+  }
+}

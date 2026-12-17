@@ -1,0 +1,8 @@
+Hojo-TTS-Light-V2.AXERA
+Copyright (c) 2026
+Licensed under the Apache License, Version 2.0.
+
+Upstream model weights / inference code: HojoAI/Hojo-TTS-Light (Apache-2.0).
+Architecture components adapted from CuteTTS (OPPO/Fudan) and X-Codec-2.0;
+their license notices are retained in the upstream repositories.
+Pulsar2 is a proprietary tool of AXERA Semiconductor.

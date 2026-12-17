@@ -1,0 +1,185 @@
+{
+  "input": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/export/onnx/hojo_qwen_decode_256.onnx",
+  "output_dir": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile",
+  "output_name": "hojo_qwen_decode_256.axmodel",
+  "work_dir": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_256",
+  "model_type": "ONNX",
+  "target_hardware": "AX650",
+  "npu_mode": "NPU1",
+  "input_shapes": "embed:1x1x1024;mask_add:1x1x1x257;cos:1x1x1x128;sin:1x1x1x128;past_k_0:1x4x256x128;past_v_0:1x4x256x128;past_k_1:1x4x256x128;past_v_1:1x4x256x128;past_k_2:1x4x256x128;past_v_2:1x4x256x128;past_k_3:1x4x256x128;past_v_3:1x4x256x128;past_k_4:1x4x256x128;past_v_4:1x4x256x128;past_k_5:1x4x256x128;past_v_5:1x4x256x128;past_k_6:1x4x256x128;past_v_6:1x4x256x128",
+  "onnx_opt": {
+    "disable_onnx_optimization": false,
+    "enable_onnxsim": false,
+    "model_check": true
+  },
+  "quant": {
+    "calibration_method": "MinMax",
+    "input_configs": [
+      {
+        "tensor_name": "embed",
+        "calibration_dataset": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_256/embed.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": 24,
+        "calibration_mean": [],
+        "calibration_std": []
+      },
+      {
+        "tensor_name": "mask_add",
+        "calibration_dataset": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_256/mask_add.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": 24,
+        "calibration_mean": [],
+        "calibration_std": []
+      },
+      {
+        "tensor_name": "cos",
+        "calibration_dataset": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_256/cos.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": 24,
+        "calibration_mean": [],
+        "calibration_std": []
+      },
+      {
+        "tensor_name": "sin",
+        "calibration_dataset": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_256/sin.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": 24,
+        "calibration_mean": [],
+        "calibration_std": []
+      },
+      {
+        "tensor_name": "past_k_0",
+        "calibration_dataset": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_256/past_k_0.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": 24,
+        "calibration_mean": [],
+        "calibration_std": []
+      },
+      {
+        "tensor_name": "past_v_0",
+        "calibration_dataset": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_256/past_v_0.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": 24,
+        "calibration_mean": [],
+        "calibration_std": []
+      },
+      {
+        "tensor_name": "past_k_1",
+        "calibration_dataset": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_256/past_k_1.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": 24,
+        "calibration_mean": [],
+        "calibration_std": []
+      },
+      {
+        "tensor_name": "past_v_1",
+        "calibration_dataset": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_256/past_v_1.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": 24,
+        "calibration_mean": [],
+        "calibration_std": []
+      },
+      {
+        "tensor_name": "past_k_2",
+        "calibration_dataset": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_256/past_k_2.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": 24,
+        "calibration_mean": [],
+        "calibration_std": []
+      },
+      {
+        "tensor_name": "past_v_2",
+        "calibration_dataset": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_256/past_v_2.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": 24,
+        "calibration_mean": [],
+        "calibration_std": []
+      },
+      {
+        "tensor_name": "past_k_3",
+        "calibration_dataset": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_256/past_k_3.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": 24,
+        "calibration_mean": [],
+        "calibration_std": []
+      },
+      {
+        "tensor_name": "past_v_3",
+        "calibration_dataset": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_256/past_v_3.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": 24,
+        "calibration_mean": [],
+        "calibration_std": []
+      },
+      {
+        "tensor_name": "past_k_4",
+        "calibration_dataset": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_256/past_k_4.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": 24,
+        "calibration_mean": [],
+        "calibration_std": []
+      },
+      {
+        "tensor_name": "past_v_4",
+        "calibration_dataset": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_256/past_v_4.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": 24,
+        "calibration_mean": [],
+        "calibration_std": []
+      },
+      {
+        "tensor_name": "past_k_5",
+        "calibration_dataset": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_256/past_k_5.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": 24,
+        "calibration_mean": [],
+        "calibration_std": []
+      },
+      {
+        "tensor_name": "past_v_5",
+        "calibration_dataset": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_256/past_v_5.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": 24,
+        "calibration_mean": [],
+        "calibration_std": []
+      },
+      {
+        "tensor_name": "past_k_6",
+        "calibration_dataset": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_256/past_k_6.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": 24,
+        "calibration_mean": [],
+        "calibration_std": []
+      },
+      {
+        "tensor_name": "past_v_6",
+        "calibration_dataset": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_256/past_v_6.tar.gz",
+        "calibration_format": "Numpy",
+        "calibration_size": 24,
+        "calibration_mean": [],
+        "calibration_std": []
+      }
+    ],
+    "layer_configs": [
+      {
+        "start_tensor_names": [
+          "DEFAULT"
+        ],
+        "end_tensor_names": [
+          "DEFAULT"
+        ],
+        "data_type": "U16",
+        "weight_data_type": "S8",
+        "output_data_type": "U16"
+      }
+    ],
+    "highest_mix_precision": false,
+    "enable_smooth_quant": true,
+    "precision_analysis": true,
+    "precision_analysis_method": "EndToEnd",
+    "transformer_opt_level": 1
+  },
+  "compiler": {
+    "check": 0
+  }
+}

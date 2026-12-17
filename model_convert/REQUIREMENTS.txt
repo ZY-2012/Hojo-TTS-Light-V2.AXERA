@@ -1,0 +1,13 @@
+# conversion-time (host) dependencies
+torch>=2.1
+transformers==4.57.3
+tokenizers==0.22.2
+safetensors
+sentencepiece
+onnx
+onnxruntime
+numpy
+scipy
+soundfile
+absl-py peft lightning cattrs loguru
+# Pulsar2 8.0 independent package at /root/.cache/magnetar/pulsar2/8.0

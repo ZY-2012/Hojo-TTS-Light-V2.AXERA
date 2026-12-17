@@ -1,0 +1,227 @@
+{
+  "num_states": 18,
+  "state_shapes": [
+    [
+      1,
+      64,
+      6
+    ],
+    [
+      1,
+      1088,
+      1
+    ],
+    [
+      1,
+      544,
+      6
+    ],
+    [
+      1,
+      544,
+      18
+    ],
+    [
+      1,
+      544,
+      54
+    ],
+    [
+      1,
+      544,
+      1
+    ],
+    [
+      1,
+      272,
+      6
+    ],
+    [
+      1,
+      272,
+      18
+    ],
+    [
+      1,
+      272,
+      54
+    ],
+    [
+      1,
+      272,
+      1
+    ],
+    [
+      1,
+      136,
+      6
+    ],
+    [
+      1,
+      136,
+      18
+    ],
+    [
+      1,
+      136,
+      54
+    ],
+    [
+      1,
+      136,
+      1
+    ],
+    [
+      1,
+      68,
+      6
+    ],
+    [
+      1,
+      68,
+      18
+    ],
+    [
+      1,
+      68,
+      54
+    ],
+    [
+      1,
+      68,
+      6
+    ]
+  ],
+  "pcm_shape": [
+    1,
+    1920
+  ],
+  "specs": [
+    {
+      "kind": "conv",
+      "channels": 64,
+      "length": 6,
+      "trim": 0,
+      "stride": 1
+    },
+    {
+      "kind": "trans",
+      "channels": 1088,
+      "length": 1,
+      "trim": 16,
+      "stride": 16
+    },
+    {
+      "kind": "conv",
+      "channels": 544,
+      "length": 6,
+      "trim": 0,
+      "stride": 1
+    },
+    {
+      "kind": "conv",
+      "channels": 544,
+      "length": 18,
+      "trim": 0,
+      "stride": 1
+    },
+    {
+      "kind": "conv",
+      "channels": 544,
+      "length": 54,
+      "trim": 0,
+      "stride": 1
+    },
+    {
+      "kind": "trans",
+      "channels": 544,
+      "length": 1,
+      "trim": 8,
+      "stride": 8
+    },
+    {
+      "kind": "conv",
+      "channels": 272,
+      "length": 6,
+      "trim": 0,
+      "stride": 1
+    },
+    {
+      "kind": "conv",
+      "channels": 272,
+      "length": 18,
+      "trim": 0,
+      "stride": 1
+    },
+    {
+      "kind": "conv",
+      "channels": 272,
+      "length": 54,
+      "trim": 0,
+      "stride": 1
+    },
+    {
+      "kind": "trans",
+      "channels": 272,
+      "length": 1,
+      "trim": 5,
+      "stride": 5
+    },
+    {
+      "kind": "conv",
+      "channels": 136,
+      "length": 6,
+      "trim": 0,
+      "stride": 1
+    },
+    {
+      "kind": "conv",
+      "channels": 136,
+      "length": 18,
+      "trim": 0,
+      "stride": 1
+    },
+    {
+      "kind": "conv",
+      "channels": 136,
+      "length": 54,
+      "trim": 0,
+      "stride": 1
+    },
+    {
+      "kind": "trans",
+      "channels": 136,
+      "length": 1,
+      "trim": 3,
+      "stride": 3
+    },
+    {
+      "kind": "conv",
+      "channels": 68,
+      "length": 6,
+      "trim": 0,
+      "stride": 1
+    },
+    {
+      "kind": "conv",
+      "channels": 68,
+      "length": 18,
+      "trim": 0,
+      "stride": 1
+    },
+    {
+      "kind": "conv",
+      "channels": 68,
+      "length": 54,
+      "trim": 0,
+      "stride": 1
+    },
+    {
+      "kind": "conv",
+      "channels": 68,
+      "length": 6,
+      "trim": 0,
+      "stride": 1
+    }
+  ]
+}

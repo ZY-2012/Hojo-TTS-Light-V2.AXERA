@@ -1,0 +1,16 @@
+models/*.axmodel
+models/assets/
+cache/
+cpp/build/
+cpp/toolchains/
+export/
+calib/
+compile/work/
+compile/calib_packed/
+scratch/
+__pycache__/
+*.pyc
+out*.wav
+reports/
+compile/*.axmodel
+cpp/bin/
