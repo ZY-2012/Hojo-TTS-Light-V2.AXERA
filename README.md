@@ -1,11 +1,11 @@
 # Hojo-TTS-Light-V2.AXERA
 
-**中英 zero-shot 流式语音克隆，24 kHz 单声道，C++ RTF 0.41–0.49。**
+**中英 zero-shot 流式语音克隆，24 kHz 单声道，C++ RTF 0.32–0.36。**
 
-![RTF](https://img.shields.io/badge/RTF-0.41--0.49%20cpp-brightgreen)
-![TTFT](https://img.shields.io/badge/TTFT-0.07%20s-blue)
-![TTFA](https://img.shields.io/badge/TTFA-0.08%20s-blue)
-![Size](https://img.shields.io/badge/axmodel-728%20MB-green)
+![RTF](https://img.shields.io/badge/RTF-0.32--0.36%20cpp-brightgreen)
+![TTFT](https://img.shields.io/badge/TTFT-0.04%20s-blue)
+![TTFA](https://img.shields.io/badge/TTFA-0.05%20s-blue)
+![Size](https://img.shields.io/badge/axmodel-733%20MB-green)
 
 - HuggingFace（预编译模型 + SDK）: https://huggingface.co/HY-2012/Hojo-TTS-Light-V2.AXERA
 - GitHub（源码 + 转换脚本 + C++）: https://github.com/ZY-2012/Hojo-TTS-Light-V2.AXERA
@@ -84,7 +84,7 @@ pip install -r requirements.txt
 <a id="quickstart"></a>
 ## 快速开始
 
-- 输入/输出：目标文本 + 参考音频（≤4.8 s，24 kHz；其他采样率自动重采样）→ 24 kHz 单声道 WAV；默认模型 Hojo-TTS-Light-V2，默认 C++ 运行时、4-step DiT，参考音频默认峰值归一化到 0.9（`--no-normalize-ref` 关闭、`--diffusion-steps 1` 切 1-step）。
+- 输入/输出：目标文本 + 参考音频（≤4.8 s，24 kHz；其他采样率自动重采样）→ 24 kHz 单声道 WAV；默认模型 Hojo-TTS-Light-V2，默认 C++ 运行时（全部 9 个子图 NPU3 编译）、4-step DiT，参考音频默认峰值归一化到 0.9（`--no-normalize-ref` 关闭、`--diffusion-steps 1` 切 1-step）。
 - 步骤：
   1. **（可选）** `bash setup.sh`：检查模型、二进制和依赖，C++ 推理可跳过。
   2. **C++ 推理（推荐，无需 Python 环境）**：`bash run_ax650.sh "文本" [参考音频] [输出 WAV] [选项]`。
@@ -120,7 +120,7 @@ bash run_ax650.sh "你好，欢迎使用语音合成模型。" samples/reference
 
 | 模式 | 实现 | TTFT（首 latent） | TTFA（首音频） | 总耗时（命中） | RTF（耗时/音频） | 出包间隔 |
 |---|---:|---:|---:|---:|---:|---:|
-| 流式 | C++ | 0.065–0.074 s | 0.075–0.083 s | 1.38–4.75 s | 0.409–0.491 | 0.08 s |
+| 流式 | C++ | 0.040–0.049 s | 0.047–0.055 s | 1.11–3.50 s | 0.324–0.360 | 0.08 s |
 
 <a id="refs"></a>
 ## 参考

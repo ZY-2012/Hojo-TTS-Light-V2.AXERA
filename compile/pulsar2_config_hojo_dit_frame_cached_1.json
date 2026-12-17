@@ -5,7 +5,7 @@
   "work_dir": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_dit_frame_cached_1",
   "model_type": "ONNX",
   "target_hardware": "AX650",
-  "npu_mode": "NPU1",
+  "npu_mode": "NPU3",
   "input_shapes": "noise:1x64;hidden:1x1024;previous:1x64;times:1x1024;delta:1x1024;strength:1x1024;step_condition:1x1024;modulation:4x1x6144",
   "onnx_opt": {
     "disable_onnx_optimization": false,

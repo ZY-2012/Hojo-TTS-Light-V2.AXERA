@@ -39,18 +39,18 @@
 +--------------------+----------------------------+
 |     Model Size     |         228.80 MB          |
 +--------------------+----------------------------+
-2026-12-17 18:57:59.894 | WARNING  | axnn.yamain.command.build:fill_default:247 - force onnxsim due to found op_type in {'ConstantOfShape', 'Constant'}
-2026-12-17 18:57:59.895 | WARNING  | axnn.yamain.command.build:fill_default:318 - apply default output processor configuration to ['scaled_latent']
-2026-12-17 18:57:59.917 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_dit_frame_cached_1/noise.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_dit_frame_cached_1/quant/dataset/noise]...
-2026-12-17 18:57:59.932 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_dit_frame_cached_1/hidden.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_dit_frame_cached_1/quant/dataset/hidden]...
-2026-12-17 18:57:59.947 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_dit_frame_cached_1/previous.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_dit_frame_cached_1/quant/dataset/previous]...
-2026-12-17 18:57:59.960 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_dit_frame_cached_1/times.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_dit_frame_cached_1/quant/dataset/times]...
-2026-12-17 18:57:59.974 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_dit_frame_cached_1/delta.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_dit_frame_cached_1/quant/dataset/delta]...
-2026-12-17 18:57:59.990 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_dit_frame_cached_1/strength.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_dit_frame_cached_1/quant/dataset/strength]...
-2026-12-17 18:58:00.004 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_dit_frame_cached_1/step_condition.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_dit_frame_cached_1/quant/dataset/step_condition]...
-2026-12-17 18:58:00.017 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_dit_frame_cached_1/modulation.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_dit_frame_cached_1/quant/dataset/modulation]...
-2026-12-17 18:58:00.086 | WARNING  | axnn.yamain.command.load_model:optimize_onnx_model:900 - parse onnx with random data, because parse_input_samples is None or opt.input_tensor_infos is not None
-2026-12-17 18:58:00.949 | INFO     | axnn.frontend.parsers.onnx_parser:parse_onnx_model_proto:112 - onnxslim...
+2026-12-18 01:13:27.291 | WARNING  | axnn.yamain.command.build:fill_default:247 - force onnxsim due to found op_type in {'Constant', 'ConstantOfShape'}
+2026-12-18 01:13:27.291 | WARNING  | axnn.yamain.command.build:fill_default:318 - apply default output processor configuration to ['scaled_latent']
+2026-12-18 01:13:27.307 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_dit_frame_cached_1/noise.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_dit_frame_cached_1/quant/dataset/noise]...
+2026-12-18 01:13:27.321 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_dit_frame_cached_1/hidden.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_dit_frame_cached_1/quant/dataset/hidden]...
+2026-12-18 01:13:27.336 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_dit_frame_cached_1/previous.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_dit_frame_cached_1/quant/dataset/previous]...
+2026-12-18 01:13:27.349 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_dit_frame_cached_1/times.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_dit_frame_cached_1/quant/dataset/times]...
+2026-12-18 01:13:27.363 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_dit_frame_cached_1/delta.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_dit_frame_cached_1/quant/dataset/delta]...
+2026-12-18 01:13:27.376 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_dit_frame_cached_1/strength.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_dit_frame_cached_1/quant/dataset/strength]...
+2026-12-18 01:13:27.390 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_dit_frame_cached_1/step_condition.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_dit_frame_cached_1/quant/dataset/step_condition]...
+2026-12-18 01:13:27.403 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_dit_frame_cached_1/modulation.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_dit_frame_cached_1/quant/dataset/modulation]...
+2026-12-18 01:13:27.475 | WARNING  | axnn.yamain.command.load_model:optimize_onnx_model:900 - parse onnx with random data, because parse_input_samples is None or opt.input_tensor_infos is not None
+2026-12-18 01:13:28.178 | INFO     | axnn.frontend.parsers.onnx_parser:parse_onnx_model_proto:112 - onnxslim...
 +--------------------+----------------------------+----------------------------+
 |     Model Name     |         OnnxModel          |         OnnxModel          |
 +--------------------+----------------------------+----------------------------+
@@ -93,13 +93,13 @@
 +--------------------+----------------------------+----------------------------+
 |     Model Size     |         228.80 MB          |         228.80 MB          |
 +--------------------+----------------------------+----------------------------+
-|    Elapsed Time    |                          3.00 s                         |
+|    Elapsed Time    |                          3.02 s                         |
 +--------------------+----------------------------+----------------------------+
-Building onnx ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:08
-2026-12-17 18:58:18.473 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [scaled_latent], (1, 64), float32 successfully!
-2026-12-17 18:58:18.480 | WARNING  | axnn.yamain.command.load_model:optimize_onnx_model:920 - modify input shape to {'noise': (1, 64), 'hidden': (1, 1024), 'previous': (1, 64), 'times': (1, 1024), 'delta': (1, 1024), 'strength': (1, 1024), 'step_condition': (1, 1024), 'modulation': (4, 1, 6144)}
-2026-12-17 18:58:33.411 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [scaled_latent], (1, 64), float32 successfully!
-2026-12-17 18:58:33.435 | INFO     | axnn.yamain.command.build:quant:867 - save optimized onnx to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_dit_frame_cached_1/frontend/optimized.onnx]
+Building onnx ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:09
+2026-12-18 01:13:47.717 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [scaled_latent], (1, 64), float32 successfully!
+2026-12-18 01:13:47.725 | WARNING  | axnn.yamain.command.load_model:optimize_onnx_model:920 - modify input shape to {'noise': (1, 64), 'hidden': (1, 1024), 'previous': (1, 64), 'times': (1, 1024), 'delta': (1, 1024), 'strength': (1, 1024), 'step_condition': (1, 1024), 'modulation': (4, 1, 6144)}
+2026-12-18 01:14:05.144 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [scaled_latent], (1, 64), float32 successfully!
+2026-12-18 01:14:05.175 | INFO     | axnn.yamain.command.build:quant:867 - save optimized onnx to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_dit_frame_cached_1/frontend/optimized.onnx]
                                Quant Config Table                               
 ┏━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━┳━━━━━┓
 ┃            ┃            ┃ Dataset    ┃             ┃ Tensor     ┃      ┃     ┃
@@ -615,10 +615,10 @@ Quantization calibration will be executed on cpu
 └──────────────────┴─────────────────────────────┴─────────────┴──────────────┘
 Enable Smooth Quant, this pass is used for outlier activation.
 Transformer optimize level: 0
-Statistics Inf tensor:   0%|          | 0/1 [00:00<?, ?it/s]Statistics Inf tensor: 100%|██████████| 1/1 [00:00<00:00,  5.03it/s]Statistics Inf tensor: 100%|██████████| 1/1 [00:00<00:00,  5.02it/s]
+Statistics Inf tensor:   0%|          | 0/1 [00:00<?, ?it/s]Statistics Inf tensor: 100%|██████████| 1/1 [00:00<00:00,  4.62it/s]Statistics Inf tensor: 100%|██████████| 1/1 [00:00<00:00,  4.61it/s]
 [Info]These op contains very big range, maybe cause low precision: ['op_37:onnx.RMSNormalization']
-Analysing Smooth Quantization Error(Phrase 1):   0%|          | 0/60 [00:00<?, ?it/s]Analysing Smooth Quantization Error(Phrase 1):   3%|▎         | 2/60 [00:00<00:03, 14.56it/s]Analysing Smooth Quantization Error(Phrase 1):   7%|▋         | 4/60 [00:00<00:03, 14.76it/s]Analysing Smooth Quantization Error(Phrase 1):  10%|█         | 6/60 [00:00<00:03, 15.20it/s]Analysing Smooth Quantization Error(Phrase 1):  13%|█▎        | 8/60 [00:00<00:03, 15.20it/s]Analysing Smooth Quantization Error(Phrase 1):  17%|█▋        | 10/60 [00:00<00:03, 14.86it/s]Analysing Smooth Quantization Error(Phrase 1):  20%|██        | 12/60 [00:00<00:03, 14.78it/s]Analysing Smooth Quantization Error(Phrase 1):  23%|██▎       | 14/60 [00:00<00:03, 15.18it/s]Analysing Smooth Quantization Error(Phrase 1):  27%|██▋       | 16/60 [00:01<00:02, 15.34it/s]Analysing Smooth Quantization Error(Phrase 1):  30%|███       | 18/60 [00:01<00:02, 14.92it/s]Analysing Smooth Quantization Error(Phrase 1):  33%|███▎      | 20/60 [00:01<00:02, 14.96it/s]Analysing Smooth Quantization Error(Phrase 1):  37%|███▋      | 22/60 [00:01<00:02, 14.57it/s]Analysing Smooth Quantization Error(Phrase 1):  40%|████      | 24/60 [00:01<00:02, 14.62it/s]Analysing Smooth Quantization Error(Phrase 1):  43%|████▎     | 26/60 [00:01<00:02, 14.88it/s]Analysing Smooth Quantization Error(Phrase 1):  47%|████▋     | 28/60 [00:01<00:02, 14.71it/s]Analysing Smooth Quantization Error(Phrase 1):  50%|█████     | 30/60 [00:02<00:02, 14.52it/s]Analysing Smooth Quantization Error(Phrase 1):  53%|█████▎    | 32/60 [00:02<00:01, 14.48it/s]Analysing Smooth Quantization Error(Phrase 1):  57%|█████▋    | 34/60 [00:02<00:01, 14.43it/s]Analysing Smooth Quantization Error(Phrase 1):  60%|██████    | 36/60 [00:02<00:01, 14.35it/s]Analysing Smooth Quantization Error(Phrase 1):  63%|██████▎   | 38/60 [00:02<00:01, 14.59it/s]Analysing Smooth Quantization Error(Phrase 1):  67%|██████▋   | 40/60 [00:02<00:01, 15.01it/s]Analysing Smooth Quantization Error(Phrase 1):  70%|███████   | 42/60 [00:02<00:01, 15.13it/s]Analysing Smooth Quantization Error(Phrase 1):  73%|███████▎  | 44/60 [00:02<00:01, 14.95it/s]Analysing Smooth Quantization Error(Phrase 1):  77%|███████▋  | 46/60 [00:03<00:00, 15.02it/s]Analysing Smooth Quantization Error(Phrase 1):  80%|████████  | 48/60 [00:03<00:00, 15.07it/s]Analysing Smooth Quantization Error(Phrase 1):  83%|████████▎ | 50/60 [00:03<00:00, 14.78it/s]Analysing Smooth Quantization Error(Phrase 1):  87%|████████▋ | 52/60 [00:03<00:00, 14.78it/s]Analysing Smooth Quantization Error(Phrase 1):  90%|█████████ | 54/60 [00:03<00:00, 14.77it/s]Analysing Smooth Quantization Error(Phrase 1):  93%|█████████▎| 56/60 [00:03<00:00, 14.92it/s]Analysing Smooth Quantization Error(Phrase 1):  97%|█████████▋| 58/60 [00:03<00:00, 14.74it/s]Analysing Smooth Quantization Error(Phrase 1): 100%|██████████| 60/60 [00:04<00:00, 14.96it/s]Analysing Smooth Quantization Error(Phrase 1): 100%|██████████| 60/60 [00:04<00:00, 14.84it/s]
-Get Outlier Progress:   0%|          | 0/60 [00:00<?, ?it/s]Get Outlier Progress:   2%|▏         | 1/60 [00:00<00:58,  1.01it/s]Get Outlier Progress:   3%|▎         | 2/60 [00:01<00:55,  1.04it/s]Get Outlier Progress:   5%|▌         | 3/60 [00:02<00:53,  1.06it/s]Get Outlier Progress:   7%|▋         | 4/60 [00:03<00:49,  1.13it/s]Get Outlier Progress:   8%|▊         | 5/60 [00:04<00:47,  1.16it/s]Get Outlier Progress:  10%|█         | 6/60 [00:05<00:44,  1.21it/s]Get Outlier Progress:  12%|█▏        | 7/60 [00:05<00:42,  1.25it/s]Get Outlier Progress:  13%|█▎        | 8/60 [00:06<00:40,  1.30it/s]Get Outlier Progress:  15%|█▌        | 9/60 [00:07<00:39,  1.31it/s]Get Outlier Progress:  17%|█▋        | 10/60 [00:08<00:40,  1.24it/s]Get Outlier Progress:  18%|█▊        | 11/60 [00:09<00:41,  1.17it/s]Get Outlier Progress:  20%|██        | 12/60 [00:10<00:43,  1.10it/s]Get Outlier Progress:  22%|██▏       | 13/60 [00:11<00:40,  1.17it/s]Get Outlier Progress:  23%|██▎       | 14/60 [00:11<00:36,  1.28it/s]Get Outlier Progress:  25%|██▌       | 15/60 [00:12<00:33,  1.33it/s]Get Outlier Progress:  27%|██▋       | 16/60 [00:13<00:32,  1.36it/s]Get Outlier Progress:  28%|██▊       | 17/60 [00:13<00:30,  1.40it/s]Get Outlier Progress:  30%|███       | 18/60 [00:14<00:29,  1.44it/s]Get Outlier Progress:  32%|███▏      | 19/60 [00:15<00:28,  1.43it/s]Get Outlier Progress:  33%|███▎      | 20/60 [00:15<00:26,  1.48it/s]Get Outlier Progress:  35%|███▌      | 21/60 [00:16<00:26,  1.49it/s]Get Outlier Progress:  37%|███▋      | 22/60 [00:17<00:26,  1.44it/s]Get Outlier Progress:  38%|███▊      | 23/60 [00:18<00:30,  1.23it/s]Get Outlier Progress:  40%|████      | 24/60 [00:18<00:28,  1.28it/s]Get Outlier Progress:  42%|████▏     | 25/60 [00:19<00:26,  1.34it/s]Get Outlier Progress:  43%|████▎     | 26/60 [00:20<00:24,  1.36it/s]Get Outlier Progress:  45%|████▌     | 27/60 [00:20<00:23,  1.42it/s]Get Outlier Progress:  47%|████▋     | 28/60 [00:21<00:21,  1.46it/s]Get Outlier Progress:  48%|████▊     | 29/60 [00:22<00:21,  1.44it/s]Get Outlier Progress:  50%|█████     | 30/60 [00:22<00:20,  1.46it/s]Get Outlier Progress:  52%|█████▏    | 31/60 [00:23<00:19,  1.48it/s]Get Outlier Progress:  53%|█████▎    | 32/60 [00:24<00:19,  1.46it/s]Get Outlier Progress:  55%|█████▌    | 33/60 [00:24<00:17,  1.50it/s]Get Outlier Progress:  57%|█████▋    | 34/60 [00:25<00:19,  1.33it/s]Get Outlier Progress:  58%|█████▊    | 35/60 [00:26<00:18,  1.35it/s]Get Outlier Progress:  60%|██████    | 36/60 [00:27<00:17,  1.38it/s]Get Outlier Progress:  62%|██████▏   | 37/60 [00:27<00:16,  1.41it/s]Get Outlier Progress:  63%|██████▎   | 38/60 [00:28<00:15,  1.41it/s]Get Outlier Progress:  65%|██████▌   | 39/60 [00:29<00:14,  1.40it/s]Get Outlier Progress:  67%|██████▋   | 40/60 [00:30<00:14,  1.41it/s]Get Outlier Progress:  68%|██████▊   | 41/60 [00:30<00:13,  1.39it/s]Get Outlier Progress:  70%|███████   | 42/60 [00:31<00:12,  1.42it/s]Get Outlier Progress:  72%|███████▏  | 43/60 [00:32<00:11,  1.42it/s]Get Outlier Progress:  73%|███████▎  | 44/60 [00:32<00:11,  1.42it/s]Get Outlier Progress:  75%|███████▌  | 45/60 [00:33<00:10,  1.42it/s]Get Outlier Progress:  77%|███████▋  | 46/60 [00:34<00:10,  1.29it/s]Get Outlier Progress:  78%|███████▊  | 47/60 [00:35<00:09,  1.32it/s]Get Outlier Progress:  80%|████████  | 48/60 [00:35<00:08,  1.35it/s]Get Outlier Progress:  82%|████████▏ | 49/60 [00:36<00:08,  1.35it/s]Get Outlier Progress:  83%|████████▎ | 50/60 [00:37<00:07,  1.35it/s]Get Outlier Progress:  85%|████████▌ | 51/60 [00:38<00:06,  1.31it/s]Get Outlier Progress:  87%|████████▋ | 52/60 [00:39<00:06,  1.26it/s]Get Outlier Progress:  88%|████████▊ | 53/60 [00:39<00:05,  1.24it/s]Get Outlier Progress:  90%|█████████ | 54/60 [00:40<00:05,  1.18it/s]Get Outlier Progress:  92%|█████████▏| 55/60 [00:41<00:04,  1.16it/s]Get Outlier Progress:  93%|█████████▎| 56/60 [00:42<00:03,  1.15it/s]Get Outlier Progress:  95%|█████████▌| 57/60 [00:43<00:02,  1.08it/s]Get Outlier Progress:  97%|█████████▋| 58/60 [00:44<00:01,  1.12it/s]Get Outlier Progress:  98%|█████████▊| 59/60 [00:45<00:00,  1.14it/s]Get Outlier Progress: 100%|██████████| 60/60 [00:46<00:00,  1.17it/s]Get Outlier Progress: 100%|██████████| 60/60 [00:46<00:00,  1.30it/s]
+Analysing Smooth Quantization Error(Phrase 1):   0%|          | 0/60 [00:00<?, ?it/s]Analysing Smooth Quantization Error(Phrase 1):   3%|▎         | 2/60 [00:00<00:04, 13.37it/s]Analysing Smooth Quantization Error(Phrase 1):   7%|▋         | 4/60 [00:00<00:04, 13.32it/s]Analysing Smooth Quantization Error(Phrase 1):  10%|█         | 6/60 [00:00<00:03, 13.58it/s]Analysing Smooth Quantization Error(Phrase 1):  13%|█▎        | 8/60 [00:00<00:03, 13.15it/s]Analysing Smooth Quantization Error(Phrase 1):  17%|█▋        | 10/60 [00:00<00:03, 13.32it/s]Analysing Smooth Quantization Error(Phrase 1):  20%|██        | 12/60 [00:00<00:03, 13.64it/s]Analysing Smooth Quantization Error(Phrase 1):  23%|██▎       | 14/60 [00:01<00:03, 13.73it/s]Analysing Smooth Quantization Error(Phrase 1):  27%|██▋       | 16/60 [00:01<00:03, 13.91it/s]Analysing Smooth Quantization Error(Phrase 1):  30%|███       | 18/60 [00:01<00:03, 13.97it/s]Analysing Smooth Quantization Error(Phrase 1):  33%|███▎      | 20/60 [00:01<00:02, 13.99it/s]Analysing Smooth Quantization Error(Phrase 1):  37%|███▋      | 22/60 [00:01<00:02, 13.60it/s]Analysing Smooth Quantization Error(Phrase 1):  40%|████      | 24/60 [00:01<00:02, 13.64it/s]Analysing Smooth Quantization Error(Phrase 1):  43%|████▎     | 26/60 [00:01<00:02, 13.71it/s]Analysing Smooth Quantization Error(Phrase 1):  47%|████▋     | 28/60 [00:02<00:02, 13.88it/s]Analysing Smooth Quantization Error(Phrase 1):  50%|█████     | 30/60 [00:02<00:02, 13.77it/s]Analysing Smooth Quantization Error(Phrase 1):  53%|█████▎    | 32/60 [00:02<00:02, 13.89it/s]Analysing Smooth Quantization Error(Phrase 1):  57%|█████▋    | 34/60 [00:02<00:01, 13.48it/s]Analysing Smooth Quantization Error(Phrase 1):  60%|██████    | 36/60 [00:02<00:01, 13.64it/s]Analysing Smooth Quantization Error(Phrase 1):  63%|██████▎   | 38/60 [00:02<00:01, 13.68it/s]Analysing Smooth Quantization Error(Phrase 1):  67%|██████▋   | 40/60 [00:02<00:01, 13.87it/s]Analysing Smooth Quantization Error(Phrase 1):  70%|███████   | 42/60 [00:03<00:01, 14.07it/s]Analysing Smooth Quantization Error(Phrase 1):  73%|███████▎  | 44/60 [00:03<00:01, 13.56it/s]Analysing Smooth Quantization Error(Phrase 1):  77%|███████▋  | 46/60 [00:03<00:01, 13.55it/s]Analysing Smooth Quantization Error(Phrase 1):  80%|████████  | 48/60 [00:03<00:01, 10.95it/s]Analysing Smooth Quantization Error(Phrase 1):  83%|████████▎ | 50/60 [00:03<00:00, 11.60it/s]Analysing Smooth Quantization Error(Phrase 1):  87%|████████▋ | 52/60 [00:03<00:00, 12.41it/s]Analysing Smooth Quantization Error(Phrase 1):  90%|█████████ | 54/60 [00:04<00:00, 12.79it/s]Analysing Smooth Quantization Error(Phrase 1):  93%|█████████▎| 56/60 [00:04<00:00, 12.90it/s]Analysing Smooth Quantization Error(Phrase 1):  97%|█████████▋| 58/60 [00:04<00:00, 13.49it/s]Analysing Smooth Quantization Error(Phrase 1): 100%|██████████| 60/60 [00:04<00:00, 13.79it/s]Analysing Smooth Quantization Error(Phrase 1): 100%|██████████| 60/60 [00:04<00:00, 13.40it/s]
+Get Outlier Progress:   0%|          | 0/60 [00:00<?, ?it/s]Get Outlier Progress:   2%|▏         | 1/60 [00:01<01:02,  1.06s/it]Get Outlier Progress:   3%|▎         | 2/60 [00:02<01:03,  1.09s/it]Get Outlier Progress:   5%|▌         | 3/60 [00:03<00:59,  1.04s/it]Get Outlier Progress:   7%|▋         | 4/60 [00:04<00:55,  1.01it/s]Get Outlier Progress:   8%|▊         | 5/60 [00:04<00:51,  1.06it/s]Get Outlier Progress:  10%|█         | 6/60 [00:05<00:49,  1.08it/s]Get Outlier Progress:  12%|█▏        | 7/60 [00:06<00:47,  1.11it/s]Get Outlier Progress:  13%|█▎        | 8/60 [00:07<00:46,  1.11it/s]Get Outlier Progress:  15%|█▌        | 9/60 [00:08<00:45,  1.11it/s]Get Outlier Progress:  17%|█▋        | 10/60 [00:09<00:44,  1.12it/s]Get Outlier Progress:  18%|█▊        | 11/60 [00:10<00:44,  1.10it/s]Get Outlier Progress:  20%|██        | 12/60 [00:11<00:50,  1.06s/it]Get Outlier Progress:  22%|██▏       | 13/60 [00:12<00:47,  1.01s/it]Get Outlier Progress:  23%|██▎       | 14/60 [00:13<00:44,  1.02it/s]Get Outlier Progress:  25%|██▌       | 15/60 [00:14<00:42,  1.06it/s]Get Outlier Progress:  27%|██▋       | 16/60 [00:15<00:41,  1.06it/s]Get Outlier Progress:  28%|██▊       | 17/60 [00:16<00:39,  1.09it/s]Get Outlier Progress:  30%|███       | 18/60 [00:16<00:37,  1.13it/s]Get Outlier Progress:  32%|███▏      | 19/60 [00:17<00:35,  1.14it/s]Get Outlier Progress:  33%|███▎      | 20/60 [00:18<00:34,  1.16it/s]Get Outlier Progress:  35%|███▌      | 21/60 [00:19<00:33,  1.15it/s]Get Outlier Progress:  37%|███▋      | 22/60 [00:20<00:32,  1.16it/s]Get Outlier Progress:  38%|███▊      | 23/60 [00:21<00:36,  1.01it/s]Get Outlier Progress:  40%|████      | 24/60 [00:22<00:33,  1.07it/s]Get Outlier Progress:  42%|████▏     | 25/60 [00:23<00:31,  1.11it/s]Get Outlier Progress:  43%|████▎     | 26/60 [00:24<00:30,  1.12it/s]Get Outlier Progress:  45%|████▌     | 27/60 [00:24<00:28,  1.15it/s]Get Outlier Progress:  47%|████▋     | 28/60 [00:25<00:28,  1.14it/s]Get Outlier Progress:  48%|████▊     | 29/60 [00:26<00:27,  1.13it/s]Get Outlier Progress:  50%|█████     | 30/60 [00:27<00:26,  1.15it/s]Get Outlier Progress:  52%|█████▏    | 31/60 [00:28<00:25,  1.16it/s]Get Outlier Progress:  53%|█████▎    | 32/60 [00:29<00:24,  1.15it/s]Get Outlier Progress:  55%|█████▌    | 33/60 [00:30<00:23,  1.16it/s]Get Outlier Progress:  57%|█████▋    | 34/60 [00:31<00:25,  1.04it/s]Get Outlier Progress:  58%|█████▊    | 35/60 [00:32<00:23,  1.09it/s]Get Outlier Progress:  60%|██████    | 36/60 [00:33<00:21,  1.13it/s]Get Outlier Progress:  62%|██████▏   | 37/60 [00:33<00:20,  1.14it/s]Get Outlier Progress:  63%|██████▎   | 38/60 [00:34<00:18,  1.19it/s]Get Outlier Progress:  65%|██████▌   | 39/60 [00:35<00:17,  1.19it/s]Get Outlier Progress:  67%|██████▋   | 40/60 [00:36<00:16,  1.23it/s]Get Outlier Progress:  68%|██████▊   | 41/60 [00:37<00:15,  1.22it/s]Get Outlier Progress:  70%|███████   | 42/60 [00:37<00:14,  1.22it/s]Get Outlier Progress:  72%|███████▏  | 43/60 [00:38<00:13,  1.31it/s]Get Outlier Progress:  73%|███████▎  | 44/60 [00:39<00:11,  1.39it/s]Get Outlier Progress:  75%|███████▌  | 45/60 [00:39<00:10,  1.45it/s]Get Outlier Progress:  77%|███████▋  | 46/60 [00:40<00:10,  1.32it/s]Get Outlier Progress:  78%|███████▊  | 47/60 [00:41<00:09,  1.38it/s]Get Outlier Progress:  80%|████████  | 48/60 [00:41<00:08,  1.45it/s]Get Outlier Progress:  82%|████████▏ | 49/60 [00:42<00:07,  1.50it/s]Get Outlier Progress:  83%|████████▎ | 50/60 [00:43<00:06,  1.54it/s]Get Outlier Progress:  85%|████████▌ | 51/60 [00:43<00:05,  1.57it/s]Get Outlier Progress:  87%|████████▋ | 52/60 [00:44<00:05,  1.59it/s]Get Outlier Progress:  88%|████████▊ | 53/60 [00:44<00:04,  1.60it/s]Get Outlier Progress:  90%|█████████ | 54/60 [00:45<00:03,  1.56it/s]Get Outlier Progress:  92%|█████████▏| 55/60 [00:46<00:03,  1.42it/s]Get Outlier Progress:  93%|█████████▎| 56/60 [00:47<00:02,  1.34it/s]Get Outlier Progress:  95%|█████████▌| 57/60 [00:48<00:02,  1.10it/s]Get Outlier Progress:  97%|█████████▋| 58/60 [00:49<00:01,  1.12it/s]Get Outlier Progress:  98%|█████████▊| 59/60 [00:50<00:00,  1.16it/s]Get Outlier Progress: 100%|██████████| 60/60 [00:50<00:00,  1.26it/s]Get Outlier Progress: 100%|██████████| 60/60 [00:50<00:00,  1.18it/s]
 [Info][smooth quant] op conatains outlier: op_50:onnx.FullyConnected ratio(max/mean): 18.27534839360802
 [Info][smooth quant] op conatains outlier: op_51:onnx.FullyConnected ratio(max/mean): 12.98010549517451
 [Info][smooth quant] op conatains outlier: op_25:onnx.FullyConnected ratio(max/mean): 8.297142067911123
@@ -647,10 +647,10 @@ Transformer optimize level: 0
 [Info][smooth quant] op conatains outlier: op_16:onnx.FullyConnected ratio(max/mean): 12.58977014686064
 [Info][smooth quant] op conatains outlier: op_8:onnx.FullyConnected ratio(max/mean): 38.48547767967038
 [Info][smooth quant] op conatains outlier: op_52:onnx.FullyConnected ratio(max/mean): 6.9235596311035925
-Analysing Smooth Quantization Error(Phrase 2):   0%|          | 0/60 [00:00<?, ?it/s]Analysing Smooth Quantization Error(Phrase 2):   3%|▎         | 2/60 [00:00<00:03, 14.79it/s]Analysing Smooth Quantization Error(Phrase 2):   7%|▋         | 4/60 [00:00<00:03, 16.32it/s]Analysing Smooth Quantization Error(Phrase 2):  10%|█         | 6/60 [00:00<00:03, 16.38it/s]Analysing Smooth Quantization Error(Phrase 2):  13%|█▎        | 8/60 [00:00<00:03, 16.37it/s]Analysing Smooth Quantization Error(Phrase 2):  17%|█▋        | 10/60 [00:00<00:02, 16.69it/s]Analysing Smooth Quantization Error(Phrase 2):  20%|██        | 12/60 [00:00<00:02, 16.98it/s]Analysing Smooth Quantization Error(Phrase 2):  23%|██▎       | 14/60 [00:00<00:02, 16.73it/s]Analysing Smooth Quantization Error(Phrase 2):  27%|██▋       | 16/60 [00:00<00:02, 17.00it/s]Analysing Smooth Quantization Error(Phrase 2):  30%|███       | 18/60 [00:01<00:02, 16.75it/s]Analysing Smooth Quantization Error(Phrase 2):  33%|███▎      | 20/60 [00:01<00:02, 16.93it/s]Analysing Smooth Quantization Error(Phrase 2):  37%|███▋      | 22/60 [00:01<00:02, 17.03it/s]Analysing Smooth Quantization Error(Phrase 2):  40%|████      | 24/60 [00:01<00:02, 17.02it/s]Analysing Smooth Quantization Error(Phrase 2):  43%|████▎     | 26/60 [00:01<00:02, 16.93it/s]Analysing Smooth Quantization Error(Phrase 2):  47%|████▋     | 28/60 [00:01<00:01, 17.07it/s]Analysing Smooth Quantization Error(Phrase 2):  50%|█████     | 30/60 [00:01<00:01, 17.17it/s]Analysing Smooth Quantization Error(Phrase 2):  53%|█████▎    | 32/60 [00:01<00:01, 16.99it/s]Analysing Smooth Quantization Error(Phrase 2):  57%|█████▋    | 34/60 [00:02<00:01, 17.03it/s]Analysing Smooth Quantization Error(Phrase 2):  60%|██████    | 36/60 [00:02<00:01, 16.97it/s]Analysing Smooth Quantization Error(Phrase 2):  63%|██████▎   | 38/60 [00:02<00:01, 16.88it/s]Analysing Smooth Quantization Error(Phrase 2):  67%|██████▋   | 40/60 [00:02<00:01, 16.91it/s]Analysing Smooth Quantization Error(Phrase 2):  70%|███████   | 42/60 [00:02<00:01, 17.47it/s]Analysing Smooth Quantization Error(Phrase 2):  75%|███████▌  | 45/60 [00:02<00:00, 18.78it/s]Analysing Smooth Quantization Error(Phrase 2):  78%|███████▊  | 47/60 [00:02<00:00, 18.91it/s]Analysing Smooth Quantization Error(Phrase 2):  83%|████████▎ | 50/60 [00:02<00:00, 19.58it/s]Analysing Smooth Quantization Error(Phrase 2):  87%|████████▋ | 52/60 [00:02<00:00, 19.29it/s]Analysing Smooth Quantization Error(Phrase 2):  92%|█████████▏| 55/60 [00:03<00:00, 19.60it/s]Analysing Smooth Quantization Error(Phrase 2):  95%|█████████▌| 57/60 [00:03<00:00, 19.67it/s]Analysing Smooth Quantization Error(Phrase 2): 100%|██████████| 60/60 [00:03<00:00, 20.34it/s]Analysing Smooth Quantization Error(Phrase 2): 100%|██████████| 60/60 [00:03<00:00, 17.83it/s]
-[18:59:34] AX Set Float Op Table Pass Running ...         
-[18:59:34] AX Outlier Recode Pass Running ...             
-Get Outlier Progress:   0%|          | 0/60 [00:00<?, ?it/s]Get Outlier Progress:   2%|▏         | 1/60 [00:00<00:39,  1.51it/s]Get Outlier Progress:   3%|▎         | 2/60 [00:01<00:36,  1.59it/s]Get Outlier Progress:   5%|▌         | 3/60 [00:01<00:36,  1.58it/s]Get Outlier Progress:   7%|▋         | 4/60 [00:02<00:35,  1.60it/s]Get Outlier Progress:   8%|▊         | 5/60 [00:03<00:35,  1.55it/s]Get Outlier Progress:  10%|█         | 6/60 [00:03<00:34,  1.56it/s]Get Outlier Progress:  12%|█▏        | 7/60 [00:04<00:34,  1.54it/s]Get Outlier Progress:  13%|█▎        | 8/60 [00:05<00:33,  1.57it/s]Get Outlier Progress:  15%|█▌        | 9/60 [00:05<00:32,  1.55it/s]Get Outlier Progress:  17%|█▋        | 10/60 [00:06<00:31,  1.56it/s]Get Outlier Progress:  18%|█▊        | 11/60 [00:07<00:32,  1.50it/s]Get Outlier Progress:  20%|██        | 12/60 [00:08<00:35,  1.35it/s]Get Outlier Progress:  22%|██▏       | 13/60 [00:08<00:32,  1.43it/s]Get Outlier Progress:  23%|██▎       | 14/60 [00:09<00:31,  1.45it/s]Get Outlier Progress:  25%|██▌       | 15/60 [00:09<00:30,  1.47it/s]Get Outlier Progress:  27%|██▋       | 16/60 [00:10<00:30,  1.46it/s]Get Outlier Progress:  28%|██▊       | 17/60 [00:11<00:29,  1.47it/s]Get Outlier Progress:  30%|███       | 18/60 [00:12<00:28,  1.47it/s]Get Outlier Progress:  32%|███▏      | 19/60 [00:12<00:27,  1.48it/s]Get Outlier Progress:  33%|███▎      | 20/60 [00:13<00:27,  1.47it/s]Get Outlier Progress:  35%|███▌      | 21/60 [00:14<00:26,  1.47it/s]Get Outlier Progress:  37%|███▋      | 22/60 [00:14<00:25,  1.50it/s]Get Outlier Progress:  38%|███▊      | 23/60 [00:15<00:28,  1.29it/s]Get Outlier Progress:  40%|████      | 24/60 [00:16<00:26,  1.34it/s]Get Outlier Progress:  42%|████▏     | 25/60 [00:17<00:25,  1.36it/s]Get Outlier Progress:  43%|████▎     | 26/60 [00:17<00:24,  1.38it/s]Get Outlier Progress:  45%|████▌     | 27/60 [00:18<00:23,  1.40it/s]Get Outlier Progress:  47%|████▋     | 28/60 [00:19<00:22,  1.44it/s]Get Outlier Progress:  48%|████▊     | 29/60 [00:19<00:21,  1.43it/s]Get Outlier Progress:  50%|█████     | 30/60 [00:20<00:21,  1.42it/s]Get Outlier Progress:  52%|█████▏    | 31/60 [00:21<00:19,  1.45it/s]Get Outlier Progress:  53%|█████▎    | 32/60 [00:21<00:19,  1.44it/s]Get Outlier Progress:  55%|█████▌    | 33/60 [00:22<00:19,  1.36it/s]Get Outlier Progress:  57%|█████▋    | 34/60 [00:24<00:23,  1.13it/s]Get Outlier Progress:  58%|█████▊    | 35/60 [00:24<00:21,  1.18it/s]Get Outlier Progress:  60%|██████    | 36/60 [00:25<00:18,  1.28it/s]Get Outlier Progress:  62%|██████▏   | 37/60 [00:26<00:18,  1.28it/s]Get Outlier Progress:  63%|██████▎   | 38/60 [00:26<00:16,  1.35it/s]Get Outlier Progress:  65%|██████▌   | 39/60 [00:27<00:15,  1.38it/s]Get Outlier Progress:  67%|██████▋   | 40/60 [00:28<00:13,  1.45it/s]Get Outlier Progress:  68%|██████▊   | 41/60 [00:28<00:12,  1.46it/s]Get Outlier Progress:  70%|███████   | 42/60 [00:29<00:12,  1.47it/s]Get Outlier Progress:  72%|███████▏  | 43/60 [00:30<00:11,  1.47it/s]Get Outlier Progress:  73%|███████▎  | 44/60 [00:30<00:10,  1.50it/s]Get Outlier Progress:  75%|███████▌  | 45/60 [00:31<00:11,  1.35it/s]Get Outlier Progress:  77%|███████▋  | 46/60 [00:32<00:10,  1.37it/s]Get Outlier Progress:  78%|███████▊  | 47/60 [00:33<00:09,  1.40it/s]Get Outlier Progress:  80%|████████  | 48/60 [00:33<00:08,  1.43it/s]Get Outlier Progress:  82%|████████▏ | 49/60 [00:34<00:07,  1.47it/s]Get Outlier Progress:  83%|████████▎ | 50/60 [00:35<00:06,  1.47it/s]Get Outlier Progress:  85%|████████▌ | 51/60 [00:35<00:06,  1.48it/s]Get Outlier Progress:  87%|████████▋ | 52/60 [00:36<00:05,  1.51it/s]Get Outlier Progress:  88%|████████▊ | 53/60 [00:37<00:04,  1.51it/s]Get Outlier Progress:  90%|█████████ | 54/60 [00:37<00:04,  1.50it/s]Get Outlier Progress:  92%|█████████▏| 55/60 [00:38<00:03,  1.49it/s]Get Outlier Progress:  93%|█████████▎| 56/60 [00:39<00:02,  1.48it/s]Get Outlier Progress:  95%|█████████▌| 57/60 [00:39<00:02,  1.34it/s]Get Outlier Progress:  97%|█████████▋| 58/60 [00:40<00:01,  1.37it/s]Get Outlier Progress:  98%|█████████▊| 59/60 [00:41<00:00,  1.39it/s]Get Outlier Progress: 100%|██████████| 60/60 [00:41<00:00,  1.45it/s]Get Outlier Progress: 100%|██████████| 60/60 [00:41<00:00,  1.43it/s]
+Analysing Smooth Quantization Error(Phrase 2):   0%|          | 0/60 [00:00<?, ?it/s]Analysing Smooth Quantization Error(Phrase 2):   3%|▎         | 2/60 [00:00<00:02, 19.82it/s]Analysing Smooth Quantization Error(Phrase 2):   8%|▊         | 5/60 [00:00<00:02, 20.09it/s]Analysing Smooth Quantization Error(Phrase 2):  13%|█▎        | 8/60 [00:00<00:02, 20.00it/s]Analysing Smooth Quantization Error(Phrase 2):  18%|█▊        | 11/60 [00:00<00:02, 20.18it/s]Analysing Smooth Quantization Error(Phrase 2):  23%|██▎       | 14/60 [00:00<00:02, 19.90it/s]Analysing Smooth Quantization Error(Phrase 2):  27%|██▋       | 16/60 [00:00<00:02, 19.84it/s]Analysing Smooth Quantization Error(Phrase 2):  32%|███▏      | 19/60 [00:00<00:02, 20.19it/s]Analysing Smooth Quantization Error(Phrase 2):  37%|███▋      | 22/60 [00:01<00:01, 20.39it/s]Analysing Smooth Quantization Error(Phrase 2):  42%|████▏     | 25/60 [00:01<00:01, 20.45it/s]Analysing Smooth Quantization Error(Phrase 2):  47%|████▋     | 28/60 [00:01<00:01, 20.46it/s]Analysing Smooth Quantization Error(Phrase 2):  52%|█████▏    | 31/60 [00:01<00:01, 20.55it/s]Analysing Smooth Quantization Error(Phrase 2):  57%|█████▋    | 34/60 [00:01<00:01, 20.55it/s]Analysing Smooth Quantization Error(Phrase 2):  62%|██████▏   | 37/60 [00:01<00:01, 20.53it/s]Analysing Smooth Quantization Error(Phrase 2):  67%|██████▋   | 40/60 [00:01<00:00, 20.50it/s]Analysing Smooth Quantization Error(Phrase 2):  72%|███████▏  | 43/60 [00:02<00:00, 20.48it/s]Analysing Smooth Quantization Error(Phrase 2):  77%|███████▋  | 46/60 [00:02<00:00, 20.51it/s]Analysing Smooth Quantization Error(Phrase 2):  82%|████████▏ | 49/60 [00:02<00:00, 20.62it/s]Analysing Smooth Quantization Error(Phrase 2):  87%|████████▋ | 52/60 [00:02<00:00, 20.72it/s]Analysing Smooth Quantization Error(Phrase 2):  92%|█████████▏| 55/60 [00:02<00:00, 20.82it/s]Analysing Smooth Quantization Error(Phrase 2):  97%|█████████▋| 58/60 [00:02<00:00, 20.72it/s]Analysing Smooth Quantization Error(Phrase 2): 100%|██████████| 60/60 [00:02<00:00, 20.46it/s]
+[01:15:11] AX Set Float Op Table Pass Running ...         
+[01:15:11] AX Outlier Recode Pass Running ...             
+Get Outlier Progress:   0%|          | 0/60 [00:00<?, ?it/s]Get Outlier Progress:   2%|▏         | 1/60 [00:00<00:35,  1.66it/s]Get Outlier Progress:   3%|▎         | 2/60 [00:01<00:35,  1.65it/s]Get Outlier Progress:   5%|▌         | 3/60 [00:01<00:34,  1.65it/s]Get Outlier Progress:   7%|▋         | 4/60 [00:02<00:33,  1.66it/s]Get Outlier Progress:   8%|▊         | 5/60 [00:03<00:33,  1.66it/s]Get Outlier Progress:  10%|█         | 6/60 [00:03<00:32,  1.66it/s]Get Outlier Progress:  12%|█▏        | 7/60 [00:04<00:31,  1.66it/s]Get Outlier Progress:  13%|█▎        | 8/60 [00:04<00:31,  1.66it/s]Get Outlier Progress:  15%|█▌        | 9/60 [00:05<00:30,  1.66it/s]Get Outlier Progress:  17%|█▋        | 10/60 [00:06<00:30,  1.66it/s]Get Outlier Progress:  18%|█▊        | 11/60 [00:06<00:29,  1.66it/s]Get Outlier Progress:  20%|██        | 12/60 [00:07<00:32,  1.46it/s]Get Outlier Progress:  22%|██▏       | 13/60 [00:08<00:30,  1.52it/s]Get Outlier Progress:  23%|██▎       | 14/60 [00:08<00:29,  1.56it/s]Get Outlier Progress:  25%|██▌       | 15/60 [00:09<00:28,  1.59it/s]Get Outlier Progress:  27%|██▋       | 16/60 [00:09<00:27,  1.62it/s]Get Outlier Progress:  28%|██▊       | 17/60 [00:10<00:26,  1.64it/s]Get Outlier Progress:  30%|███       | 18/60 [00:11<00:25,  1.66it/s]Get Outlier Progress:  32%|███▏      | 19/60 [00:11<00:24,  1.66it/s]Get Outlier Progress:  33%|███▎      | 20/60 [00:12<00:24,  1.67it/s]Get Outlier Progress:  35%|███▌      | 21/60 [00:12<00:23,  1.67it/s]Get Outlier Progress:  37%|███▋      | 22/60 [00:13<00:22,  1.68it/s]Get Outlier Progress:  38%|███▊      | 23/60 [00:14<00:25,  1.48it/s]Get Outlier Progress:  40%|████      | 24/60 [00:14<00:23,  1.52it/s]Get Outlier Progress:  42%|████▏     | 25/60 [00:15<00:22,  1.56it/s]Get Outlier Progress:  43%|████▎     | 26/60 [00:16<00:21,  1.60it/s]Get Outlier Progress:  45%|████▌     | 27/60 [00:16<00:20,  1.63it/s]Get Outlier Progress:  47%|████▋     | 28/60 [00:17<00:19,  1.65it/s]Get Outlier Progress:  48%|████▊     | 29/60 [00:17<00:18,  1.66it/s]Get Outlier Progress:  50%|█████     | 30/60 [00:18<00:17,  1.67it/s]Get Outlier Progress:  52%|█████▏    | 31/60 [00:19<00:17,  1.67it/s]Get Outlier Progress:  53%|█████▎    | 32/60 [00:19<00:16,  1.68it/s]Get Outlier Progress:  55%|█████▌    | 33/60 [00:20<00:16,  1.67it/s]Get Outlier Progress:  57%|█████▋    | 34/60 [00:21<00:17,  1.46it/s]Get Outlier Progress:  58%|█████▊    | 35/60 [00:21<00:16,  1.51it/s]Get Outlier Progress:  60%|██████    | 36/60 [00:22<00:15,  1.53it/s]Get Outlier Progress:  62%|██████▏   | 37/60 [00:23<00:14,  1.56it/s]Get Outlier Progress:  63%|██████▎   | 38/60 [00:23<00:13,  1.59it/s]Get Outlier Progress:  65%|██████▌   | 39/60 [00:24<00:12,  1.62it/s]Get Outlier Progress:  67%|██████▋   | 40/60 [00:24<00:12,  1.64it/s]Get Outlier Progress:  68%|██████▊   | 41/60 [00:25<00:11,  1.65it/s]Get Outlier Progress:  70%|███████   | 42/60 [00:25<00:10,  1.65it/s]Get Outlier Progress:  72%|███████▏  | 43/60 [00:26<00:10,  1.66it/s]Get Outlier Progress:  73%|███████▎  | 44/60 [00:27<00:09,  1.67it/s]Get Outlier Progress:  75%|███████▌  | 45/60 [00:28<00:10,  1.41it/s]Get Outlier Progress:  77%|███████▋  | 46/60 [00:28<00:09,  1.48it/s]Get Outlier Progress:  78%|███████▊  | 47/60 [00:29<00:08,  1.53it/s]Get Outlier Progress:  80%|████████  | 48/60 [00:29<00:07,  1.56it/s]Get Outlier Progress:  82%|████████▏ | 49/60 [00:30<00:06,  1.60it/s]Get Outlier Progress:  83%|████████▎ | 50/60 [00:31<00:06,  1.62it/s]Get Outlier Progress:  85%|████████▌ | 51/60 [00:31<00:05,  1.64it/s]Get Outlier Progress:  87%|████████▋ | 52/60 [00:32<00:04,  1.66it/s]Get Outlier Progress:  88%|████████▊ | 53/60 [00:32<00:04,  1.66it/s]Get Outlier Progress:  90%|█████████ | 54/60 [00:33<00:03,  1.67it/s]Get Outlier Progress:  92%|█████████▏| 55/60 [00:34<00:03,  1.67it/s]Get Outlier Progress:  93%|█████████▎| 56/60 [00:34<00:02,  1.67it/s]Get Outlier Progress:  95%|█████████▌| 57/60 [00:35<00:02,  1.44it/s]Get Outlier Progress:  97%|█████████▋| 58/60 [00:36<00:01,  1.51it/s]Get Outlier Progress:  98%|█████████▊| 59/60 [00:36<00:00,  1.56it/s]Get Outlier Progress: 100%|██████████| 60/60 [00:37<00:00,  1.60it/s]Get Outlier Progress: 100%|██████████| 60/60 [00:37<00:00,  1.60it/s]
 
 
     Ratio of outliers in tensor【 level=Log(Max_Pertensor/Max_Perchannel) 】    
@@ -689,21 +689,21 @@ Transformer optimize level: 0
 ├────────────┼────────────┼────────────┼────────────┼────────────┼─────────────┤
 │ op_8:onnx… │ 0.0        │ 0.9873046… │ 0.7939453… │ 0.0019531… │ 0.0         │
 └────────────┴────────────┴────────────┴────────────┴────────────┴─────────────┘
-[19:00:17] AX Set MixPrecision Pass Running ...           
-[19:00:17] AX Set LN Quant dtype Quant Pass Running ...   
-[19:00:17] AX Refine Operation Config Pass Running ...    
-[19:00:17] AX Tanh Operation Format Pass Running ...      
-[19:00:17] AX Confused Op Refine Pass Running ...         
-[19:00:17] AX Quantization Fusion Pass Running ...        
-[19:00:18] AX Quantization Simplify Pass Running ...      
-[19:00:18] AX Parameter Quantization Pass Running ...     
-[19:00:22] AX Runtime Calibration Pass Running ...        
-Calibration Progress(Phase 1):   0%|          | 0/60 [00:00<?, ?it/s]Calibration Progress(Phase 1):   2%|▏         | 1/60 [00:00<00:23,  2.53it/s]Calibration Progress(Phase 1):   3%|▎         | 2/60 [00:00<00:22,  2.59it/s]Calibration Progress(Phase 1):   5%|▌         | 3/60 [00:01<00:20,  2.78it/s]Calibration Progress(Phase 1):   7%|▋         | 4/60 [00:01<00:19,  2.88it/s]Calibration Progress(Phase 1):   8%|▊         | 5/60 [00:01<00:18,  2.93it/s]Calibration Progress(Phase 1):  10%|█         | 6/60 [00:02<00:18,  2.96it/s]Calibration Progress(Phase 1):  12%|█▏        | 7/60 [00:02<00:17,  2.98it/s]Calibration Progress(Phase 1):  13%|█▎        | 8/60 [00:02<00:17,  2.99it/s]Calibration Progress(Phase 1):  15%|█▌        | 9/60 [00:03<00:17,  3.00it/s]Calibration Progress(Phase 1):  17%|█▋        | 10/60 [00:03<00:17,  2.93it/s]Calibration Progress(Phase 1):  18%|█▊        | 11/60 [00:03<00:16,  2.92it/s]Calibration Progress(Phase 1):  20%|██        | 12/60 [00:04<00:16,  2.91it/s]Calibration Progress(Phase 1):  22%|██▏       | 13/60 [00:04<00:16,  2.85it/s]Calibration Progress(Phase 1):  23%|██▎       | 14/60 [00:04<00:16,  2.79it/s]Calibration Progress(Phase 1):  25%|██▌       | 15/60 [00:05<00:16,  2.73it/s]Calibration Progress(Phase 1):  27%|██▋       | 16/60 [00:05<00:16,  2.69it/s]Calibration Progress(Phase 1):  28%|██▊       | 17/60 [00:05<00:15,  2.74it/s]Calibration Progress(Phase 1):  30%|███       | 18/60 [00:06<00:14,  2.81it/s]Calibration Progress(Phase 1):  32%|███▏      | 19/60 [00:06<00:14,  2.88it/s]Calibration Progress(Phase 1):  33%|███▎      | 20/60 [00:06<00:13,  2.93it/s]Calibration Progress(Phase 1):  35%|███▌      | 21/60 [00:07<00:13,  2.94it/s]Calibration Progress(Phase 1):  37%|███▋      | 22/60 [00:07<00:12,  2.93it/s]Calibration Progress(Phase 1):  38%|███▊      | 23/60 [00:08<00:12,  2.93it/s]Calibration Progress(Phase 1):  40%|████      | 24/60 [00:08<00:12,  2.96it/s]Calibration Progress(Phase 1):  42%|████▏     | 25/60 [00:08<00:11,  2.97it/s]Calibration Progress(Phase 1):  43%|████▎     | 26/60 [00:09<00:11,  2.94it/s]Calibration Progress(Phase 1):  45%|████▌     | 27/60 [00:09<00:11,  2.96it/s]Calibration Progress(Phase 1):  47%|████▋     | 28/60 [00:09<00:10,  3.00it/s]Calibration Progress(Phase 1):  48%|████▊     | 29/60 [00:10<00:10,  3.02it/s]Calibration Progress(Phase 1):  50%|█████     | 30/60 [00:10<00:09,  3.03it/s]Calibration Progress(Phase 1):  52%|█████▏    | 31/60 [00:10<00:09,  3.04it/s]Calibration Progress(Phase 1):  53%|█████▎    | 32/60 [00:10<00:09,  3.04it/s]Calibration Progress(Phase 1):  55%|█████▌    | 33/60 [00:11<00:08,  3.04it/s]Calibration Progress(Phase 1):  57%|█████▋    | 34/60 [00:11<00:08,  3.05it/s]Calibration Progress(Phase 1):  58%|█████▊    | 35/60 [00:11<00:08,  3.07it/s]Calibration Progress(Phase 1):  60%|██████    | 36/60 [00:12<00:07,  3.08it/s]Calibration Progress(Phase 1):  62%|██████▏   | 37/60 [00:12<00:07,  3.08it/s]Calibration Progress(Phase 1):  63%|██████▎   | 38/60 [00:12<00:07,  3.08it/s]Calibration Progress(Phase 1):  65%|██████▌   | 39/60 [00:13<00:06,  3.09it/s]Calibration Progress(Phase 1):  67%|██████▋   | 40/60 [00:13<00:06,  3.09it/s]Calibration Progress(Phase 1):  68%|██████▊   | 41/60 [00:13<00:06,  3.09it/s]Calibration Progress(Phase 1):  70%|███████   | 42/60 [00:14<00:05,  3.09it/s]Calibration Progress(Phase 1):  72%|███████▏  | 43/60 [00:14<00:05,  3.09it/s]Calibration Progress(Phase 1):  73%|███████▎  | 44/60 [00:14<00:05,  3.09it/s]Calibration Progress(Phase 1):  75%|███████▌  | 45/60 [00:15<00:04,  3.09it/s]Calibration Progress(Phase 1):  77%|███████▋  | 46/60 [00:15<00:04,  3.08it/s]Calibration Progress(Phase 1):  78%|███████▊  | 47/60 [00:15<00:04,  3.06it/s]Calibration Progress(Phase 1):  80%|████████  | 48/60 [00:16<00:03,  3.07it/s]Calibration Progress(Phase 1):  82%|████████▏ | 49/60 [00:16<00:03,  3.07it/s]Calibration Progress(Phase 1):  83%|████████▎ | 50/60 [00:16<00:03,  3.07it/s]Calibration Progress(Phase 1):  85%|████████▌ | 51/60 [00:17<00:02,  3.05it/s]Calibration Progress(Phase 1):  87%|████████▋ | 52/60 [00:17<00:02,  3.06it/s]Calibration Progress(Phase 1):  88%|████████▊ | 53/60 [00:17<00:02,  3.06it/s]Calibration Progress(Phase 1):  90%|█████████ | 54/60 [00:18<00:01,  3.05it/s]Calibration Progress(Phase 1):  92%|█████████▏| 55/60 [00:18<00:01,  3.05it/s]Calibration Progress(Phase 1):  93%|█████████▎| 56/60 [00:18<00:01,  3.07it/s]Calibration Progress(Phase 1):  95%|█████████▌| 57/60 [00:19<00:00,  3.07it/s]Calibration Progress(Phase 1):  97%|█████████▋| 58/60 [00:19<00:00,  3.06it/s]Calibration Progress(Phase 1):  98%|█████████▊| 59/60 [00:19<00:00,  3.07it/s]Calibration Progress(Phase 1): 100%|██████████| 60/60 [00:20<00:00,  3.07it/s]Calibration Progress(Phase 1): 100%|██████████| 60/60 [00:20<00:00,  2.99it/s]
-[19:00:42] AX Quantization Alignment Pass Running ...     
-[19:00:42] AX Refine Int Parameter Pass Running ...       
-[19:00:43] AX Refine Scale Pass Running ...               
-[19:00:43] AX Passive Parameter Quantization Running ...  
-[19:00:43] AX Parameter Baking Pass Running ...           
+[01:15:49] AX Set MixPrecision Pass Running ...           
+[01:15:49] AX Set LN Quant dtype Quant Pass Running ...   
+[01:15:49] AX Refine Operation Config Pass Running ...    
+[01:15:49] AX Tanh Operation Format Pass Running ...      
+[01:15:49] AX Confused Op Refine Pass Running ...         
+[01:15:50] AX Quantization Fusion Pass Running ...        
+[01:15:50] AX Quantization Simplify Pass Running ...      
+[01:15:50] AX Parameter Quantization Pass Running ...     
+[01:15:54] AX Runtime Calibration Pass Running ...        
+Calibration Progress(Phase 1):   0%|          | 0/60 [00:00<?, ?it/s]Calibration Progress(Phase 1):   2%|▏         | 1/60 [00:00<00:23,  2.51it/s]Calibration Progress(Phase 1):   3%|▎         | 2/60 [00:00<00:21,  2.74it/s]Calibration Progress(Phase 1):   5%|▌         | 3/60 [00:01<00:20,  2.81it/s]Calibration Progress(Phase 1):   7%|▋         | 4/60 [00:01<00:19,  2.87it/s]Calibration Progress(Phase 1):   8%|▊         | 5/60 [00:01<00:19,  2.88it/s]Calibration Progress(Phase 1):  10%|█         | 6/60 [00:02<00:18,  2.89it/s]Calibration Progress(Phase 1):  12%|█▏        | 7/60 [00:02<00:18,  2.93it/s]Calibration Progress(Phase 1):  13%|█▎        | 8/60 [00:02<00:17,  2.94it/s]Calibration Progress(Phase 1):  15%|█▌        | 9/60 [00:03<00:17,  2.95it/s]Calibration Progress(Phase 1):  17%|█▋        | 10/60 [00:03<00:17,  2.94it/s]Calibration Progress(Phase 1):  18%|█▊        | 11/60 [00:03<00:16,  2.92it/s]Calibration Progress(Phase 1):  20%|██        | 12/60 [00:04<00:16,  2.91it/s]Calibration Progress(Phase 1):  22%|██▏       | 13/60 [00:04<00:16,  2.90it/s]Calibration Progress(Phase 1):  23%|██▎       | 14/60 [00:04<00:15,  2.90it/s]Calibration Progress(Phase 1):  25%|██▌       | 15/60 [00:05<00:15,  2.89it/s]Calibration Progress(Phase 1):  27%|██▋       | 16/60 [00:05<00:15,  2.89it/s]Calibration Progress(Phase 1):  28%|██▊       | 17/60 [00:05<00:14,  2.88it/s]Calibration Progress(Phase 1):  30%|███       | 18/60 [00:06<00:14,  2.89it/s]Calibration Progress(Phase 1):  32%|███▏      | 19/60 [00:06<00:14,  2.91it/s]Calibration Progress(Phase 1):  33%|███▎      | 20/60 [00:06<00:13,  2.93it/s]Calibration Progress(Phase 1):  35%|███▌      | 21/60 [00:07<00:13,  2.95it/s]Calibration Progress(Phase 1):  37%|███▋      | 22/60 [00:07<00:12,  2.96it/s]Calibration Progress(Phase 1):  38%|███▊      | 23/60 [00:07<00:12,  2.97it/s]Calibration Progress(Phase 1):  40%|████      | 24/60 [00:08<00:12,  2.99it/s]Calibration Progress(Phase 1):  42%|████▏     | 25/60 [00:08<00:11,  3.00it/s]Calibration Progress(Phase 1):  43%|████▎     | 26/60 [00:08<00:11,  2.99it/s]Calibration Progress(Phase 1):  45%|████▌     | 27/60 [00:09<00:10,  3.00it/s]Calibration Progress(Phase 1):  47%|████▋     | 28/60 [00:09<00:10,  2.98it/s]Calibration Progress(Phase 1):  48%|████▊     | 29/60 [00:09<00:10,  2.98it/s]Calibration Progress(Phase 1):  50%|█████     | 30/60 [00:10<00:10,  2.97it/s]Calibration Progress(Phase 1):  52%|█████▏    | 31/60 [00:10<00:09,  2.97it/s]Calibration Progress(Phase 1):  53%|█████▎    | 32/60 [00:10<00:09,  2.98it/s]Calibration Progress(Phase 1):  55%|█████▌    | 33/60 [00:11<00:09,  2.97it/s]Calibration Progress(Phase 1):  57%|█████▋    | 34/60 [00:11<00:08,  2.97it/s]Calibration Progress(Phase 1):  58%|█████▊    | 35/60 [00:11<00:08,  2.98it/s]Calibration Progress(Phase 1):  60%|██████    | 36/60 [00:12<00:08,  2.98it/s]Calibration Progress(Phase 1):  62%|██████▏   | 37/60 [00:12<00:07,  2.97it/s]Calibration Progress(Phase 1):  63%|██████▎   | 38/60 [00:12<00:07,  2.99it/s]Calibration Progress(Phase 1):  65%|██████▌   | 39/60 [00:13<00:07,  2.99it/s]Calibration Progress(Phase 1):  67%|██████▋   | 40/60 [00:13<00:06,  2.99it/s]Calibration Progress(Phase 1):  68%|██████▊   | 41/60 [00:13<00:06,  2.99it/s]Calibration Progress(Phase 1):  70%|███████   | 42/60 [00:14<00:06,  2.99it/s]Calibration Progress(Phase 1):  72%|███████▏  | 43/60 [00:14<00:05,  3.00it/s]Calibration Progress(Phase 1):  73%|███████▎  | 44/60 [00:14<00:05,  2.98it/s]Calibration Progress(Phase 1):  75%|███████▌  | 45/60 [00:15<00:05,  2.97it/s]Calibration Progress(Phase 1):  77%|███████▋  | 46/60 [00:15<00:04,  2.97it/s]Calibration Progress(Phase 1):  78%|███████▊  | 47/60 [00:15<00:04,  2.97it/s]Calibration Progress(Phase 1):  80%|████████  | 48/60 [00:16<00:04,  2.98it/s]Calibration Progress(Phase 1):  82%|████████▏ | 49/60 [00:16<00:03,  2.95it/s]Calibration Progress(Phase 1):  83%|████████▎ | 50/60 [00:17<00:03,  2.90it/s]Calibration Progress(Phase 1):  85%|████████▌ | 51/60 [00:17<00:03,  2.94it/s]Calibration Progress(Phase 1):  87%|████████▋ | 52/60 [00:17<00:02,  2.96it/s]Calibration Progress(Phase 1):  88%|████████▊ | 53/60 [00:17<00:02,  2.97it/s]Calibration Progress(Phase 1):  90%|█████████ | 54/60 [00:18<00:02,  2.98it/s]Calibration Progress(Phase 1):  92%|█████████▏| 55/60 [00:18<00:01,  3.00it/s]Calibration Progress(Phase 1):  93%|█████████▎| 56/60 [00:18<00:01,  3.00it/s]Calibration Progress(Phase 1):  95%|█████████▌| 57/60 [00:19<00:00,  3.00it/s]Calibration Progress(Phase 1):  97%|█████████▋| 58/60 [00:19<00:00,  2.99it/s]Calibration Progress(Phase 1):  98%|█████████▊| 59/60 [00:19<00:00,  2.98it/s]Calibration Progress(Phase 1): 100%|██████████| 60/60 [00:20<00:00,  2.99it/s]Calibration Progress(Phase 1): 100%|██████████| 60/60 [00:20<00:00,  2.95it/s]
+[01:16:15] AX Quantization Alignment Pass Running ...     
+[01:16:15] AX Refine Int Parameter Pass Running ...       
+[01:16:16] AX Refine Scale Pass Running ...               
+[01:16:16] AX Passive Parameter Quantization Running ...  
+[01:16:16] AX Parameter Baking Pass Running ...           
 --------- Network Snapshot ---------
 Num of Op:                    [243]
 Num of Quantized Op:          [243]
@@ -725,7 +725,7 @@ quant.axmodel export success:
 ===>export debug_data to folder: /ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_dit_frame_cached_1/quant/debug/numpy/float
 ===>export io data to folder: /ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_dit_frame_cached_1/quant/debug/io
 Building native ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00
-2026-12-17 19:00:48.076 | WARNING  | axnn.yamain.command.precision_analysis:quant_precision_analysis:378 - tensor /Unsqueeze_output_0 content all 0/1, cosine distance overwrite to 1.0
+2026-12-18 01:16:20.835 | WARNING  | axnn.yamain.command.precision_analysis:quant_precision_analysis:378 - tensor /Unsqueeze_output_0 content all 0/1, cosine distance overwrite to 1.0
                   Quant Precision Table【EndToEnd Reference】                   
 ┏━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━┳━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━┓
 ┃          ┃         ┃ Output   ┃         ┃       ┃        ┃         ┃         ┃
@@ -733,12 +733,6 @@ Building native ━━━━━━━━━━━━━━━━━━━━━�
 ┡━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━╇━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━┩
 │ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
 │          │         │          │   64)   │       │        │         │         │
-├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
-│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
-│          │         │          │   64)   │       │        │         │         │
-├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
-│ /Add     │ AxQuan… │ /Add_ou… │   (1,   │ FP32  │  U16   │ 1.00000 │ 0.00000 │
-│          │         │          │  1024)  │       │        │         │         │
 ├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
 │ /Gather  │ AxGath… │ /Gather… │   (1,   │ FP32  │  U16   │ 1.00000 │ 0.00000 │
 │          │         │          │  6144)  │       │        │         │         │
@@ -752,13 +746,13 @@ Building native ━━━━━━━━━━━━━━━━━━━━━�
 │ /Gather… │ AxGath… │ /Gather… │   (1,   │ FP32  │  U16   │ 1.00000 │ 0.00000 │
 │          │         │          │  6144)  │       │        │         │         │
 ├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
-│ op_50:o… │ AxQuan… │ /cond_p… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
+│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
+│          │         │          │   64)   │       │        │         │         │
+├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
+│ /Add     │ AxQuan… │ /Add_ou… │   (1,   │ FP32  │  U16   │ 1.00000 │ 0.00000 │
 │          │         │          │  1024)  │       │        │         │         │
 ├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
 │ op_51:o… │ AxQuan… │ /in_pro… │ (1, 1,  │ FP32  │  U16   │ 0.99998 │ 0.00001 │
-│          │         │          │  1024)  │       │        │         │         │
-├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
-│ /Add_1   │ AxQuan… │ /Add_1_… │   (1,   │ FP32  │  U16   │ 1.00000 │ 0.00000 │
 │          │         │          │  1024)  │       │        │         │         │
 ├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
 │ /Slice_3 │ AxSlice │ /Slice_… │   (1,   │ FP32  │  U16   │ 1.00000 │ 0.00000 │
@@ -833,82 +827,85 @@ Building native ━━━━━━━━━━━━━━━━━━━━━�
 │ /Slice_… │ AxSlice │ /Slice_… │   (1,   │ FP32  │  U16   │ 1.00000 │ 0.00000 │
 │          │         │          │  1024)  │       │        │         │         │
 ├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
+│ op_50:o… │ AxQuan… │ /cond_p… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
+│          │         │          │  1024)  │       │        │         │         │
+├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
+│ /Add_1   │ AxQuan… │ /Add_1_… │   (1,   │ FP32  │  U16   │ 1.00000 │ 0.00000 │
+│          │         │          │  1024)  │       │        │         │         │
+├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
+│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
+│          │         │          │  1024)  │       │        │         │         │
+├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
+│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
+│          │         │          │  1024)  │       │        │         │         │
+├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
+│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
+│          │         │          │  1024)  │       │        │         │         │
+├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
+│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
+│          │         │          │  1024)  │       │        │         │         │
+├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
+│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
+│          │         │          │  1024)  │       │        │         │         │
+├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
+│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
+│          │         │          │  1024)  │       │        │         │         │
+├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
+│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
+│          │         │          │  1024)  │       │        │         │         │
+├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
+│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
+│          │         │          │  1024)  │       │        │         │         │
+├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
+│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
+│          │         │          │  1024)  │       │        │         │         │
+├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
+│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
+│          │         │          │  1024)  │       │        │         │         │
+├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
+│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
+│          │         │          │  1024)  │       │        │         │         │
+├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
+│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
+│          │         │          │  1024)  │       │        │         │         │
+├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
+│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
+│          │         │          │  1024)  │       │        │         │         │
+├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
+│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
+│          │         │          │  1024)  │       │        │         │         │
+├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
+│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
+│          │         │          │  1024)  │       │        │         │         │
+├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
+│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
+│          │         │          │  1024)  │       │        │         │         │
+├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
+│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
+│          │         │          │  1024)  │       │        │         │         │
+├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
+│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
+│          │         │          │  1024)  │       │        │         │         │
+├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
+│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
+│          │         │          │  1024)  │       │        │         │         │
+├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
+│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
+│          │         │          │  1024)  │       │        │         │         │
+├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
+│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
+│          │         │          │  1024)  │       │        │         │         │
+├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
+│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
+│          │         │          │  1024)  │       │        │         │         │
+├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
+│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
+│          │         │          │  1024)  │       │        │         │         │
+├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
+│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
+│          │         │          │  1024)  │       │        │         │         │
+├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
 │ /Add_2   │ AxQuan… │ /Add_2_… │   (1,   │ FP32  │  U16   │ 1.00000 │ 0.00000 │
-│          │         │          │  1024)  │       │        │         │         │
-├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
-│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
-│          │         │          │  1024)  │       │        │         │         │
-├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
-│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
-│          │         │          │  1024)  │       │        │         │         │
-├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
-│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
-│          │         │          │  1024)  │       │        │         │         │
-├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
-│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
-│          │         │          │  1024)  │       │        │         │         │
-├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
-│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
-│          │         │          │  1024)  │       │        │         │         │
-├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
-│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
-│          │         │          │  1024)  │       │        │         │         │
-├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
-│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
-│          │         │          │  1024)  │       │        │         │         │
-├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
-│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
-│          │         │          │  1024)  │       │        │         │         │
-├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
-│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
-│          │         │          │  1024)  │       │        │         │         │
-├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
-│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
-│          │         │          │  1024)  │       │        │         │         │
-├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
-│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
-│          │         │          │  1024)  │       │        │         │         │
-├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
-│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
-│          │         │          │  1024)  │       │        │         │         │
-├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
-│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
-│          │         │          │  1024)  │       │        │         │         │
-├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
-│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
-│          │         │          │  1024)  │       │        │         │         │
-├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
-│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
-│          │         │          │  1024)  │       │        │         │         │
-├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
-│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
-│          │         │          │  1024)  │       │        │         │         │
-├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
-│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
-│          │         │          │  1024)  │       │        │         │         │
-├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
-│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
-│          │         │          │  1024)  │       │        │         │         │
-├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
-│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
-│          │         │          │  1024)  │       │        │         │         │
-├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
-│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
-│          │         │          │  1024)  │       │        │         │         │
-├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
-│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
-│          │         │          │  1024)  │       │        │         │         │
-├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
-│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
-│          │         │          │  1024)  │       │        │         │         │
-├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
-│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
-│          │         │          │  1024)  │       │        │         │         │
-├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
-│ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
-│          │         │          │  1024)  │       │        │         │         │
-├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
-│ /Add_3   │ AxQuan… │ /Add_3_… │   (1,   │ FP32  │  U16   │ 1.00000 │ 0.00000 │
 │          │         │          │  1024)  │       │        │         │         │
 ├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
 │ /Add_7   │ AxQuan… │ /Add_7_… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
@@ -957,6 +954,9 @@ Building native ━━━━━━━━━━━━━━━━━━━━━�
 │          │         │          │  1024)  │       │        │         │         │
 ├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
 │ /Add_36  │ AxQuan… │ /Add_36… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
+│          │         │          │  1024)  │       │        │         │         │
+├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
+│ /Add_3   │ AxQuan… │ /Add_3_… │   (1,   │ FP32  │  U16   │ 1.00000 │ 0.00000 │
 │          │         │          │  1024)  │       │        │         │         │
 ├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
 │ /Unsque… │ AxResh… │ /Unsque… │ (1, 1,  │ FP32  │  U16   │ 1.00000 │ 0.00000 │
@@ -1462,34 +1462,34 @@ Building native ━━━━━━━━━━━━━━━━━━━━━�
 ├──────────┼─────────┼──────────┼─────────┼───────┼────────┼─────────┼─────────┤
 │ scaled_… │ AxDequ… │ scaled_… │ (1, 64) │ FP32  │  FP32  │ 0.99990 │ 0.00019 │
 └──────────┴─────────┴──────────┴─────────┴───────┴────────┴─────────┴─────────┘
-2026-12-17 19:00:48.696 | INFO     | axnn.yamain.command.precision_analysis:quant_precision_analysis:404 - save precision analysis table to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_dit_frame_cached_1/quant/debug/precision_analysis_table.txt]
-2026-12-17 19:00:48.702 | INFO     | axnn.yamain.command.precision_analysis:quant_precision_analysis:412 - save precision analysis graph to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_dit_frame_cached_1/quant/debug/precision_analysis.mmd]
+2026-12-18 01:16:21.377 | INFO     | axnn.yamain.command.precision_analysis:quant_precision_analysis:404 - save precision analysis table to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_dit_frame_cached_1/quant/debug/precision_analysis_table.txt]
+2026-12-18 01:16:21.382 | INFO     | axnn.yamain.command.precision_analysis:quant_precision_analysis:412 - save precision analysis graph to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_dit_frame_cached_1/quant/debug/precision_analysis.mmd]
 Building native ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00
-2026-12-17 19:00:48.908 | INFO     | axnn.yamain.command.build:compile_ptq_model:1169 - group 0 compiler transformation
-2026-12-17 19:00:48.910 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [scaled_latent]
-2026-12-17 19:00:48.912 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: noise, float32, (1, 64)
-2026-12-17 19:00:48.913 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: hidden, float32, (1, 1024)
-2026-12-17 19:00:48.913 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: previous, float32, (1, 64)
-2026-12-17 19:00:48.913 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: times, float32, (1, 1024)
-2026-12-17 19:00:48.913 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: delta, float32, (1, 1024)
-2026-12-17 19:00:48.913 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: strength, float32, (1, 1024)
-2026-12-17 19:00:48.913 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: step_condition, float32, (1, 1024)
-2026-12-17 19:00:48.913 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: modulation, float32, (4, 1, 6144)
-2026-12-17 19:00:49.008 | INFO     | axnn.yamain.command.build:compile_ptq_model:1190 - group 0 QuantAxModel macs: 359,301,120
-2026-12-17 19:00:49.125 | INFO     | axnn.yamain.command.build:compile_ptq_model:1325 - subgraph [0], group: 0, type: GraphType.NPU
-2026-12-17 19:00:49.126 | INFO     | axnn.yamain.compiler.npu_backend_compiler:compile:207 - compile npu subgraph [0]
-tiling op...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 261/261 0:00:13
+2026-12-18 01:16:21.554 | INFO     | axnn.yamain.command.build:compile_ptq_model:1169 - group 0 compiler transformation
+2026-12-18 01:16:21.555 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [scaled_latent]
+2026-12-18 01:16:21.557 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: noise, float32, (1, 64)
+2026-12-18 01:16:21.557 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: hidden, float32, (1, 1024)
+2026-12-18 01:16:21.557 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: previous, float32, (1, 64)
+2026-12-18 01:16:21.557 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: times, float32, (1, 1024)
+2026-12-18 01:16:21.557 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: delta, float32, (1, 1024)
+2026-12-18 01:16:21.557 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: strength, float32, (1, 1024)
+2026-12-18 01:16:21.557 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: step_condition, float32, (1, 1024)
+2026-12-18 01:16:21.558 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: modulation, float32, (4, 1, 6144)
+2026-12-18 01:16:21.644 | INFO     | axnn.yamain.command.build:compile_ptq_model:1190 - group 0 QuantAxModel macs: 359,301,120
+2026-12-18 01:16:21.764 | INFO     | axnn.yamain.command.build:compile_ptq_model:1325 - subgraph [0], group: 0, type: GraphType.NPU
+2026-12-18 01:16:21.765 | INFO     | axnn.yamain.compiler.npu_backend_compiler:compile:207 - compile npu subgraph [0]
+tiling op...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 261/261 0:00:12
 new_ddr_tensor = []
 build op serially...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 194/194 0:00:25
 build op...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 263/263 0:00:00
-add ddr swap...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4491/4491 0:00:09
-calc input dependencies...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8229/8229 0:00:01
-calc output dependencies...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8229/8229 0:00:05
-assign eu heuristic   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8229/8229 0:00:04
-assign eu onepass   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8229/8229 0:00:00
-assign eu greedy   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8229/8229 0:00:00
-2026-12-17 19:01:53.124 | INFO     | axnn.yasched.test_onepass:results2model_gen:3380 - clear job deps
-2026-12-17 19:01:53.124 | INFO     | axnn.yasched.test_onepass:results2model_gen:3381 - max_cycle = 3,342,192
-build jobs   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8229/8229 0:00:07
-2026-12-17 19:02:01.916 | INFO     | axnn.yamain.compiler.npu_backend_compiler:compile:318 - assemble model [0] [subgraph_npu_0] b1
-2026-12-17 19:02:15.429 | INFO     | axnn.yamain.command.build:compile_ptq_model:1372 - fuse 1 subgraph(s)
+add ddr swap...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4514/4514 0:00:09
+calc input dependencies...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8256/8256 0:00:01
+calc output dependencies...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8256/8256 0:00:05
+assign eu heuristic   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8256/8256 0:00:18
+assign eu onepass   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8256/8256 0:00:00
+assign eu greedy   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8256/8256 0:00:01
+2026-12-18 01:17:39.672 | INFO     | axnn.yasched.test_onepass:results2model_gen:3380 - clear job deps
+2026-12-18 01:17:39.672 | INFO     | axnn.yasched.test_onepass:results2model_gen:3381 - max_cycle = 3,332,269
+build jobs   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8256/8256 0:00:07
+2026-12-18 01:17:49.114 | INFO     | axnn.yamain.compiler.npu_backend_compiler:compile:318 - assemble model [0] [subgraph_npu_0] b1
+2026-12-18 01:18:03.158 | INFO     | axnn.yamain.command.build:compile_ptq_model:1372 - fuse 1 subgraph(s)

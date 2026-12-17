@@ -26,16 +26,16 @@ SMOOTH_QUANT = True
 PRECISION_ANALYSIS = True
 
 SPECS = {
-    "audio_vae_encode": dict(npu="NPU1", onnxsim=True, transformer=False, special="vae"),
-    "spk_body": dict(npu="NPU1", onnxsim=False, transformer=False),
-    "audio_vae_decode_chunk": dict(npu="NPU1", onnxsim=False, transformer=False,
+    "audio_vae_encode": dict(npu="NPU3", onnxsim=True, transformer=False, special="vae"),
+    "spk_body": dict(npu="NPU3", onnxsim=False, transformer=False),
+    "audio_vae_decode_chunk": dict(npu="NPU3", onnxsim=False, transformer=False,
                                    special="vae_stream"),
-    "hojo_qwen_prefill_256": dict(npu="NPU1", onnxsim=False, transformer=True),
-    "hojo_qwen_prefill_512": dict(npu="NPU1", onnxsim=False, transformer=True),
-    "hojo_qwen_decode_256": dict(npu="NPU1", onnxsim=False, transformer=True),
-    "hojo_qwen_decode_512": dict(npu="NPU1", onnxsim=False, transformer=True),
-    "hojo_dit_frame_cached_1": dict(npu="NPU1", onnxsim=False, transformer=False),
-    "hojo_dit_frame_cached_4": dict(npu="NPU1", onnxsim=False, transformer=False),
+    "hojo_qwen_prefill_256": dict(npu="NPU3", onnxsim=False, transformer=True),
+    "hojo_qwen_prefill_512": dict(npu="NPU3", onnxsim=False, transformer=True),
+    "hojo_qwen_decode_256": dict(npu="NPU3", onnxsim=False, transformer=True),
+    "hojo_qwen_decode_512": dict(npu="NPU3", onnxsim=False, transformer=True),
+    "hojo_dit_frame_cached_1": dict(npu="NPU3", onnxsim=False, transformer=False),
+    "hojo_dit_frame_cached_4": dict(npu="NPU3", onnxsim=False, transformer=False),
 }
 
 

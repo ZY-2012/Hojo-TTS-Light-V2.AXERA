@@ -59,28 +59,28 @@
 +--------------+----------------------------+
 |  Model Size  |         266.07 MB          |
 +--------------+----------------------------+
-2026-12-17 18:57:59.778 | WARNING  | axnn.yamain.command.build:fill_default:247 - force onnxsim due to found op_type in {'Constant', 'ConstantOfShape'}
-2026-12-17 18:57:59.778 | WARNING  | axnn.yamain.command.build:fill_default:318 - apply default output processor configuration to ['hidden', 'new_k_0', 'new_v_0', 'new_k_1', 'new_v_1', 'new_k_2', 'new_v_2', 'new_k_3', 'new_v_3', 'new_k_4', 'new_v_4', 'new_k_5', 'new_v_5', 'new_k_6', 'new_v_6']
-2026-12-17 18:57:59.797 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/embed.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/embed]...
-2026-12-17 18:57:59.800 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/mask_add.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/mask_add]...
-2026-12-17 18:57:59.802 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/cos.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/cos]...
-2026-12-17 18:57:59.804 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/sin.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/sin]...
-2026-12-17 18:57:59.806 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/past_k_0.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/past_k_0]...
-2026-12-17 18:57:59.849 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/past_v_0.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/past_v_0]...
-2026-12-17 18:57:59.890 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/past_k_1.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/past_k_1]...
-2026-12-17 18:57:59.932 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/past_v_1.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/past_v_1]...
-2026-12-17 18:57:59.975 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/past_k_2.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/past_k_2]...
-2026-12-17 18:58:00.018 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/past_v_2.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/past_v_2]...
-2026-12-17 18:58:00.060 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/past_k_3.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/past_k_3]...
-2026-12-17 18:58:00.102 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/past_v_3.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/past_v_3]...
-2026-12-17 18:58:00.145 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/past_k_4.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/past_k_4]...
-2026-12-17 18:58:00.190 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/past_v_4.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/past_v_4]...
-2026-12-17 18:58:00.236 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/past_k_5.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/past_k_5]...
-2026-12-17 18:58:00.282 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/past_v_5.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/past_v_5]...
-2026-12-17 18:58:00.324 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/past_k_6.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/past_k_6]...
-2026-12-17 18:58:00.366 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/past_v_6.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/past_v_6]...
-2026-12-17 18:58:00.471 | WARNING  | axnn.yamain.command.load_model:optimize_onnx_model:900 - parse onnx with random data, because parse_input_samples is None or opt.input_tensor_infos is not None
-2026-12-17 18:58:01.208 | INFO     | axnn.frontend.parsers.onnx_parser:parse_onnx_model_proto:112 - onnxslim...
+2026-12-18 01:13:26.827 | WARNING  | axnn.yamain.command.build:fill_default:247 - force onnxsim due to found op_type in {'ConstantOfShape', 'Constant'}
+2026-12-18 01:13:26.827 | WARNING  | axnn.yamain.command.build:fill_default:318 - apply default output processor configuration to ['hidden', 'new_k_0', 'new_v_0', 'new_k_1', 'new_v_1', 'new_k_2', 'new_v_2', 'new_k_3', 'new_v_3', 'new_k_4', 'new_v_4', 'new_k_5', 'new_v_5', 'new_k_6', 'new_v_6']
+2026-12-18 01:13:26.847 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/embed.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/embed]...
+2026-12-18 01:13:26.850 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/mask_add.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/mask_add]...
+2026-12-18 01:13:26.852 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/cos.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/cos]...
+2026-12-18 01:13:26.854 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/sin.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/sin]...
+2026-12-18 01:13:26.857 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/past_k_0.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/past_k_0]...
+2026-12-18 01:13:26.900 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/past_v_0.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/past_v_0]...
+2026-12-18 01:13:26.941 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/past_k_1.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/past_k_1]...
+2026-12-18 01:13:26.985 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/past_v_1.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/past_v_1]...
+2026-12-18 01:13:27.029 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/past_k_2.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/past_k_2]...
+2026-12-18 01:13:27.073 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/past_v_2.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/past_v_2]...
+2026-12-18 01:13:27.116 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/past_k_3.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/past_k_3]...
+2026-12-18 01:13:27.159 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/past_v_3.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/past_v_3]...
+2026-12-18 01:13:27.202 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/past_k_4.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/past_k_4]...
+2026-12-18 01:13:27.244 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/past_v_4.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/past_v_4]...
+2026-12-18 01:13:27.289 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/past_k_5.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/past_k_5]...
+2026-12-18 01:13:27.332 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/past_v_5.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/past_v_5]...
+2026-12-18 01:13:27.375 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/past_k_6.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/past_k_6]...
+2026-12-18 01:13:27.418 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/hojo_qwen_decode_512/past_v_6.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/dataset/past_v_6]...
+2026-12-18 01:13:27.525 | WARNING  | axnn.yamain.command.load_model:optimize_onnx_model:900 - parse onnx with random data, because parse_input_samples is None or opt.input_tensor_infos is not None
+2026-12-18 01:13:28.295 | INFO     | axnn.frontend.parsers.onnx_parser:parse_onnx_model_proto:112 - onnxslim...
 +--------------+----------------------------+----------------------------+
 |  Model Name  |         OnnxModel          |         OnnxModel          |
 +--------------+----------------------------+----------------------------+
@@ -142,41 +142,41 @@
 +--------------+----------------------------+----------------------------+
 |  Model Size  |         266.07 MB          |         266.07 MB          |
 +--------------+----------------------------+----------------------------+
-| Elapsed Time |                          2.51 s                         |
+| Elapsed Time |                          2.98 s                         |
 +--------------+----------------------------+----------------------------+
-Building onnx ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:12
-2026-12-17 18:58:26.041 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [hidden], (1, 1024), float32 successfully!
-2026-12-17 18:58:26.042 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [new_k_0], (1, 4, 1, 128), float32 successfully!
-2026-12-17 18:58:26.043 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [new_v_0], (1, 4, 1, 128), float32 successfully!
-2026-12-17 18:58:26.043 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [new_k_1], (1, 4, 1, 128), float32 successfully!
-2026-12-17 18:58:26.043 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [new_v_1], (1, 4, 1, 128), float32 successfully!
-2026-12-17 18:58:26.044 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [new_k_2], (1, 4, 1, 128), float32 successfully!
-2026-12-17 18:58:26.044 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [new_v_2], (1, 4, 1, 128), float32 successfully!
-2026-12-17 18:58:26.044 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [new_k_3], (1, 4, 1, 128), float32 successfully!
-2026-12-17 18:58:26.045 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [new_v_3], (1, 4, 1, 128), float32 successfully!
-2026-12-17 18:58:26.045 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [new_k_4], (1, 4, 1, 128), float32 successfully!
-2026-12-17 18:58:26.045 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [new_v_4], (1, 4, 1, 128), float32 successfully!
-2026-12-17 18:58:26.046 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [new_k_5], (1, 4, 1, 128), float32 successfully!
-2026-12-17 18:58:26.046 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [new_v_5], (1, 4, 1, 128), float32 successfully!
-2026-12-17 18:58:26.046 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [new_k_6], (1, 4, 1, 128), float32 successfully!
-2026-12-17 18:58:26.047 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [new_v_6], (1, 4, 1, 128), float32 successfully!
-2026-12-17 18:58:26.073 | WARNING  | axnn.yamain.command.load_model:optimize_onnx_model:920 - modify input shape to {'embed': (1, 1, 1024), 'mask_add': (1, 1, 1, 513), 'cos': (1, 1, 1, 128), 'sin': (1, 1, 1, 128), 'past_k_0': (1, 4, 512, 128), 'past_v_0': (1, 4, 512, 128), 'past_k_1': (1, 4, 512, 128), 'past_v_1': (1, 4, 512, 128), 'past_k_2': (1, 4, 512, 128), 'past_v_2': (1, 4, 512, 128), 'past_k_3': (1, 4, 512, 128), 'past_v_3': (1, 4, 512, 128), 'past_k_4': (1, 4, 512, 128), 'past_v_4': (1, 4, 512, 128), 'past_k_5': (1, 4, 512, 128), 'past_v_5': (1, 4, 512, 128), 'past_k_6': (1, 4, 512, 128), 'past_v_6': (1, 4, 512, 128)}
-2026-12-17 18:58:45.354 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [hidden], (1, 1024), float32 successfully!
-2026-12-17 18:58:45.355 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [new_k_0], (1, 4, 1, 128), float32 successfully!
-2026-12-17 18:58:45.356 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [new_v_0], (1, 4, 1, 128), float32 successfully!
-2026-12-17 18:58:45.356 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [new_k_1], (1, 4, 1, 128), float32 successfully!
-2026-12-17 18:58:45.357 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [new_v_1], (1, 4, 1, 128), float32 successfully!
-2026-12-17 18:58:45.357 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [new_k_2], (1, 4, 1, 128), float32 successfully!
-2026-12-17 18:58:45.358 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [new_v_2], (1, 4, 1, 128), float32 successfully!
-2026-12-17 18:58:45.358 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [new_k_3], (1, 4, 1, 128), float32 successfully!
-2026-12-17 18:58:45.359 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [new_v_3], (1, 4, 1, 128), float32 successfully!
-2026-12-17 18:58:45.360 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [new_k_4], (1, 4, 1, 128), float32 successfully!
-2026-12-17 18:58:45.360 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [new_v_4], (1, 4, 1, 128), float32 successfully!
-2026-12-17 18:58:45.360 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [new_k_5], (1, 4, 1, 128), float32 successfully!
-2026-12-17 18:58:45.361 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [new_v_5], (1, 4, 1, 128), float32 successfully!
-2026-12-17 18:58:45.362 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [new_k_6], (1, 4, 1, 128), float32 successfully!
-2026-12-17 18:58:45.362 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [new_v_6], (1, 4, 1, 128), float32 successfully!
-2026-12-17 18:58:45.398 | INFO     | axnn.yamain.command.build:quant:867 - save optimized onnx to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/frontend/optimized.onnx]
+Building onnx ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:15
+2026-12-18 01:13:56.924 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [hidden], (1, 1024), float32 successfully!
+2026-12-18 01:13:56.925 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [new_k_0], (1, 4, 1, 128), float32 successfully!
+2026-12-18 01:13:56.926 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [new_v_0], (1, 4, 1, 128), float32 successfully!
+2026-12-18 01:13:56.926 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [new_k_1], (1, 4, 1, 128), float32 successfully!
+2026-12-18 01:13:56.926 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [new_v_1], (1, 4, 1, 128), float32 successfully!
+2026-12-18 01:13:56.926 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [new_k_2], (1, 4, 1, 128), float32 successfully!
+2026-12-18 01:13:56.927 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [new_v_2], (1, 4, 1, 128), float32 successfully!
+2026-12-18 01:13:56.927 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [new_k_3], (1, 4, 1, 128), float32 successfully!
+2026-12-18 01:13:56.927 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [new_v_3], (1, 4, 1, 128), float32 successfully!
+2026-12-18 01:13:56.928 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [new_k_4], (1, 4, 1, 128), float32 successfully!
+2026-12-18 01:13:56.928 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [new_v_4], (1, 4, 1, 128), float32 successfully!
+2026-12-18 01:13:56.929 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [new_k_5], (1, 4, 1, 128), float32 successfully!
+2026-12-18 01:13:56.929 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [new_v_5], (1, 4, 1, 128), float32 successfully!
+2026-12-18 01:13:56.929 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [new_k_6], (1, 4, 1, 128), float32 successfully!
+2026-12-18 01:13:56.930 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [new_v_6], (1, 4, 1, 128), float32 successfully!
+2026-12-18 01:13:56.953 | WARNING  | axnn.yamain.command.load_model:optimize_onnx_model:920 - modify input shape to {'embed': (1, 1, 1024), 'mask_add': (1, 1, 1, 513), 'cos': (1, 1, 1, 128), 'sin': (1, 1, 1, 128), 'past_k_0': (1, 4, 512, 128), 'past_v_0': (1, 4, 512, 128), 'past_k_1': (1, 4, 512, 128), 'past_v_1': (1, 4, 512, 128), 'past_k_2': (1, 4, 512, 128), 'past_v_2': (1, 4, 512, 128), 'past_k_3': (1, 4, 512, 128), 'past_v_3': (1, 4, 512, 128), 'past_k_4': (1, 4, 512, 128), 'past_v_4': (1, 4, 512, 128), 'past_k_5': (1, 4, 512, 128), 'past_v_5': (1, 4, 512, 128), 'past_k_6': (1, 4, 512, 128), 'past_v_6': (1, 4, 512, 128)}
+2026-12-18 01:14:21.400 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [hidden], (1, 1024), float32 successfully!
+2026-12-18 01:14:21.401 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [new_k_0], (1, 4, 1, 128), float32 successfully!
+2026-12-18 01:14:21.401 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [new_v_0], (1, 4, 1, 128), float32 successfully!
+2026-12-18 01:14:21.401 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [new_k_1], (1, 4, 1, 128), float32 successfully!
+2026-12-18 01:14:21.402 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [new_v_1], (1, 4, 1, 128), float32 successfully!
+2026-12-18 01:14:21.402 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [new_k_2], (1, 4, 1, 128), float32 successfully!
+2026-12-18 01:14:21.402 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [new_v_2], (1, 4, 1, 128), float32 successfully!
+2026-12-18 01:14:21.402 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [new_k_3], (1, 4, 1, 128), float32 successfully!
+2026-12-18 01:14:21.403 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [new_v_3], (1, 4, 1, 128), float32 successfully!
+2026-12-18 01:14:21.403 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [new_k_4], (1, 4, 1, 128), float32 successfully!
+2026-12-18 01:14:21.403 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [new_v_4], (1, 4, 1, 128), float32 successfully!
+2026-12-18 01:14:21.403 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [new_k_5], (1, 4, 1, 128), float32 successfully!
+2026-12-18 01:14:21.404 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [new_v_5], (1, 4, 1, 128), float32 successfully!
+2026-12-18 01:14:21.404 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [new_k_6], (1, 4, 1, 128), float32 successfully!
+2026-12-18 01:14:21.404 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [new_v_6], (1, 4, 1, 128), float32 successfully!
+2026-12-18 01:14:21.429 | INFO     | axnn.yamain.command.build:quant:867 - save optimized onnx to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/frontend/optimized.onnx]
                                Quant Config Table                               
 ┏━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┓
 ┃          ┃          ┃ Dataset  ┃ Data      ┃ Tensor   ┃           ┃          ┃
@@ -987,10 +987,10 @@ Quantization calibration will be executed on cpu
 └──────────────────┴─────────────────────────────┴─────────────┴──────────────┘
 Enable Smooth Quant, this pass is used for outlier activation.
 Transformer optimize level: 1
-Statistics Inf tensor:   0%|          | 0/1 [00:00<?, ?it/s]Statistics Inf tensor: 100%|██████████| 1/1 [00:00<00:00,  3.13it/s]Statistics Inf tensor: 100%|██████████| 1/1 [00:00<00:00,  3.12it/s]
+Statistics Inf tensor:   0%|          | 0/1 [00:00<?, ?it/s]Statistics Inf tensor: 100%|██████████| 1/1 [00:00<00:00,  2.19it/s]Statistics Inf tensor: 100%|██████████| 1/1 [00:00<00:00,  2.19it/s]
 [Info]These op contains very big range, maybe cause low precision: ['/Transpose_1', '/Mul_4', '/Slice_2', '/Slice_3', '/Concat_1', '/Mul_7', '/Add_3', '/Concat_2', '/Unsqueeze', '/Tile', '/Reshape_3', '/Transpose_3', '/MatMul', '/Mul_8']
-Analysing Smooth Quantization Error(Phrase 1):   0%|          | 0/8 [00:00<?, ?it/s]Analysing Smooth Quantization Error(Phrase 1):  25%|██▌       | 2/8 [00:00<00:00, 10.37it/s]Analysing Smooth Quantization Error(Phrase 1):  50%|█████     | 4/8 [00:00<00:00, 10.32it/s]Analysing Smooth Quantization Error(Phrase 1):  75%|███████▌  | 6/8 [00:00<00:00, 10.28it/s]Analysing Smooth Quantization Error(Phrase 1): 100%|██████████| 8/8 [00:00<00:00, 10.30it/s]Analysing Smooth Quantization Error(Phrase 1): 100%|██████████| 8/8 [00:00<00:00, 10.30it/s]
-Get Outlier Progress:   0%|          | 0/8 [00:00<?, ?it/s]Get Outlier Progress:  12%|█▎        | 1/8 [00:00<00:04,  1.55it/s]Get Outlier Progress:  25%|██▌       | 2/8 [00:01<00:03,  1.53it/s]Get Outlier Progress:  38%|███▊      | 3/8 [00:02<00:03,  1.48it/s]Get Outlier Progress:  50%|█████     | 4/8 [00:02<00:02,  1.43it/s]Get Outlier Progress:  62%|██████▎   | 5/8 [00:03<00:02,  1.36it/s]Get Outlier Progress:  75%|███████▌  | 6/8 [00:04<00:01,  1.40it/s]Get Outlier Progress:  88%|████████▊ | 7/8 [00:04<00:00,  1.47it/s]Get Outlier Progress: 100%|██████████| 8/8 [00:05<00:00,  1.52it/s]Get Outlier Progress: 100%|██████████| 8/8 [00:05<00:00,  1.47it/s]
+Analysing Smooth Quantization Error(Phrase 1):   0%|          | 0/8 [00:00<?, ?it/s]Analysing Smooth Quantization Error(Phrase 1):  12%|█▎        | 1/8 [00:00<00:00,  8.20it/s]Analysing Smooth Quantization Error(Phrase 1):  25%|██▌       | 2/8 [00:00<00:00,  7.98it/s]Analysing Smooth Quantization Error(Phrase 1):  38%|███▊      | 3/8 [00:00<00:00,  7.85it/s]Analysing Smooth Quantization Error(Phrase 1):  50%|█████     | 4/8 [00:00<00:00,  8.00it/s]Analysing Smooth Quantization Error(Phrase 1):  62%|██████▎   | 5/8 [00:00<00:00,  8.12it/s]Analysing Smooth Quantization Error(Phrase 1):  75%|███████▌  | 6/8 [00:00<00:00,  8.13it/s]Analysing Smooth Quantization Error(Phrase 1):  88%|████████▊ | 7/8 [00:00<00:00,  8.12it/s]Analysing Smooth Quantization Error(Phrase 1): 100%|██████████| 8/8 [00:00<00:00,  8.15it/s]Analysing Smooth Quantization Error(Phrase 1): 100%|██████████| 8/8 [00:00<00:00,  8.09it/s]
+Get Outlier Progress:   0%|          | 0/8 [00:00<?, ?it/s]Get Outlier Progress:  12%|█▎        | 1/8 [00:01<00:07,  1.02s/it]Get Outlier Progress:  25%|██▌       | 2/8 [00:02<00:06,  1.03s/it]Get Outlier Progress:  38%|███▊      | 3/8 [00:03<00:05,  1.04s/it]Get Outlier Progress:  50%|█████     | 4/8 [00:04<00:04,  1.13s/it]Get Outlier Progress:  62%|██████▎   | 5/8 [00:05<00:03,  1.14s/it]Get Outlier Progress:  75%|███████▌  | 6/8 [00:06<00:02,  1.20s/it]Get Outlier Progress:  88%|████████▊ | 7/8 [00:08<00:01,  1.27s/it]Get Outlier Progress: 100%|██████████| 8/8 [00:09<00:00,  1.23s/it]Get Outlier Progress: 100%|██████████| 8/8 [00:09<00:00,  1.18s/it]
 [Info][smooth quant] op conatains outlier: op_8:onnx.FullyConnected ratio(max/mean): 7.515932795682209
 [Info][smooth quant] op conatains outlier: op_43:onnx.FullyConnected ratio(max/mean): 19.579879837971333
 [Info][smooth quant] op conatains outlier: op_36:onnx.FullyConnected ratio(max/mean): 16.595411461111006
@@ -1026,10 +1026,10 @@ Transformer optimize level: 1
 [Info][smooth quant] op conatains outlier: op_42:onnx.FullyConnected ratio(max/mean): 42.56685572337809
 [Info][smooth quant] op conatains outlier: op_35:onnx.FullyConnected ratio(max/mean): 8.752210087167455
 [Info][smooth quant] op conatains outlier: op_21:onnx.FullyConnected ratio(max/mean): 73.01943074001781
-Analysing Smooth Quantization Error(Phrase 2):   0%|          | 0/8 [00:00<?, ?it/s]Analysing Smooth Quantization Error(Phrase 2):  25%|██▌       | 2/8 [00:00<00:00, 11.74it/s]Analysing Smooth Quantization Error(Phrase 2):  50%|█████     | 4/8 [00:00<00:00, 11.74it/s]Analysing Smooth Quantization Error(Phrase 2):  75%|███████▌  | 6/8 [00:00<00:00, 11.50it/s]Analysing Smooth Quantization Error(Phrase 2): 100%|██████████| 8/8 [00:00<00:00, 11.58it/s]Analysing Smooth Quantization Error(Phrase 2): 100%|██████████| 8/8 [00:00<00:00, 11.59it/s]
-[18:59:04] AX Set Float Op Table Pass Running ...         
-[18:59:04] AX Outlier Recode Pass Running ...             
-Get Outlier Progress:   0%|          | 0/8 [00:00<?, ?it/s]Get Outlier Progress:  12%|█▎        | 1/8 [00:00<00:04,  1.54it/s]Get Outlier Progress:  25%|██▌       | 2/8 [00:01<00:03,  1.57it/s]Get Outlier Progress:  38%|███▊      | 3/8 [00:01<00:03,  1.54it/s]Get Outlier Progress:  50%|█████     | 4/8 [00:02<00:02,  1.59it/s]Get Outlier Progress:  62%|██████▎   | 5/8 [00:03<00:01,  1.61it/s]Get Outlier Progress:  75%|███████▌  | 6/8 [00:03<00:01,  1.59it/s]Get Outlier Progress:  88%|████████▊ | 7/8 [00:04<00:00,  1.56it/s]Get Outlier Progress: 100%|██████████| 8/8 [00:05<00:00,  1.57it/s]Get Outlier Progress: 100%|██████████| 8/8 [00:05<00:00,  1.57it/s]
+Analysing Smooth Quantization Error(Phrase 2):   0%|          | 0/8 [00:00<?, ?it/s]Analysing Smooth Quantization Error(Phrase 2):  12%|█▎        | 1/8 [00:00<00:01,  4.21it/s]Analysing Smooth Quantization Error(Phrase 2):  25%|██▌       | 2/8 [00:00<00:01,  5.58it/s]Analysing Smooth Quantization Error(Phrase 2):  38%|███▊      | 3/8 [00:00<00:00,  6.54it/s]Analysing Smooth Quantization Error(Phrase 2):  50%|█████     | 4/8 [00:00<00:00,  7.05it/s]Analysing Smooth Quantization Error(Phrase 2):  62%|██████▎   | 5/8 [00:00<00:00,  7.46it/s]Analysing Smooth Quantization Error(Phrase 2):  75%|███████▌  | 6/8 [00:00<00:00,  7.59it/s]Analysing Smooth Quantization Error(Phrase 2):  88%|████████▊ | 7/8 [00:01<00:00,  7.61it/s]Analysing Smooth Quantization Error(Phrase 2): 100%|██████████| 8/8 [00:01<00:00,  7.84it/s]Analysing Smooth Quantization Error(Phrase 2): 100%|██████████| 8/8 [00:01<00:00,  7.14it/s]
+[01:14:47] AX Set Float Op Table Pass Running ...         
+[01:14:47] AX Outlier Recode Pass Running ...             
+Get Outlier Progress:   0%|          | 0/8 [00:00<?, ?it/s]Get Outlier Progress:  12%|█▎        | 1/8 [00:00<00:06,  1.05it/s]Get Outlier Progress:  25%|██▌       | 2/8 [00:02<00:06,  1.07s/it]Get Outlier Progress:  38%|███▊      | 3/8 [00:03<00:05,  1.01s/it]Get Outlier Progress:  50%|█████     | 4/8 [00:04<00:03,  1.01it/s]Get Outlier Progress:  62%|██████▎   | 5/8 [00:05<00:02,  1.00it/s]Get Outlier Progress:  75%|███████▌  | 6/8 [00:05<00:01,  1.03it/s]Get Outlier Progress:  88%|████████▊ | 7/8 [00:06<00:00,  1.03it/s]Get Outlier Progress: 100%|██████████| 8/8 [00:07<00:00,  1.07it/s]Get Outlier Progress: 100%|██████████| 8/8 [00:07<00:00,  1.03it/s]
 
 
     Ratio of outliers in tensor【 level=Log(Max_Pertensor/Max_Perchannel) 】    
@@ -1090,22 +1090,22 @@ Transformer optimize level: 1
 ├────────────┼────────────┼────────────┼────────────┼────────────┼─────────────┤
 │ op_21:onn… │ 0.0        │ 0.9970703… │ 0.9892578… │ 0.8408203… │ 0.29589843… │
 └────────────┴────────────┴────────────┴────────────┴────────────┴─────────────┘
-[18:59:10] AX Set MixPrecision Pass Running ...           
-[18:59:10] AX Transformer Optimize Pass Running ...       
-[18:59:10] AX Set LN Quant dtype Quant Pass Running ...   
-[18:59:10] AX Refine Operation Config Pass Running ...    
-[18:59:10] AX Tanh Operation Format Pass Running ...      
-[18:59:10] AX Confused Op Refine Pass Running ...         
-[18:59:10] AX Quantization Fusion Pass Running ...        
-[18:59:11] AX Quantization Simplify Pass Running ...      
-[18:59:11] AX Parameter Quantization Pass Running ...     
-[18:59:16] AX Runtime Calibration Pass Running ...        
-Calibration Progress(Phase 1):   0%|          | 0/8 [00:00<?, ?it/s]Calibration Progress(Phase 1):  12%|█▎        | 1/8 [00:00<00:04,  1.62it/s]Calibration Progress(Phase 1):  25%|██▌       | 2/8 [00:01<00:03,  1.62it/s]Calibration Progress(Phase 1):  38%|███▊      | 3/8 [00:01<00:03,  1.62it/s]Calibration Progress(Phase 1):  50%|█████     | 4/8 [00:02<00:02,  1.62it/s]Calibration Progress(Phase 1):  62%|██████▎   | 5/8 [00:03<00:01,  1.64it/s]Calibration Progress(Phase 1):  75%|███████▌  | 6/8 [00:03<00:01,  1.61it/s]Calibration Progress(Phase 1):  88%|████████▊ | 7/8 [00:04<00:00,  1.60it/s]Calibration Progress(Phase 1): 100%|██████████| 8/8 [00:04<00:00,  1.60it/s]Calibration Progress(Phase 1): 100%|██████████| 8/8 [00:04<00:00,  1.61it/s]
-[18:59:21] AX Quantization Alignment Pass Running ...     
-[18:59:21] AX Refine Int Parameter Pass Running ...       
-[18:59:23] AX Refine Scale Pass Running ...               
-[18:59:23] AX Passive Parameter Quantization Running ...  
-[18:59:23] AX Parameter Baking Pass Running ...           
+[01:14:55] AX Set MixPrecision Pass Running ...           
+[01:14:56] AX Transformer Optimize Pass Running ...       
+[01:14:56] AX Set LN Quant dtype Quant Pass Running ...   
+[01:14:56] AX Refine Operation Config Pass Running ...    
+[01:14:56] AX Tanh Operation Format Pass Running ...      
+[01:14:56] AX Confused Op Refine Pass Running ...         
+[01:14:56] AX Quantization Fusion Pass Running ...        
+[01:14:56] AX Quantization Simplify Pass Running ...      
+[01:14:56] AX Parameter Quantization Pass Running ...     
+[01:15:01] AX Runtime Calibration Pass Running ...        
+Calibration Progress(Phase 1):   0%|          | 0/8 [00:00<?, ?it/s]Calibration Progress(Phase 1):  12%|█▎        | 1/8 [00:00<00:06,  1.04it/s]Calibration Progress(Phase 1):  25%|██▌       | 2/8 [00:01<00:05,  1.16it/s]Calibration Progress(Phase 1):  38%|███▊      | 3/8 [00:02<00:04,  1.20it/s]Calibration Progress(Phase 1):  50%|█████     | 4/8 [00:03<00:03,  1.27it/s]Calibration Progress(Phase 1):  62%|██████▎   | 5/8 [00:04<00:02,  1.29it/s]Calibration Progress(Phase 1):  75%|███████▌  | 6/8 [00:04<00:01,  1.29it/s]Calibration Progress(Phase 1):  88%|████████▊ | 7/8 [00:05<00:00,  1.31it/s]Calibration Progress(Phase 1): 100%|██████████| 8/8 [00:06<00:00,  1.34it/s]Calibration Progress(Phase 1): 100%|██████████| 8/8 [00:06<00:00,  1.28it/s]
+[01:15:08] AX Quantization Alignment Pass Running ...     
+[01:15:08] AX Refine Int Parameter Pass Running ...       
+[01:15:10] AX Refine Scale Pass Running ...               
+[01:15:10] AX Passive Parameter Quantization Running ...  
+[01:15:10] AX Parameter Baking Pass Running ...           
 --------- Network Snapshot ---------
 Num of Op:                    [365]
 Num of Quantized Op:          [365]
@@ -2289,58 +2289,58 @@ Building native ━━━━━━━━━━━━━━━━━━━━━�
 │ hidden… │ AxDequa… │ hidden  │   (1,    │ FP32  │  FP32  │ 0.99998 │ 0.00032 │
 │         │          │         │  1024)   │       │        │         │         │
 └─────────┴──────────┴─────────┴──────────┴───────┴────────┴─────────┴─────────┘
-2026-12-17 18:59:33.061 | INFO     | axnn.yamain.command.precision_analysis:quant_precision_analysis:404 - save precision analysis table to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/debug/precision_analysis_table.txt]
-2026-12-17 18:59:33.070 | INFO     | axnn.yamain.command.precision_analysis:quant_precision_analysis:412 - save precision analysis graph to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/debug/precision_analysis.mmd]
+2026-12-18 01:15:18.661 | INFO     | axnn.yamain.command.precision_analysis:quant_precision_analysis:404 - save precision analysis table to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/debug/precision_analysis_table.txt]
+2026-12-18 01:15:18.668 | INFO     | axnn.yamain.command.precision_analysis:quant_precision_analysis:412 - save precision analysis graph to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/hojo_qwen_decode_512/quant/debug/precision_analysis.mmd]
 Building native ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00
-2026-12-17 18:59:33.379 | INFO     | axnn.yamain.command.build:compile_ptq_model:1169 - group 0 compiler transformation
-2026-12-17 18:59:33.388 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [hidden]
-2026-12-17 18:59:33.389 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [new_k_0]
-2026-12-17 18:59:33.389 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [new_v_0]
-2026-12-17 18:59:33.389 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [new_k_1]
-2026-12-17 18:59:33.389 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [new_v_1]
-2026-12-17 18:59:33.389 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [new_k_2]
-2026-12-17 18:59:33.389 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [new_v_2]
-2026-12-17 18:59:33.389 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [new_k_3]
-2026-12-17 18:59:33.389 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [new_v_3]
-2026-12-17 18:59:33.389 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [new_k_4]
-2026-12-17 18:59:33.389 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [new_v_4]
-2026-12-17 18:59:33.389 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [new_k_5]
-2026-12-17 18:59:33.389 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [new_v_5]
-2026-12-17 18:59:33.389 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [new_k_6]
-2026-12-17 18:59:33.389 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [new_v_6]
-2026-12-17 18:59:33.421 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: embed, float32, (1, 1, 1024)
-2026-12-17 18:59:33.421 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: mask_add, float32, (1, 1, 1, 513)
-2026-12-17 18:59:33.421 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: cos, float32, (1, 1, 1, 128)
-2026-12-17 18:59:33.421 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: sin, float32, (1, 1, 1, 128)
-2026-12-17 18:59:33.421 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: past_k_0, float32, (1, 4, 512, 128)
-2026-12-17 18:59:33.421 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: past_v_0, float32, (1, 4, 512, 128)
-2026-12-17 18:59:33.421 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: past_k_1, float32, (1, 4, 512, 128)
-2026-12-17 18:59:33.421 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: past_v_1, float32, (1, 4, 512, 128)
-2026-12-17 18:59:33.421 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: past_k_2, float32, (1, 4, 512, 128)
-2026-12-17 18:59:33.421 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: past_v_2, float32, (1, 4, 512, 128)
-2026-12-17 18:59:33.421 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: past_k_3, float32, (1, 4, 512, 128)
-2026-12-17 18:59:33.421 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: past_v_3, float32, (1, 4, 512, 128)
-2026-12-17 18:59:33.421 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: past_k_4, float32, (1, 4, 512, 128)
-2026-12-17 18:59:33.422 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: past_v_4, float32, (1, 4, 512, 128)
-2026-12-17 18:59:33.422 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: past_k_5, float32, (1, 4, 512, 128)
-2026-12-17 18:59:33.422 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: past_v_5, float32, (1, 4, 512, 128)
-2026-12-17 18:59:33.422 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: past_k_6, float32, (1, 4, 512, 128)
-2026-12-17 18:59:33.422 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: past_v_6, float32, (1, 4, 512, 128)
-2026-12-17 18:59:33.532 | INFO     | axnn.yamain.command.build:compile_ptq_model:1190 - group 0 QuantAxModel macs: 198,295,552
-2026-12-17 18:59:33.749 | INFO     | axnn.yamain.command.build:compile_ptq_model:1325 - subgraph [0], group: 0, type: GraphType.NPU
-2026-12-17 18:59:33.750 | INFO     | axnn.yamain.compiler.npu_backend_compiler:compile:207 - compile npu subgraph [0]
-tiling op...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 414/414 0:00:22
+2026-12-18 01:15:18.953 | INFO     | axnn.yamain.command.build:compile_ptq_model:1169 - group 0 compiler transformation
+2026-12-18 01:15:18.964 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [hidden]
+2026-12-18 01:15:18.964 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [new_k_0]
+2026-12-18 01:15:18.964 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [new_v_0]
+2026-12-18 01:15:18.964 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [new_k_1]
+2026-12-18 01:15:18.964 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [new_v_1]
+2026-12-18 01:15:18.964 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [new_k_2]
+2026-12-18 01:15:18.964 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [new_v_2]
+2026-12-18 01:15:18.964 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [new_k_3]
+2026-12-18 01:15:18.964 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [new_v_3]
+2026-12-18 01:15:18.964 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [new_k_4]
+2026-12-18 01:15:18.964 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [new_v_4]
+2026-12-18 01:15:18.964 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [new_k_5]
+2026-12-18 01:15:18.965 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [new_v_5]
+2026-12-18 01:15:18.965 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [new_k_6]
+2026-12-18 01:15:18.965 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [new_v_6]
+2026-12-18 01:15:18.995 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: embed, float32, (1, 1, 1024)
+2026-12-18 01:15:18.995 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: mask_add, float32, (1, 1, 1, 513)
+2026-12-18 01:15:18.995 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: cos, float32, (1, 1, 1, 128)
+2026-12-18 01:15:18.996 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: sin, float32, (1, 1, 1, 128)
+2026-12-18 01:15:18.996 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: past_k_0, float32, (1, 4, 512, 128)
+2026-12-18 01:15:18.996 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: past_v_0, float32, (1, 4, 512, 128)
+2026-12-18 01:15:18.996 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: past_k_1, float32, (1, 4, 512, 128)
+2026-12-18 01:15:18.996 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: past_v_1, float32, (1, 4, 512, 128)
+2026-12-18 01:15:18.996 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: past_k_2, float32, (1, 4, 512, 128)
+2026-12-18 01:15:18.996 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: past_v_2, float32, (1, 4, 512, 128)
+2026-12-18 01:15:18.996 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: past_k_3, float32, (1, 4, 512, 128)
+2026-12-18 01:15:18.996 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: past_v_3, float32, (1, 4, 512, 128)
+2026-12-18 01:15:18.996 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: past_k_4, float32, (1, 4, 512, 128)
+2026-12-18 01:15:18.996 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: past_v_4, float32, (1, 4, 512, 128)
+2026-12-18 01:15:18.996 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: past_k_5, float32, (1, 4, 512, 128)
+2026-12-18 01:15:18.996 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: past_v_5, float32, (1, 4, 512, 128)
+2026-12-18 01:15:18.996 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: past_k_6, float32, (1, 4, 512, 128)
+2026-12-18 01:15:18.996 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: past_v_6, float32, (1, 4, 512, 128)
+2026-12-18 01:15:19.112 | INFO     | axnn.yamain.command.build:compile_ptq_model:1190 - group 0 QuantAxModel macs: 198,295,552
+2026-12-18 01:15:19.312 | INFO     | axnn.yamain.command.build:compile_ptq_model:1325 - subgraph [0], group: 0, type: GraphType.NPU
+2026-12-18 01:15:19.312 | INFO     | axnn.yamain.compiler.npu_backend_compiler:compile:207 - compile npu subgraph [0]
+tiling op...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 414/414 0:00:18
 new_ddr_tensor = []
-build op serially...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1532/1532 0:00:40
-build op...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2254/2254 0:00:00
-add ddr swap...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10609/10609 0:00:14
-calc input dependencies...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15059/15059 0:00:04
-calc output dependencies...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15059/15059 0:00:06
-assign eu heuristic   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15059/15059 0:00:05
-assign eu onepass   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15059/15059 0:00:00
-assign eu greedy   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15059/15059 0:00:00
-2026-12-17 19:01:16.805 | INFO     | axnn.yasched.test_onepass:results2model_gen:3380 - clear job deps
-2026-12-17 19:01:16.805 | INFO     | axnn.yasched.test_onepass:results2model_gen:3381 - max_cycle = 12,540,458
-build jobs   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15059/15059 0:00:13
-2026-12-17 19:01:33.459 | INFO     | axnn.yamain.compiler.npu_backend_compiler:compile:318 - assemble model [0] [subgraph_npu_0] b1
-2026-12-17 19:02:02.029 | INFO     | axnn.yamain.command.build:compile_ptq_model:1372 - fuse 1 subgraph(s)
+build op serially...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 375/375 0:00:38
+build op...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 572/572 0:00:00
+add ddr swap...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9907/9907 0:00:13
+calc input dependencies...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14357/14357 0:00:05
+calc output dependencies...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14357/14357 0:00:07
+assign eu heuristic   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14357/14357 0:00:12
+assign eu onepass   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14357/14357 0:00:00
+assign eu greedy   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14357/14357 0:00:00
+2026-12-18 01:17:02.246 | INFO     | axnn.yasched.test_onepass:results2model_gen:3380 - clear job deps
+2026-12-18 01:17:02.246 | INFO     | axnn.yasched.test_onepass:results2model_gen:3381 - max_cycle = 4,171,666
+build jobs   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14357/14357 0:00:13
+2026-12-18 01:17:20.199 | INFO     | axnn.yamain.compiler.npu_backend_compiler:compile:318 - assemble model [0] [subgraph_npu_0] b1
+2026-12-18 01:17:49.282 | INFO     | axnn.yamain.command.build:compile_ptq_model:1372 - fuse 1 subgraph(s)

@@ -5,7 +5,7 @@
   "work_dir": "/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/audio_vae_encode",
   "model_type": "ONNX",
   "target_hardware": "AX650",
-  "npu_mode": "NPU1",
+  "npu_mode": "NPU3",
   "input_shapes": "wav:1x1x115200",
   "onnx_opt": {
     "disable_onnx_optimization": false,
