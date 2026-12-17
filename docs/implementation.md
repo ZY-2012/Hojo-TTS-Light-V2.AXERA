@@ -23,8 +23,8 @@ Pulsar2 要求静态 shape，全部子图按固定 shape 导出：
 
 | 子图 | 静态 shape | NPU |
 |---|---|---|
-| `audio_vae_encode` | wav `[1,1,115200]` (4.8 s) → latent `[1,60,64]` | NPU3 |
-| `audio_vae_decode_chunk` | latent `[1,1,64]` + 18 states → pcm `[1,1920]` + states | NPU3 |
+| `audio_vae_encode` | wav `[1,1,115200]` (4.8 s) → latent `[1,60,64]` | NPU1 |
+| `audio_vae_decode_chunk` | latent `[1,1,64]` + 18 states → pcm `[1,1920]` + states | NPU1 |
 | `spk_body` | logmel `[1,80,801]` + mask `[1,1,801]` → stats `[1,6912]` | NPU1 |
 | `hojo_qwen_prefill_256/512` | embeds `[1,TP,1024]` → hidden `[1,TP,1024]` + 14 KV `[1,4,TP,128]` | NPU1 |
 | `hojo_qwen_decode_256/512` | embed + mask_add + cos/sin + 14 past KV → hidden + 14 new KV `[1,4,1,128]` | NPU1 |
@@ -63,8 +63,8 @@ Pulsar2 要求静态 shape，全部子图按固定 shape 导出：
 - `cpp/src/main.cpp`：参考缓存、prompt 构造、Qwen mask/RoPE/KV、DiT 条件、
   stop head、逐帧 VAE 解码、计时输出
 - 相对 Python SDK 省去了每帧 numpy → pyaxengine 对象转换/拷贝开销：
-  4-step + 参考归一化后 warm zh RTF 0.491 → **0.369**，同句总耗时 1.733 s → **1.332 s**
-  （1-step 快模式 RTF 约 0.25）。
+  全部 NPU1 串行 + 4-step + 参考归一化后 warm zh RTF 0.538 → **0.408**，
+  同句总耗时 1.901 s → **1.412 s**（1-step 快模式 RTF 约 0.29）。
 
 ## 5. 长文本
 

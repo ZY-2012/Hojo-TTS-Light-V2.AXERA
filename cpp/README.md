@@ -1,6 +1,6 @@
 # Hojo-TTS-Light-V2.AXERA C++ runtime (AX650)
 
-纯 C++（AX_ENGINE + STL）实现完整 TTS 链路，不依赖 Python/numpy：
+纯 C++（AX_ENGINE + STL）实现完整 TTS 链路，不依赖 Python/numpy；全部 9 个 axmodel 编译为 NPU1 串行：
 
 ```
 参考 wav ─ audio_vae_encode ─┐
@@ -61,20 +61,20 @@ export LD_LIBRARY_PATH=/soc/lib:$LD_LIBRARY_PATH
 ## 参考特征缓存
 
 同一参考 wav 第一次运行后会写入 `cache/ref/<hash>.ref`（n_lat + latent + speaker），
-下次跳过 `audio_vae_encode`（约 224 ms）与 `spk_body`（约 130 ms）；
-缓存 key 包含归一化开关；文件写入放在计时结束之后，不污染首个音频时延。
+下次跳过 `audio_vae_encode`（约 464 ms）与 `spk_body`（约 132 ms）；
+缓存 key 包含归一化开关与 schema 版本（模型更新后自动失效）；文件写入放在计时结束之后，不污染首个音频时延。
 
-## 板端实测（AX650N，`10.126.29.50`，4-step + 参考归一化 + 干净参考，缓存命中）
+## 板端实测（AX650N，`10.126.29.50`，全部 NPU1 串行，4-step + 参考归一化 + 干净参考，缓存命中）
 
 | 用例 | 音频 | TTFT（首 latent） | TTFA（首音频） | 总耗时（非流式） | 总耗时（流式） | RTF |
 |---|---:|---:|---:|---:|---:|---:|
-| zh_default | 3.44 s | 0.065 s | 0.071 s | 1.279 s | 1.334 s | 0.369 |
-| en_default | 3.28 s | 0.065 s | 0.071 s | 1.225 s | 1.260 s | 0.370 |
-| zh_long | 9.68 s | 0.073 s | 0.080 s | 4.344 s | 4.377 s | 0.447 |
-| en_long | 6.32 s | 0.073 s | 0.080 s | 2.864 s | 2.889 s | 0.451 |
-| zh_other | 5.12 s | 0.074 s | 0.080 s | 2.355 s | 2.354 s | 0.452 |
+| zh_default | 3.44 s | 0.066 s | 0.075 s | 1.418 s | 1.476 s | 0.409–0.410 |
+| en_default | 3.28 s | 0.065 s | 0.075 s | 1.353 s | 1.384 s | 0.409–0.410 |
+| zh_long | 9.68 s | 0.073 s | 0.083 s | 4.729 s | 4.754 s | 0.487 |
+| en_long | 6.32 s | 0.073 s | 0.083 s | 3.135 s | 3.141 s | 0.490–0.491 |
+| zh_other | 5.12 s | 0.074 s | 0.083 s | 2.528 s | 2.583 s | 0.491 |
 
-首次参考编码（不命中缓存）：zh cold 总耗时 1.667 s，en cold 1.838 s
-（含 `ref_vae` 224 ms、`speaker` 130 ms）。1-step 回退
-（`--diffusion-steps 1`）中文 warm 总耗时约 0.85 s、RTF 0.25。
+首次参考编码（不命中缓存）：zh cold 总耗时 2.174 s，en cold 2.060 s
+（含 `ref_vae` 464 ms、`speaker` 132 ms）。1-step 回退
+（`--diffusion-steps 1`）中文 warm 总耗时 1.025 s、RTF 0.292。
 完整日志见 `reports/board_bench_cpp.log`、`reports/board_samples_cpp.log`。

@@ -66,7 +66,7 @@ python model_convert/prepare_compile.py --run      # 编译全部 9 个子图
 ```
 
 配置要点：
-- `target_hardware=AX650`；`npu_mode`：VAE 编解码 NPU3，其余 NPU1
+- `target_hardware=AX650`；`npu_mode`：全部子图 NPU1 串行
 - 默认激活 U16 / 权重 S8 / 输出 U16，`enable_smooth_quant=true`，`highest_mix_precision=false`
 - Qwen prefill/decode 开启 `transformer_opt_level=1`
 - 流式 VAE decoder 的 `Concat/Slice` 与 18 个 state 路径保持 FP32，避免多帧累加漂移

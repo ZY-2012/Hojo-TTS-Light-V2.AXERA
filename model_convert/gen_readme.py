@@ -27,31 +27,9 @@ SAMPLES = [
 ]
 
 SPEED_ROWS = [
-    # mode, impl, audio, ttft, ttfa, total, rtf, packet
-    ("流式", "C++", "3.44 s", "0.065 s（命中）", "0.071 s（命中）", "1.334 s（命中）", "0.369", "0.08 s"),
-    ("流式", "C++", "3.28 s", "0.065 s（命中）", "0.072 s（命中）", "1.260 s（命中）", "0.372", "0.08 s"),
-    ("流式", "C++", "9.68 s", "0.074 s（命中）", "0.080 s（命中）", "4.377 s（命中）", "0.448", "0.08 s"),
-    ("流式", "C++", "6.32 s", "0.074 s（命中）", "0.080 s（命中）", "2.889 s（命中）", "0.450", "0.08 s"),
-    ("非流式", "C++", "3.44 s", "0.065 s（首次）/ 0.065 s（命中）", "0.072 s（首次）/ 0.072 s（命中）", "1.667 s（首次）/ 1.332 s（命中）", "0.369–0.370", "—"),
-    ("非流式", "C++", "3.28 s", "0.065 s（首次）/ 0.065 s（命中）", "0.071 s（首次）/ 0.071 s（命中）", "1.838 s（首次）/ 1.276 s（命中）", "0.369–0.371", "—"),
-    ("非流式", "C++", "9.68 s", "0.073 s（命中）", "0.080 s（命中）", "4.344 s（命中）", "0.447", "—"),
-    ("非流式", "C++", "6.32 s", "0.073 s（命中）", "0.080 s（命中）", "2.864 s（命中）", "0.451", "—"),
-    ("非流式", "Python", "3.52 s", "0.073 s（首次）/ 0.069 s（命中）", "0.083 s（首次）/ 0.080 s（命中）", "4.542 s（首次）/ 1.733 s（命中）", "0.489–0.491", "—"),
-    ("非流式", "Python", "3.20 s", "0.068 s（首次）/ 0.068 s（命中）", "0.078 s（首次）/ 0.078 s（命中）", "1.905 s（首次）/ 1.577 s（命中）", "0.491–0.492", "—"),
+    # mode, impl, ttft, ttfa, total, rtf, packet
+    ("流式", "C++", "0.065–0.074 s", "0.075–0.083 s", "1.38–4.75 s", "0.409–0.491", "0.08 s"),
 ]
-
-MODEL_ROWS = [
-    ("audio_vae_encode", "61 MB", "NPU3", "224 ms（仅首次）"),
-    ("spk_body", "28 MB", "NPU1", "60 ms（仅首次）"),
-    ("audio_vae_decode_chunk", "45 MB", "NPU3", "10.1 ms/帧"),
-    ("hojo_dit_frame_cached_1", "62 MB", "NPU1", "4.2 ms/帧"),
-    ("hojo_dit_frame_cached_4", "247 MB", "NPU1", "13.9 ms/帧"),
-    ("hojo_qwen_prefill_256", "73 MB", "NPU1", "55.9 ms"),
-    ("hojo_qwen_prefill_512", "76 MB", "NPU1", "140.0 ms"),
-    ("hojo_qwen_decode_256", "73 MB", "NPU1", "13.2 ms/帧"),
-    ("hojo_qwen_decode_512", "73 MB", "NPU1", "21.1 ms/帧"),
-]
-
 
 def trunc(text: str, n: int = 37) -> str:
     return text if len(text) <= n else text[:n] + "…"
@@ -64,30 +42,21 @@ def media(rel: str, hf: bool) -> str:
 
 
 def samples_table(hf: bool) -> str:
-    rows = ["| 用例 | 文本 | 参考音色 | 音频 | 非流式 | 流式 |",
-            "|---|---|---|---|---|---|"]
+    rows = ["| 用例 | 文本 | 参考音色 | 流式 |",
+            "|---|---|---|---|"]
     for tag, text, ref, dur in SAMPLES:
         rows.append(
-            f"| {tag} | {trunc(text)} | {media(ref, hf)} | {dur} | "
-            f"{media(f'samples/listen/{tag}.wav', hf)} | "
+            f"| {tag} | {trunc(text)} | {media(ref, hf)} | "
             f"{media(f'samples/listen/stream/{tag}.wav', hf)} |")
     return "\n".join(rows)
 
 
 def speed_table() -> str:
-    rows = ["| 模式 | 实现 | 音频 | TTFT（首 latent） | TTFA（首音频） | 总耗时（首次 / 命中） | RTF（耗时/音频） | 出包间隔 |",
-            "|---|---:|---:|---:|---:|---:|---:|---:|"]
-    for mode, impl, audio, ttft, ttfa, total, rtf, packet in SPEED_ROWS:
-        rows.append(f"| {mode} | {impl} | {audio} | {ttft} | {ttfa} | {total} | {rtf} | {packet} |")
+    rows = ["| 模式 | 实现 | TTFT（首 latent） | TTFA（首音频） | 总耗时（命中） | RTF（耗时/音频） | 出包间隔 |",
+            "|---|---:|---:|---:|---:|---:|---:|"]
+    for mode, impl, ttft, ttfa, total, rtf, packet in SPEED_ROWS:
+        rows.append(f"| {mode} | {impl} | {ttft} | {ttfa} | {total} | {rtf} | {packet} |")
     return "\n".join(rows)
-
-
-def model_table() -> str:
-    rows = ["| 子图 | 模型大小 | NPU | 板端时延 |", "|---|---:|---|---:|"]
-    for name, size, npu, lat in MODEL_ROWS:
-        rows.append(f"| {name} | {size} | {npu} | {lat} |")
-    return "\n".join(rows)
-
 
 def build(hf: bool) -> str:
     front = ""
@@ -145,12 +114,12 @@ Hojo-TTS-Light-V2.AXERA/
     )
     return front + f"""# Hojo-TTS-Light-V2.AXERA
 
-**中英 zero-shot 流式语音克隆，24 kHz 单声道，C++ RTF 0.37–0.45。**
+**中英 zero-shot 流式语音克隆，24 kHz 单声道，C++ RTF 0.41–0.49。**
 
-![RTF](https://img.shields.io/badge/RTF-0.37--0.45%20cpp-brightgreen)
+![RTF](https://img.shields.io/badge/RTF-0.41--0.49%20cpp-brightgreen)
 ![TTFT](https://img.shields.io/badge/TTFT-0.07%20s-blue)
-![TTFA](https://img.shields.io/badge/TTFA-0.07--0.08%20s-blue)
-![Size](https://img.shields.io/badge/axmodel-738%20MB-green)
+![TTFA](https://img.shields.io/badge/TTFA-0.08%20s-blue)
+![Size](https://img.shields.io/badge/axmodel-728%20MB-green)
 
 - HuggingFace（预编译模型 + SDK）: https://huggingface.co/{HF_REPO}
 - GitHub（源码 + 转换脚本 + C++）: https://github.com/{GH_REPO}
@@ -242,16 +211,10 @@ bash run_ax650.sh "你好，欢迎使用语音合成模型。" samples/reference
 
 {samples_table(hf)}
 
-> 全部样例由 AX650N 板端 C++ 运行时生成；板端 SenseVoice 转写与输入文本一致（短句逐字一致；长句内容完整，末尾受 ASR 26 token 流式窗口限制）；板端逐图 166 个张量 min cosine 0.9989。
-
 <a id="speed"></a>
 ## 推理速度
 
 {speed_table()}
-
-子图模型与单次时延：
-
-{model_table()}
 
 <a id="refs"></a>
 ## 参考

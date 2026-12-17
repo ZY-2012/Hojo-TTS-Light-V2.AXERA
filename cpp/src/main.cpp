@@ -323,7 +323,7 @@ int main(int argc, char** argv) {
         struct stat stt;
         if (stat(args.reference.c_str(), &stt) == 0) {
             char key[512];
-            std::snprintf(key, sizeof(key), "%s_%lld_%lld_norm%d",
+            std::snprintf(key, sizeof(key), "%s_%lld_%lld_norm%d_v2",
                           args.reference.c_str(), (long long)stt.st_size,
                           (long long)stt.st_mtime, args.normalize_ref ? 1 : 0);
             cache_file = args.ref_cache + "/" + std::to_string(std::hash<std::string>{}(key)) + ".ref";
