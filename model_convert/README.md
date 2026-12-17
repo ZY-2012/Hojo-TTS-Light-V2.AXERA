@@ -28,8 +28,9 @@ Hojo-TTS-Light-V2/
 ## 1. 导出 ONNX 与主机侧表
 
 ```bash
-python model_convert/export_onnx.py       # VAE enc/dec stream / speaker body / Qwen prefill+decode / DiT
-python model_convert/export_assets.py     # embedding / 投影 / BN / DiT 条件 / tokenizer
+python model_convert/export_onnx.py       # VAE enc/dec stream / speaker body / Qwen prefill+decode / DiT 1-step
+python model_convert/export_dit4.py       # 4-step DiT（同权重，dt=0.25，默认推理用）
+python model_convert/export_assets.py     # embedding / 投影 / BN / 1-step+4-step DiT 条件 / tokenizer
 python model_convert/export_cpp_assets.py # tokenizer.bin + cpp/src/hojo_config.h
 ```
 
@@ -38,7 +39,8 @@ python model_convert/export_cpp_assets.py # tokenizer.bin + cpp/src/hojo_config.
 - `audio_vae_decode_chunk.onnx`: latent `[1,1,64]` + 18 conv states → pcm `[1,1920]` + states
 - `hojo_qwen_prefill_{256,512}.onnx`: embeds `[1,TP,1024]` → hidden + KV
 - `hojo_qwen_decode_{256,512}.onnx`: embed + mask_add + cos/sin + past KV → hidden + new KV
-- `hojo_dit_frame_cached_1.onnx`: 单步 DiT（上游已导出静态图）
+- `hojo_dit_frame_cached_1.onnx` / `hojo_dit_frame_cached_4.onnx`: 1-step / 4-step 蒸馏 AudioDiT
+  （同一套权重，4-step 由上游 `DitFrame(steps=4)` 导出，板端默认使用 4-step，可用 `--diffusion-steps 1` 切换）
 
 VAE 所有 depthwise + dilation>1 卷积在导出前做等价的 kernel zero-stuff（dilation→1），
 避免 Pulsar2 8.0 NPU tiler 对齐问题；weight_norm 全部折叠。
@@ -47,6 +49,7 @@ VAE 所有 depthwise + dilation>1 卷积在导出前做等价的 kernel zero-stu
 
 ```bash
 python model_convert/ref_pipeline.py
+python model_convert/make_calib_dit4.py
 ```
 
 运行 numpy+ONNX 管线（与板端同一份 `python/hojo_ax` 代码）遍历真实中英文语音，
@@ -58,7 +61,7 @@ python model_convert/ref_pipeline.py
 
 ```bash
 python model_convert/prepare_compile.py            # 只生成 config
-python model_convert/prepare_compile.py --run      # 编译全部 8 个子图
+python model_convert/prepare_compile.py --run      # 编译全部 9 个子图
 # 单个：python model_convert/prepare_compile.py --models spk_body --run
 ```
 
@@ -80,9 +83,10 @@ cp models/audio_vae_decode_chunk.json models/
 # 板端逐图精度
 python3 python/board_check.py --models models --eval export/eval_io \
     --out reports/board_accuracy.json
-# 板端端到端样例与测速（Python SDK）
+# 板端端到端样例与测速（Python SDK，默认 4-step DiT + 参考峰值归一化）
 python3 python/run_board_samples.py
 python3 python/board_bench.py
+# 参考音频默认做峰值归一化（0.9）后送入 VAE/ECAPA；可用 --no-normalize-ref 关闭
 
 # C++ 交叉编译与板端运行
 bash cpp/build_ax650.sh

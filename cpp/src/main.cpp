@@ -47,6 +47,8 @@ struct Args {
     bool split = false;
     double split_sec = 18.0;
     bool stream = false;
+    int diffusion_steps = 4;
+    bool normalize_ref = true;
 };
 
 struct Assets {
@@ -57,6 +59,7 @@ struct Assets {
     std::vector<float> vae_to_lm;      // [1024][64]
     std::vector<float> vae_norm_w, vae_norm_b;  // [1024]
     std::vector<float> dit_times, dit_delta, dit_strength, dit_step;  // [1,1024]
+    std::vector<float> dit_times4, dit_delta4, dit_strength4, dit_step4;  // 4-step
     std::vector<float> dit_adaln;      // [4][6144][256]
     std::vector<float> mel_fb;         // [80][257]
     std::vector<float> mel_win;        // [400]
@@ -85,6 +88,10 @@ static bool load_assets(const std::string& dir, Assets& a) {
         load_npy_asset(dir, "dit_delta.npy", a.dit_delta) &&
         load_npy_asset(dir, "dit_strength.npy", a.dit_strength) &&
         load_npy_asset(dir, "dit_step_condition.npy", a.dit_step) &&
+        load_npy_asset(dir, "dit_times_4.npy", a.dit_times4) &&
+        load_npy_asset(dir, "dit_delta_4.npy", a.dit_delta4) &&
+        load_npy_asset(dir, "dit_strength_4.npy", a.dit_strength4) &&
+        load_npy_asset(dir, "dit_step_condition_4.npy", a.dit_step4) &&
         load_npy_asset(dir, "dit_adaln_w.npy", a.dit_adaln) &&
         load_npy_asset(dir, "mel_filter.npy", a.mel_fb) &&
         load_npy_asset(dir, "mel_window.npy", a.mel_win) &&
@@ -247,10 +254,13 @@ int main(int argc, char** argv) {
         else if (a == "--split") args.split = true;
         else if (a == "--split-sec") args.split_sec = std::atof(next().c_str());
         else if (a == "--stream") args.stream = true;
+        else if (a == "--diffusion-steps") args.diffusion_steps = std::atoi(next().c_str());
+        else if (a == "--no-normalize-ref") args.normalize_ref = false;
         else if (a == "-h" || a == "--help") {
             std::printf("usage: %s --text TEXT --reference REF.wav --output OUT.wav "
                         "[--model-dir models] [--assets models/assets] [--seed 42] "
-                        "[--max-new-frames N] [--stop-threshold 0.3] [--split] [--stream]\n",
+                        "[--max-new-frames N] [--stop-threshold 0.3] [--diffusion-steps 4|1] "
+                        "[--split] [--stream] [--no-normalize-ref]\n",
                         argv[0]);
             return 0;
         } else {
@@ -274,12 +284,18 @@ int main(int argc, char** argv) {
         return 2;
     }
 
+    if (args.diffusion_steps != 1 && args.diffusion_steps != 4) {
+        std::fprintf(stderr, "diffusion-steps must be 1 or 4\n");
+        return 2;
+    }
+    const std::string dit_name = args.diffusion_steps == 4
+        ? "hojo_dit_frame_cached_4" : "hojo_dit_frame_cached_1";
     Models M;
     auto mpath = [&](const std::string& name) { return args.model_dir + "/" + name + ".axmodel"; };
     if (!M.vae_enc.load(mpath("audio_vae_encode")) ||
         !M.spk_body.load(mpath("spk_body")) ||
         !M.vae_dec.load(mpath("audio_vae_decode_chunk")) ||
-        !M.dit.load(mpath("hojo_dit_frame_cached_1")) ||
+        !M.dit.load(mpath(dit_name)) ||
         !M.prefill.load(mpath("hojo_qwen_prefill_256")) ||
         !M.dec.load(mpath("hojo_qwen_decode_256"))) {
         std::fprintf(stderr, "failed to load axmodels from %s\n", args.model_dir.c_str());
@@ -307,9 +323,9 @@ int main(int argc, char** argv) {
         struct stat stt;
         if (stat(args.reference.c_str(), &stt) == 0) {
             char key[512];
-            std::snprintf(key, sizeof(key), "%s_%lld_%lld",
+            std::snprintf(key, sizeof(key), "%s_%lld_%lld_norm%d",
                           args.reference.c_str(), (long long)stt.st_size,
-                          (long long)stt.st_mtime);
+                          (long long)stt.st_mtime, args.normalize_ref ? 1 : 0);
             cache_file = args.ref_cache + "/" + std::to_string(std::hash<std::string>{}(key)) + ".ref";
         }
     }
@@ -324,6 +340,14 @@ int main(int argc, char** argv) {
         std::vector<float> wav;
         int sr = 0;
         if (!hojo::read_wav(args.reference, wav, sr)) return 4;
+        if (args.normalize_ref && !wav.empty()) {
+            float peak = 0.f;
+            for (float v : wav) peak = std::max(peak, std::fabs(v));
+            if (peak > 1e-8f) {
+                const float gain = 0.9f / peak;
+                for (auto& v : wav) v *= gain;
+            }
+        }
         std::vector<float> wav24 = hojo::resample_to(wav, sr, kSampleRate);
         size_t max_ref = static_cast<size_t>(std::min<double>(kRefSamples, kSampleRate * args.ref_max_seconds));
         if (wav24.size() > max_ref) wav24.resize(max_ref);
@@ -519,11 +543,15 @@ int main(int argc, char** argv) {
             std::vector<float> noise(64);
             for (auto& v : noise) v = nd(rng);
             const auto td = now();
+            const auto& dt_times = args.diffusion_steps == 4 ? A.dit_times4 : A.dit_times;
+            const auto& dt_delta = args.diffusion_steps == 4 ? A.dit_delta4 : A.dit_delta;
+            const auto& dt_strength = args.diffusion_steps == 4 ? A.dit_strength4 : A.dit_strength;
+            const auto& dt_step = args.diffusion_steps == 4 ? A.dit_step4 : A.dit_step;
             if (!M.dit.set("noise", noise) || !M.dit.set("hidden", hidden) ||
                 !M.dit.set("previous", previous) ||
-                !M.dit.set("times", A.dit_times) || !M.dit.set("delta", A.dit_delta) ||
-                !M.dit.set("strength", A.dit_strength) ||
-                !M.dit.set("step_condition", A.dit_step) ||
+                !M.dit.set("times", dt_times) || !M.dit.set("delta", dt_delta) ||
+                !M.dit.set("strength", dt_strength) ||
+                !M.dit.set("step_condition", dt_step) ||
                 !M.dit.set("modulation", modulation)) return 10;
             if (!M.dit.run()) return 10;
             std::vector<float> scaled = M.dit.get("scaled_latent", 64);
@@ -622,11 +650,12 @@ int main(int argc, char** argv) {
         cache_written = write_ref_cache(cache_file, n_lat, latent, spk);
     }
     std::printf("[hojo] audio=%.3fs total=%.3fs synth=%.3fs rtf=%.3f ttft=%.3fs ttfa=%.3fs "
-                "frames=%d prompt=%d prefill=%d kv=%d ref=%s segments=%zu cache_written=%d\n",
+                "frames=%d prompt=%d prefill=%d kv=%d ref=%s steps=%d norm=%d segments=%zu cache_written=%d\n",
                 audio_seconds, total_ms / 1000.0, synth_ms / 1000.0, rtf,
                 (ttft < 0 ? 0.0 : ttft / 1000.0), (ttfa < 0 ? 0.0 : ttfa / 1000.0),
                 total_frames, first_prompt, first_bucket, first_cap,
-                ref_cached ? "cached" : "encoded", segments.size(), cache_written ? 1 : 0);
+                ref_cached ? "cached" : "encoded", args.diffusion_steps,
+                args.normalize_ref ? 1 : 0, segments.size(), cache_written ? 1 : 0);
     std::printf("[hojo] reg=%.1fms ref_vae=%.1fms speaker=%.1fms prompt=%.1fms prefill=%.1fms "
                 "mod=%.1fms ar=%.1fms dit=%.1fms lm_dec=%.1fms vae_dec=%.1fms\n",
                 reg_ms, ref_vae_ms, spk_ms, prompt_ms, prefill_ms, mod_ms, ar_ms, dit_ms, dec_ms, vae_dec_ms);

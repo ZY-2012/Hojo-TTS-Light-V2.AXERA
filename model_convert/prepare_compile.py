@@ -35,6 +35,7 @@ SPECS = {
     "hojo_qwen_decode_256": dict(npu="NPU1", onnxsim=False, transformer=True),
     "hojo_qwen_decode_512": dict(npu="NPU1", onnxsim=False, transformer=True),
     "hojo_dit_frame_cached_1": dict(npu="NPU1", onnxsim=False, transformer=False),
+    "hojo_dit_frame_cached_4": dict(npu="NPU1", onnxsim=False, transformer=False),
 }
 
 

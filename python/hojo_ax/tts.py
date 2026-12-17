@@ -161,6 +161,10 @@ class HojoAX:
         self.dit_delta = np.load(a / "dit_delta.npy").astype(np.float32)
         self.dit_strength = np.load(a / "dit_strength.npy").astype(np.float32)
         self.dit_step = np.load(a / "dit_step_condition.npy").astype(np.float32)
+        self.dit_times_4 = np.load(a / "dit_times_4.npy").astype(np.float32)
+        self.dit_delta_4 = np.load(a / "dit_delta_4.npy").astype(np.float32)
+        self.dit_strength_4 = np.load(a / "dit_strength_4.npy").astype(np.float32)
+        self.dit_step_4 = np.load(a / "dit_step_condition_4.npy").astype(np.float32)
         self.dit_adaln = np.load(a / "dit_adaln_w.npy").astype(np.float32)
         self.qwen_inv_freq = np.load(a / "qwen_inv_freq.npy").astype(np.float32)
         rope_scale = float(self.cfg.get("qwen_rope_scaling", 1.0))
@@ -198,7 +202,7 @@ class HojoAX:
         self.init_seconds = time.perf_counter() - t_init
 
         # eagerly load the common-path engines
-        names = ["spk_body", "hojo_dit_frame_cached_1", "audio_vae_decode_chunk"]
+        names = ["spk_body", "hojo_dit_frame_cached_4", "audio_vae_decode_chunk"]
         for name in names:
             self._get(name)
         self._get(f"hojo_qwen_prefill_{min(self.prefill_buckets)}")
@@ -262,11 +266,12 @@ class HojoAX:
         emb = y @ lw.T + lb
         return (emb / (np.linalg.norm(emb, axis=1, keepdims=True) + 1e-12)).astype(np.float32)
 
-    def _prepare_reference(self, reference_audio, ref_max_seconds=4.8):
+    def _prepare_reference(self, reference_audio, ref_max_seconds=4.8, normalize_ref=True):
         if isinstance(reference_audio, (str, Path)):
             p = Path(reference_audio)
             try:
-                key = (str(p.resolve()), p.stat().st_size, p.stat().st_mtime_ns)
+                key = (str(p.resolve()), p.stat().st_size, p.stat().st_mtime_ns,
+                       bool(normalize_ref))
             except OSError:
                 key = None
         else:
@@ -282,6 +287,10 @@ class HojoAX:
         else:
             wav = np.asarray(reference_audio, dtype=np.float32).reshape(-1)
             sr = self.sr
+        if normalize_ref:
+            peak = float(np.max(np.abs(wav))) if wav.size else 0.0
+            if peak > 1e-8:
+                wav = (wav * (0.9 / peak)).astype(np.float32)
         cap = int(min(ref_max_seconds, self.ref_samples / self.sr) * self.sr)
         wav24 = A.resample_to(wav, sr, self.sr)
         if len(wav24) > cap:
@@ -350,14 +359,24 @@ class HojoAX:
     def synthesize_stream(self, text, reference_audio, *, seed=42, stop_threshold=0.3,
                           min_decode_length=1, max_decode_length=750,
                           max_audio_seconds=300.0, ref_max_seconds=4.8,
-                          max_new_frames=None):
+                          max_new_frames=None, diffusion_steps=4, normalize_ref=True):
         """Yield 24 kHz float32 PCM chunks (80 ms = 1920 samples each)."""
         t0 = time.perf_counter()
         text = str(text).strip()
         if not text:
             raise ValueError("text must not be empty")
+        if int(diffusion_steps) not in (1, 4):
+            raise ValueError("diffusion_steps must be 1 or 4")
         rng = np.random.default_rng(int(seed))
-        ref_lat, spk = self._prepare_reference(reference_audio, ref_max_seconds)
+        ref_lat, spk = self._prepare_reference(
+            reference_audio, ref_max_seconds, normalize_ref=normalize_ref)
+        dit_name = f"hojo_dit_frame_cached_{int(diffusion_steps)}"
+        if int(diffusion_steps) == 4:
+            dit_times, dit_delta = self.dit_times_4, self.dit_delta_4
+            dit_strength, dit_step = self.dit_strength_4, self.dit_step_4
+        else:
+            dit_times, dit_delta = self.dit_times, self.dit_delta
+            dit_strength, dit_step = self.dit_strength, self.dit_step
         t_ref = time.perf_counter()
         embeds, plen, bucket, ids = self._prompt_embeds(text, ref_lat, spk)
         t_prompt = time.perf_counter()
@@ -376,6 +395,7 @@ class HojoAX:
         dec_name = f"hojo_qwen_decode_{cap}"
         self._get(pre_name)
         self._get(dec_name)
+        self._get(dit_name)
 
         t_pre = time.perf_counter()
         pre = self._run(pre_name, {"inputs_embeds": embeds})
@@ -406,10 +426,10 @@ class HojoAX:
             max_stop = max(max_stop, stop_prob)
             noise = rng.standard_normal((1, 64)).astype(np.float32)
             td = time.perf_counter()
-            scaled = self._run("hojo_dit_frame_cached_1", {
+            scaled = self._run(dit_name, {
                 "noise": noise, "hidden": hidden, "previous": previous,
-                "times": self.dit_times, "delta": self.dit_delta,
-                "strength": self.dit_strength, "step_condition": self.dit_step,
+                "times": dit_times, "delta": dit_delta,
+                "strength": dit_strength, "step_condition": dit_step,
                 "modulation": modulation,
             })[0]
             scaled = np.ascontiguousarray(scaled.reshape(1, 64), np.float32)
@@ -470,6 +490,8 @@ class HojoAX:
         # registration (t_ref - t0) includes vae_enc+speaker; prompt build separate
         self.last_timing = {
             "init_seconds": self.init_seconds,
+            "diffusion_steps": int(diffusion_steps),
+            "normalize_ref": bool(normalize_ref),
             "ref_cache_hit": self.ref_cache_hit,
             "registration_seconds": t_ref - t0,
             "prompt_seconds": t_prompt - t_ref,

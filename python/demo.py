@@ -33,6 +33,9 @@ def main():
     ap.add_argument("--max-new-frames", type=int, default=0)
     ap.add_argument("--stop-threshold", type=float, default=0.3)
     ap.add_argument("--ref-max-seconds", type=float, default=4.8)
+    ap.add_argument("--diffusion-steps", type=int, default=4, choices=(1, 4))
+    ap.add_argument("--no-normalize-ref", dest="normalize_ref", action="store_false",
+                    default=True)
     ap.add_argument("--repeat", type=int, default=1, help="repeat runs (warm reference cache)")
     ap.add_argument("--split", action="store_true", help="split long text by sentences")
     a = ap.parse_args()
@@ -44,13 +47,17 @@ def main():
         for t in texts:
             for _ in tts.synthesize_stream(t, a.reference, seed=a.seed,
                                            max_new_frames=2, stop_threshold=a.stop_threshold,
-                                           ref_max_seconds=a.ref_max_seconds):
+                                           ref_max_seconds=a.ref_max_seconds,
+                                           diffusion_steps=a.diffusion_steps,
+                                           normalize_ref=a.normalize_ref):
                 pass
     started = time.perf_counter()
     for t in texts:
         wav = tts.synthesize(t, a.reference, seed=a.seed, max_new_frames=max_frames,
                              stop_threshold=a.stop_threshold,
-                             ref_max_seconds=a.ref_max_seconds)
+                             ref_max_seconds=a.ref_max_seconds,
+                             diffusion_steps=a.diffusion_steps,
+                             normalize_ref=a.normalize_ref)
         outs.append(wav)
         print(json.dumps(tts.last_timing, indent=2, ensure_ascii=False), flush=True)
     wav = np.concatenate(outs) if len(outs) > 1 else outs[0]

@@ -79,6 +79,14 @@ def main():
     np.save(out / "dit_delta.npy", f32(delta).reshape(1, 1024))
     np.save(out / "dit_strength.npy", f32(strength).reshape(1, 1024))
     np.save(out / "dit_step_condition.npy", f32(step_condition).reshape(1, 1024))
+    # 4-step Euler sampler static conditions (same weights; dt = 0.25)
+    cached4 = CachedEuler(head, 4, 0.0, 0.0, dummy_spk, False, guidance=2.0)
+    times4 = torch.stack([t.reshape(1024) for t in cached4.times], dim=0)
+    np.save(out / "dit_times_4.npy", f32(times4).reshape(4, 1024))
+    np.save(out / "dit_delta_4.npy", f32(cached4.delta).reshape(1, 1024))
+    np.save(out / "dit_strength_4.npy", f32(cached4.strength).reshape(1, 1024))
+    np.save(out / "dit_step_condition_4.npy", f32(cached4.step_condition).reshape(1, 1024))
+
     adaln_w = np.stack([
         f32(layer.speaker_adaln.weight) for layer in head.decoder.layers
     ], axis=0)  # [4, 6144, 256]
@@ -102,7 +110,8 @@ def main():
         "lm_head_dim": C.LM_HEAD_DIM,
         "speech_scaling_factor": float(stats["speech_scaling_factor"]),
         "speech_bias_factor": float(stats["speech_bias_factor"]),
-        "diffusion_steps": 1,
+        "diffusion_steps": 4,
+        "diffusion_steps_supported": [1, 4],
         "qwen_rope_scaling": rope_scaling,
         "guidance": 2.0,
         "ref_samples": C.REF_SAMPLES,

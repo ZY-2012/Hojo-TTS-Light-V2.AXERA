@@ -28,7 +28,7 @@ Pulsar2 要求静态 shape，全部子图按固定 shape 导出：
 | `spk_body` | logmel `[1,80,801]` + mask `[1,1,801]` → stats `[1,6912]` | NPU1 |
 | `hojo_qwen_prefill_256/512` | embeds `[1,TP,1024]` → hidden `[1,TP,1024]` + 14 KV `[1,4,TP,128]` | NPU1 |
 | `hojo_qwen_decode_256/512` | embed + mask_add + cos/sin + 14 past KV → hidden + 14 new KV `[1,4,1,128]` | NPU1 |
-| `hojo_dit_frame_cached_1` | noise/hidden/previous + times/delta/strength/step_condition/modulation → scaled_latent `[1,64]` | NPU1 |
+| `hojo_dit_frame_cached_1` / `_4` | noise/hidden/previous + times/delta/strength/step_condition/modulation → scaled_latent `[1,64]`（4-step 的 `times` 为 `[4,1024]`） | NPU1 |
 
 关键设计：
 - `spk_body` 增加 `mask` 输入，InstanceNorm / SE / AttentiveStatsPool 全部按有效帧
@@ -49,7 +49,7 @@ Pulsar2 要求静态 shape，全部子图按固定 shape 导出：
   真实 DiT 帧输入 / VAE 流式 state；`prefill_512` 另用真实 256 prompt 右侧补零补齐。
 - Pulsar2 8.0：AX650，激活 U16 / 权重 S8 / 输出 U16，MinMax + SmoothQuant，
   `highest_mix_precision=false`，`compiler.check=0`（不做仿真）。
-- 板端逐图对比 FP32 ONNX：164 个浮点张量 min cosine **0.998852**，mean **0.999858**。
+- 板端逐图对比 FP32 ONNX：166 个浮点张量 min cosine **0.998852**，mean **0.999860**。
 
 ## 4. C++ 运行时
 
@@ -63,7 +63,8 @@ Pulsar2 要求静态 shape，全部子图按固定 shape 导出：
 - `cpp/src/main.cpp`：参考缓存、prompt 构造、Qwen mask/RoPE/KV、DiT 条件、
   stop head、逐帧 VAE 解码、计时输出
 - 相对 Python SDK 省去了每帧 numpy → pyaxengine 对象转换/拷贝开销：
-  warm zh RTF 从 0.375 降到 **0.252**，同句总耗时从 1.178 s 降到 **0.80 s**。
+  4-step + 参考归一化后 warm zh RTF 0.491 → **0.369**，同句总耗时 1.733 s → **1.332 s**
+  （1-step 快模式 RTF 约 0.25）。
 
 ## 5. 长文本
 
@@ -76,8 +77,10 @@ prompt 支持 ≤512 词元（256/512 两档 prefill），KV cache 支持 512 to
 ```bash
 python model_convert/export_onnx.py
 python model_convert/export_assets.py
+python model_convert/export_dit4.py
 python model_convert/export_cpp_assets.py
 python model_convert/ref_pipeline.py
+python model_convert/make_calib_dit4.py
 python model_convert/prepare_compile.py --run
 bash cpp/build_ax650.sh
 ```

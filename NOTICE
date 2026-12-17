@@ -6,3 +6,7 @@ Upstream model weights / inference code: HojoAI/Hojo-TTS-Light (Apache-2.0).
 Architecture components adapted from CuteTTS (OPPO/Fudan) and X-Codec-2.0;
 their license notices are retained in the upstream repositories.
 Pulsar2 is a proprietary tool of AXERA Semiconductor.
+
+Reference audio samples `samples/reference_zh.wav` and `samples/reference_en.wav`
+are derived from MOSS-TTS-Nano (OpenMOSS, Apache-2.0):
+https://github.com/OpenMOSS/MOSS-TTS-Nano (assets/audio/zh_1.wav, en_4.wav).

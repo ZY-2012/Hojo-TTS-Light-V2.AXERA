@@ -14,3 +14,9 @@ out*.wav
 reports/
 compile/*.axmodel
 cpp/bin/
+samples/compare_npu2/
+samples/listen_cuda/
+samples/listen_host/
+samples/listen_host_old_1step/
+samples/reference_*_old.wav
+samples/reference_zh_norm.wav

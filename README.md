@@ -1,22 +1,15 @@
 # Hojo-TTS-Light-V2.AXERA
 
-**157M · 12.5 Hz · 实时流式 · 中英 zero-shot 音色克隆 · 24 kHz**
+**中英 zero-shot 流式语音克隆，24 kHz 单声道，C++ RTF 0.37–0.45。**
 
-![RTF](https://img.shields.io/badge/RTF-0.25--0.33-brightgreen) ![TTFA](https://img.shields.io/badge/TTFA-0.06%20s-blue) ![TTFT](https://img.shields.io/badge/TTFT-0.06%20s-lightgrey) ![SampleRate](https://img.shields.io/badge/audio-24%20kHz-blue)
+![RTF](https://img.shields.io/badge/RTF-0.37--0.45%20cpp-brightgreen)
+![TTFT](https://img.shields.io/badge/TTFT-0.07%20s-blue)
+![TTFA](https://img.shields.io/badge/TTFA-0.07--0.08%20s-blue)
+![Size](https://img.shields.io/badge/axmodel-738%20MB-green)
 
-| 项目 | 说明 |
-|---|---|
-| **模型** | Hojo-TTS-Light-V2，Qwen3 7 层 LM（86.5M）+ 单步 AudioDiT（70.5M） |
-| **推理** | **C++（默认）** / Python SDK，8 个 axmodel 全 NPU，逐帧 80 ms 流式解码 |
-| **首包时延** | TTFA **0.06 s**、首 latent TTFT **0.06 s**（参考音色缓存命中） |
-| **实时率** | RTF **0.25–0.33**（C++，AX650N，3–8 s 句） |
-| **语言 / 采样率** | 中英混读 · 24 kHz 单声道 |
-| **精度** | 板端逐图 164 张量 min cosine **0.9989** / mean **0.9999**；ASR 文本一致 |
-
-- 模型权重 + 预编译包：https://huggingface.co/HY-2012/Hojo-TTS-Light-V2.AXERA
-- 源码 + 转换脚本 + C++：https://github.com/ZY-2012/Hojo-TTS-Light-V2.AXERA
-- 原始模型：https://huggingface.co/HojoAI/Hojo-TTS-Light
-- 上游推理代码：https://github.com/HojoAI/Hojo-TTS-Light
+- HuggingFace（预编译模型 + SDK）: https://huggingface.co/HY-2012/Hojo-TTS-Light-V2.AXERA
+- GitHub（源码 + 转换脚本 + C++）: https://github.com/ZY-2012/Hojo-TTS-Light-V2.AXERA
+- 上游模型: https://huggingface.co/HojoAI/Hojo-TTS-Light
 
 ## 目录
 
@@ -24,232 +17,144 @@
 - [支持平台](#platform)
 - [上板部署](#deploy)
 - [工程结构](#tree)
-- [Python 环境](#env)
+- [Python 环境](#python)
 - [快速开始](#quickstart)
 - [结果](#results)
 - [推理速度](#speed)
 - [参考](#refs)
+- [License](#license)
 
 <a id="convert"></a>
-
 ## 模型转换
 
-完整可复现脚本位于 `model_convert/`，详细步骤见 [model_convert/README.md](model_convert/README.md)；
-实现细节见 [docs/implementation.md](docs/implementation.md)。
+For those who are interested in model conversion, you can try to export axmodel through:
 
-```bash
-python model_convert/export_onnx.py       # 导出静态 ONNX（VAE / SPK / Qwen / DiT）
-python model_convert/export_assets.py     # 导出 embedding / 投影 / BN / RoPE / tokenizer
-python model_convert/export_cpp_assets.py # 导出 tokenizer.bin + hojo_config.h
-python model_convert/ref_pipeline.py      # 真实语音校准集 + FP32 eval_io
-python model_convert/prepare_compile.py --run   # Pulsar2 8.0 量化编译 8 个子图
-bash cpp/build_ax650.sh                   # 交叉编译 C++ 运行时
-```
+- [AXERA Platform](https://github.com/AXERA-TECH)
+- [Pulsar2 Link, How to Convert ONNX to axmodel](https://pulsar2-docs.readthedocs.io/en/latest/pulsar2/introduction.html)
 
-- VAE：`audio_vae_encode`（4.8 s 静态 `[1,1,115200]` → `[1,60,64]`）和
-  `audio_vae_decode_chunk`（逐 80 ms 块解码，18 个因果卷积 state 显式输入输出）。
-- ECAPA：`spk_body`（logmel `[1,80,801]` + valid mask，保证任意长度参考音频
-  与原始变长推理数值一致）。
-- Qwen3：`hojo_qwen_prefill_{256,512}`（静态 prefill）和 `hojo_qwen_decode_{256,512}`
-  （float mask/RoPE 输入，只返回新 token 的 K/V，避免每帧回传整块 KV）。
-- DiT：沿用上游已导出的静态单步 `hojo_dit_frame_cached_1.onnx`。
-- 量化：Pulsar2 8.0，激活 U16 / 权重 S8 / 输出 U16，SmoothQuant 开启，
-  `highest_mix_precision=false`，`compiler.check=0`（不做仿真，直接上板验证）；
-  VAE encoder/decoder 的 depthwise dilated 卷积做等价零膨胀（dilation 1）处理。
+完整转换脚本与环境配置（ONNX 导出 → 真实语音校准 → Pulsar2 8.0 量化编译 → C++ 交叉编译）：[model_convert/README.md](model_convert/README.md)。
 
 <a id="platform"></a>
-
 ## 支持平台
 
-- AX650N / AX8850（ChipType MC50）
-  - M4N-Dock（爱芯派 Pro）
-  - AI Pyramid
-  - M.2 Accelerator Card
+- **AX650N / AX8850**
+  - [M4N-Dock（爱芯派 Pro）](https://wiki.sipeed.com/hardware/zh/maixIV/m4ndock/m4ndock.html)
+  - [AI Pyramid](https://docs.m5stack.com/zh_CN/ai_hardware/AI_Pyramid-Pro)
+  - [M.2 Accelerator Card](https://docs.m5stack.com/en/ai_hardware/LLM-8850_Card)
 
 <a id="deploy"></a>
-
 ## 上板部署
 
-以 root 登录 AX650 开发板（已验证 `10.126.29.50`）。通过 NFS 挂载路径直接运行，
-无需拷贝模型：宿主机 `/ai_data/AX615/hy/workspace` 对应板端
-`/root/huyuan/183_workspace`。
+以 root 权限登录 AX650 板卡设备。
 
-```bash
-cd /root/huyuan/183_workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA
-export LD_LIBRARY_PATH=/soc/lib:$LD_LIBRARY_PATH
-```
+已验证设备：AX650N DEMO Board（`10.126.29.50`）。
 
 <a id="tree"></a>
-
 ## 工程结构
 
 ```text
 Hojo-TTS-Light-V2.AXERA/
-├── bin/hojo_tts_ax650           # C++ 可执行文件（默认推理入口）
-├── cpp/
-│   ├── src/{main.cpp,ax_runner.hpp,audio.hpp,tokenizer.hpp,text_split.hpp,hojo_config.h}
-│   ├── build_ax650.sh
-│   ├── CMakeLists.txt
-│   └── README.md
-├── models/
-│   ├── audio_vae_encode.axmodel
-│   ├── audio_vae_decode_chunk.axmodel
-│   ├── spk_body.axmodel
-│   ├── hojo_dit_frame_cached_1.axmodel
-│   ├── hojo_qwen_prefill_256.axmodel
-│   ├── hojo_qwen_prefill_512.axmodel
-│   ├── hojo_qwen_decode_256.axmodel
-│   ├── hojo_qwen_decode_512.axmodel
-│   ├── audio_vae_decode_chunk.json
-│   └── assets/                  # embedding、投影、BN、RoPE、mel filter、tokenizer.bin
-├── python/
-│   ├── hojo_ax/{tts.py,audio.py,__init__.py}
-│   ├── demo.py
-│   ├── board_check.py
-│   ├── board_bench.py
-│   ├── run_board_samples.py
-│   └── asr_check.py
-├── model_convert/               # ONNX 导出 / 校准 / Pulsar2 编译 / C++ 资产脚本
-├── docs/implementation.md       # 子图拆分、静态形状、量化与 C++ 运行时说明
-├── export/{onnx,assets,eval_io} # 转换中间产物与 FP32 参考
-├── calib/                       # 真实语音校准数据
-├── compile/                     # axmodel 与编译配置/日志
-├── samples/
-│   ├── reference_zh.wav
-│   ├── reference_en.wav
-│   └── listen/                  # C++ 板端生成样例
-├── reports/                     # 精度、性能、ASR 报告
-├── setup.sh
-└── run_ax650.sh
+├── bin/hojo_tts_ax650
+├── cpp/                  # C++ 源码 + 交叉编译脚本
+├── model_convert/        # ONNX 导出 / 校准 / Pulsar2 编译 / C++ 资产脚本
+├── docs/implementation.md
+├── models/               # 从 HuggingFace 下载 axmodel + assets
+├── python/               # Python SDK + 演示 / 校验脚本
+├── samples/              # 参考音色 + 板端样例
+├── setup.sh / run_ax650.sh
+├── requirements.txt
+└── LICENSE / NOTICE
 ```
 
-<a id="env"></a>
-
+<a id="python"></a>
 ## Python 环境
 
-C++ 可执行文件 `bin/hojo_tts_ax650` 不依赖 Python。Python SDK 使用板端 BSP 自带的
-`numpy`、`scipy`、`soundfile`、`sentencepiece`、`axengine`；其他环境可运行
-`bash setup.sh` 安装依赖（见 `requirements.txt`）。Python SDK 推理不依赖
-`torch` / `onnxruntime`。
-
-<a id="quickstart"></a>
-
-## 快速开始
-
-输入：目标文本 + 参考音频（≤4.8 s，24 kHz；其他采样率会自动重采样）。
-输出：24 kHz 单声道 WAV。参考音色首次使用会计算并写入 `cache/ref/`，后续进程命中缓存。
-`run_ax650.sh` 默认调用 C++；加 `--python` 可切换 Python SDK。
+仅 Python SDK（`--python`）需要 Python 环境；C++ 推理不依赖 Python / conda。
 
 ```bash
-# 中文（C++ 默认）
+conda create -n hojo-tts python=3.10 -y
+conda activate hojo-tts
+
+# axengine wheel: https://github.com/AXERA-TECH/pyaxengine/releases/latest
+pip install axengine-0.1.3-py3-none-any.whl
+
+pip install -r requirements.txt
+```
+
+<a id="quickstart"></a>
+## 快速开始
+
+- 输入/输出：目标文本 + 参考音频（≤4.8 s，24 kHz；其他采样率自动重采样）→ 24 kHz 单声道 WAV；默认模型 Hojo-TTS-Light-V2，默认 C++ 运行时、4-step DiT，参考音频默认峰值归一化到 0.9（`--no-normalize-ref` 关闭、`--diffusion-steps 1` 切 1-step）。
+- 步骤：
+  1. **（可选）** `bash setup.sh`：检查模型、二进制和依赖，C++ 推理可跳过。
+  2. **C++ 推理（推荐，无需 Python 环境）**：`bash run_ax650.sh "文本" [参考音频] [输出 WAV] [选项]`。
+  3. **Python SDK 推理（可选）**：末尾加 `--python`，需先配置「Python 环境」。
+
+```bash
+# 可选：检查包完整性
+bash setup.sh
+
+# C++ 推理
 bash run_ax650.sh "你好，欢迎使用语音合成模型。" samples/reference_zh.wav out_zh.wav
+bash run_ax650.sh "The voice generated by this model sounds amazing!" samples/reference_en.wav out_en.wav
+bash run_ax650.sh "今天天气很好，我们一起去公园散步吧。公园里有很多花，还有一条小河，河水非常清澈。" samples/reference_zh.wav out_long.wav --split
+bash run_ax650.sh "你好，欢迎使用语音合成模型。" samples/reference_zh.wav out_stream.wav --stream
 
-# 英文
-bash run_ax650.sh "The voice generated by this model sounds amazing!" \
-    samples/reference_en.wav out_en.wav
-
-# 长文本（按句切分，每段独立生成后拼接）
-bash run_ax650.sh "今天天气很好，我们一起去公园散步吧。公园里有很多花，还有一条小河，河水非常清澈。中午我们在附近的小餐馆吃饭，下午再去图书馆看书。" \
-    samples/reference_zh.wav out_long.wav --split
-
-# 固定 seed / 流式写盘 / 限制最长帧数
-bash run_ax650.sh "你好，欢迎使用语音合成模型。" samples/reference_zh.wav out.wav \
-    --seed 42 --stream --max-new-frames 200
-
-# Python SDK 回退
+# Python SDK 推理（需 Python 环境）
 bash run_ax650.sh "你好，欢迎使用语音合成模型。" samples/reference_zh.wav out_py.wav --python
 ```
 
-直接调用 C++：
-
-```bash
-./bin/hojo_tts_ax650 --model-dir models --assets models/assets \
-    --text "你好，欢迎使用语音合成模型。" \
-    --reference samples/reference_zh.wav --output out.wav --seed 42
-```
-
-板端逐图精度与测速：
-
-```bash
-python3 python/board_check.py --models models --eval export/eval_io \
-    --out reports/board_accuracy.json
-python3 python/board_bench.py           # Python SDK 测速
-python3 python/run_board_samples.py     # Python SDK 样例
-```
-
 <a id="results"></a>
-
 ## 结果
 
-以下样例均由 **C++ 运行时** 在 AX650N 板端生成，源 wav 位于 `samples/listen/`。
-板端 SenseVoice 转写与输入文本一致（`reports/board_asr.log`）：
+| 用例 | 文本 | 参考音色 | 音频 | 非流式 | 流式 |
+|---|---|---|---|---|---|
+| zh_default | 你好，欢迎使用语音合成模型。 | [▶](samples/reference_zh.wav) | 3.44 s | [▶](samples/listen/zh_default.wav) | [▶](samples/listen/stream/zh_default.wav) |
+| en_default | The voice generated by this model sou… | [▶](samples/reference_en.wav) | 3.28 s | [▶](samples/listen/en_default.wav) | [▶](samples/listen/stream/en_default.wav) |
+| zh_long | 今天天气很好，我们一起去公园散步吧。公园里有很多花，还有一条小河，河水非常… | [▶](samples/reference_zh.wav) | 9.68 s | [▶](samples/listen/zh_long.wav) | [▶](samples/listen/stream/zh_long.wav) |
+| en_long | Hello, this is a test of the Hojo TTS… | [▶](samples/reference_en.wav) | 6.32 s | [▶](samples/listen/en_long.wav) | [▶](samples/listen/stream/en_long.wav) |
+| zh_other | 请介绍一下人工智能的发展历史以及它在语音识别领域的应用。 | [▶](samples/reference_en.wav) | 5.12 s | [▶](samples/listen/zh_other.wav) | [▶](samples/listen/stream/zh_other.wav) |
 
-| 用例 | 文本 | 参考音色 | 输出（C++） |
-|---|---|---|---|
-| 中文 | 你好，欢迎使用语音合成模型。 | [▶](samples/reference_zh.wav) | [▶](samples/listen/zh_default.wav) |
-| 英文 | The voice generated by this model sounds amazing! | [▶](samples/reference_en.wav) | [▶](samples/listen/en_default.wav) |
-| 中文长句 | 今天天气很好，我们一起去公园散步吧。公园里有很多花，还有一条小河，河水非常清澈。 | [▶](samples/reference_zh.wav) | [▶](samples/listen/zh_long.wav) |
-| 英文长句 | Hello, this is a test of the Hojo TTS system running on the AX650 neural processing unit. | [▶](samples/reference_en.wav) | [▶](samples/listen/en_long.wav) |
-| 跨音色 | 请介绍一下人工智能的发展历史以及它在语音识别领域的应用。 | [▶](samples/reference_en.wav) | [▶](samples/listen/zh_other.wav) |
-
-量化精度（板端 `board_check.py`，164 个输出张量）：
-
-| 子图 | min cosine | mean cosine | min SNR |
-|---|---:|---:|---:|
-| audio_vae_encode | 0.999616 | 0.999719 | 30.83 dB |
-| audio_vae_decode_chunk | 0.998852 | 0.999831 | 25.35 dB |
-| spk_body | 0.999830 | 0.999862 | 33.34 dB |
-| hojo_dit_frame_cached_1 | 0.999822 | 0.999862 | 34.46 dB |
-| hojo_qwen_prefill_256 | 0.999344 | 0.999815 | 28.80 dB |
-| hojo_qwen_prefill_512 | 0.998930 | 0.999719 | 26.70 dB |
-| hojo_qwen_decode_256 | 0.999894 | 0.999971 | 36.65 dB |
-| hojo_qwen_decode_512 | 0.999925 | 0.999973 | 38.16 dB |
-
-实现细节：[docs/implementation.md](docs/implementation.md)。
+> 全部样例由 AX650N 板端 C++ 运行时生成；板端 SenseVoice 转写与输入文本一致（短句逐字一致；长句内容完整，末尾受 ASR 26 token 流式窗口限制）；板端逐图 166 个张量 min cosine 0.9989。
 
 <a id="speed"></a>
-
 ## 推理速度
 
-**C++ 运行时**（AX650N，参考音色缓存命中，seed=42）：
+| 模式 | 实现 | 音频 | TTFT（首 latent） | TTFA（首音频） | 总耗时（首次 / 命中） | RTF（耗时/音频） | 出包间隔 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 流式 | C++ | 3.44 s | 0.065 s（命中） | 0.071 s（命中） | 1.334 s（命中） | 0.369 | 0.08 s |
+| 流式 | C++ | 3.28 s | 0.065 s（命中） | 0.072 s（命中） | 1.260 s（命中） | 0.372 | 0.08 s |
+| 流式 | C++ | 9.68 s | 0.074 s（命中） | 0.080 s（命中） | 4.377 s（命中） | 0.448 | 0.08 s |
+| 流式 | C++ | 6.32 s | 0.074 s（命中） | 0.080 s（命中） | 2.889 s（命中） | 0.450 | 0.08 s |
+| 非流式 | C++ | 3.44 s | 0.065 s（首次）/ 0.065 s（命中） | 0.072 s（首次）/ 0.072 s（命中） | 1.667 s（首次）/ 1.332 s（命中） | 0.369–0.370 | — |
+| 非流式 | C++ | 3.28 s | 0.065 s（首次）/ 0.065 s（命中） | 0.071 s（首次）/ 0.071 s（命中） | 1.838 s（首次）/ 1.276 s（命中） | 0.369–0.371 | — |
+| 非流式 | C++ | 9.68 s | 0.073 s（命中） | 0.080 s（命中） | 4.344 s（命中） | 0.447 | — |
+| 非流式 | C++ | 6.32 s | 0.073 s（命中） | 0.080 s（命中） | 2.864 s（命中） | 0.451 | — |
+| 非流式 | Python | 3.52 s | 0.073 s（首次）/ 0.069 s（命中） | 0.083 s（首次）/ 0.080 s（命中） | 4.542 s（首次）/ 1.733 s（命中） | 0.489–0.491 | — |
+| 非流式 | Python | 3.20 s | 0.068 s（首次）/ 0.068 s（命中） | 0.078 s（首次）/ 0.078 s（命中） | 1.905 s（首次）/ 1.577 s（命中） | 0.491–0.492 | — |
 
-| 用例 | 音频 | TTFT（首 latent） | TTFA（首音频） | 总耗时 | RTF |
-|---|---:|---:|---:|---:|---:|
-| 中文默认 | 3.12 s | 0.056 s | 0.062 s | 0.799 s | 0.253 |
-| 英文默认 | 4.00 s | 0.055 s | 0.062 s | 1.012 s | 0.251 |
-| 中文长句 | 7.84 s | 0.064 s | 0.070 s | 2.619 s | 0.332 |
-| 英文长句 | 8.24 s | 0.064 s | 0.070 s | 2.743 s | 0.331 |
-| 中文跨音色 | 6.32 s | 0.064 s | 0.070 s | 2.143 s | 0.333 |
+子图模型与单次时延：
 
-冷启动（新参考音频，不命中参考缓存）：
-
-| 用例 | 音频 | 总耗时 | RTF | ref_vae | speaker |
-|---|---:|---:|---:|---:|---:|
-| 中文 cold | 3.12 s | 1.183 s | 0.254 | 224 ms | 126 ms |
-| 英文 cold | 4.00 s | 1.392 s | 0.250 | 224 ms | 106 ms |
-
-C++ vs Python SDK 同机对比（参考缓存命中）：
-
-| 运行时 | 中文 3.04–3.12 s | 英文 3.84–4.00 s | 每帧分解（中文） |
-|---|---:|---:|---|
-| **C++** | 总 0.80–0.85 s / RTF **0.252** | 总 1.01–1.06 s / RTF **0.249** | DiT 130 ms、Qwen dec 355 ms、VAE dec 247 ms |
-| Python SDK | 总 1.18 s / RTF 0.375 | 总 1.46 s / RTF 0.371 | DiT 164 ms、Qwen dec 519 ms、VAE dec 391 ms |
-
-参考特征缓存：首次参考编码约 350 ms（4.8 s 静态输入），之后写盘缓存
-`cache/ref/<hash>.ref`；C++ 首帧逐 80 ms 流式解码，参考音频 ≤4.8 s；
-prompt 支持 ≤512 词元，KV cache 支持 512 token，长文本使用 `--split` 自动切句。
-板端日志保存在任务目录 `reports/`（`board_bench_cpp.log`、`board_samples_cpp.log`、`board_bench.log`）。
+| 子图 | 模型大小 | NPU | 板端时延 |
+|---|---:|---|---:|
+| audio_vae_encode | 61 MB | NPU3 | 224 ms（仅首次） |
+| spk_body | 28 MB | NPU1 | 60 ms（仅首次） |
+| audio_vae_decode_chunk | 45 MB | NPU3 | 10.1 ms/帧 |
+| hojo_dit_frame_cached_1 | 62 MB | NPU1 | 4.2 ms/帧 |
+| hojo_dit_frame_cached_4 | 247 MB | NPU1 | 13.9 ms/帧 |
+| hojo_qwen_prefill_256 | 73 MB | NPU1 | 55.9 ms |
+| hojo_qwen_prefill_512 | 76 MB | NPU1 | 140.0 ms |
+| hojo_qwen_decode_256 | 73 MB | NPU1 | 13.2 ms/帧 |
+| hojo_qwen_decode_512 | 73 MB | NPU1 | 21.1 ms/帧 |
 
 <a id="refs"></a>
-
 ## 参考
 
-- Hojo-TTS-Light-V2 模型卡：https://huggingface.co/HojoAI/Hojo-TTS-Light
-- Hojo-TTS-Light 推理代码：https://github.com/HojoAI/Hojo-TTS-Light
-- Pulsar2 文档：https://pulsar2-docs.readthedocs.io
-- AXERA 开源仓库：https://github.com/AXERA-TECH
+- [AXERA Platform](https://github.com/AXERA-TECH)
+- [Pulsar2 文档](https://pulsar2-docs.readthedocs.io/en/latest/pulsar2/introduction.html)
+- 上游模型：[HojoAI/Hojo-TTS-Light](https://huggingface.co/HojoAI/Hojo-TTS-Light) · [Hojo-TTS-Light 代码](https://github.com/HojoAI/Hojo-TTS-Light)
 
+<a id="license"></a>
 ## License
 
-Apache-2.0。上游 Hojo-TTS-Light（HojoAI）及 Qwen3、DAC / CuteTTS 组件遵循其各自
-许可证，见 `LICENSE` 与 `NOTICE`。
+Apache-2.0。上游 Hojo-TTS-Light（HojoAI）及 Qwen3、DAC / CuteTTS 组件遵循各自许可证，见 `LICENSE` 与 `NOTICE`。

@@ -75,8 +75,8 @@ def install_stubs():
                 out = np.stack([
                     resample_poly(x, int(new_sr) // g, int(sr) // g) for x in a2
                 ])
-                return torch.from_numpy(out.astype(np.float32)).reshape(
-                    *shape[:-1], out.shape[-1])
+                return torch.from_numpy(out.astype(np.float32)).to(
+                    device=wav.device).reshape(*shape[:-1], out.shape[-1])
 
             def load(path):
                 data, sr = sf.read(str(path), dtype="float32", always_2d=True)

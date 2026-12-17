@@ -9,7 +9,7 @@ text ─ tokenizer.bin ──────────────────┘
 prompt embeds ─ hojo_qwen_prefill_{256,512} ─> hidden / KV cache
 loop 每帧 (80 ms):
   hidden ─ stop_head(host) ─> stop prob
-  hidden/noise/prev ─ hojo_dit_frame_cached_1 ─> scaled latent
+  hidden/noise/prev ─ hojo_dit_frame_cached_4 (默认, 可切 _1) ─> scaled latent
   scaled latent ─ audio_vae_decode_chunk ─> 24 kHz PCM (1920 samples)
   unscaled latent ─ hojo_qwen_decode_{256,512} ─> hidden + new KV
 ```
@@ -53,25 +53,28 @@ export LD_LIBRARY_PATH=/soc/lib:$LD_LIBRARY_PATH
 ./bin/hojo_tts_ax650 ... --ref-cache ""
 ```
 
-参数：`--seed 42`、`--max-new-frames N`、`--stop-threshold 0.3`、`--split`、
-`--split-sec 18`、`--stream`、`--ref-cache cache/ref`。
+参数：`--seed 42`、`--max-new-frames N`、`--stop-threshold 0.3`、
+`--diffusion-steps 4`（默认；`1` 为 1-step 快模式）、`--split`、
+`--split-sec 18`、`--stream`、`--ref-cache cache/ref`、`--no-normalize-ref`
+（默认对参考音频做峰值归一化到 0.9）。
 
 ## 参考特征缓存
 
 同一参考 wav 第一次运行后会写入 `cache/ref/<hash>.ref`（n_lat + latent + speaker），
-下次跳过 `audio_vae_encode`（约 224 ms）与 `spk_body`（约 106–126 ms）；
-文件写入放在计时结束之后，不污染首个音频时延。
+下次跳过 `audio_vae_encode`（约 224 ms）与 `spk_body`（约 130 ms）；
+缓存 key 包含归一化开关；文件写入放在计时结束之后，不污染首个音频时延。
 
-## 板端实测（AX650N，`10.126.29.50`，参考缓存命中）
+## 板端实测（AX650N，`10.126.29.50`，4-step + 参考归一化 + 干净参考，缓存命中）
 
-| 用例 | 音频 | TTFT（首 latent） | TTFA（首音频） | 总耗时 | RTF |
-|---|---:|---:|---:|---:|---:|
-| zh_default | 3.12 s | 0.056 s | 0.062 s | 0.799 s | 0.253 |
-| en_default | 4.00 s | 0.055 s | 0.062 s | 1.012 s | 0.251 |
-| zh_long | 7.84 s | 0.064 s | 0.070 s | 2.619 s | 0.332 |
-| en_long | 8.24 s | 0.064 s | 0.070 s | 2.743 s | 0.331 |
-| zh_other | 6.32 s | 0.064 s | 0.070 s | 2.143 s | 0.333 |
+| 用例 | 音频 | TTFT（首 latent） | TTFA（首音频） | 总耗时（非流式） | 总耗时（流式） | RTF |
+|---|---:|---:|---:|---:|---:|---:|
+| zh_default | 3.44 s | 0.065 s | 0.071 s | 1.279 s | 1.334 s | 0.369 |
+| en_default | 3.28 s | 0.065 s | 0.071 s | 1.225 s | 1.260 s | 0.370 |
+| zh_long | 9.68 s | 0.073 s | 0.080 s | 4.344 s | 4.377 s | 0.447 |
+| en_long | 6.32 s | 0.073 s | 0.080 s | 2.864 s | 2.889 s | 0.451 |
+| zh_other | 5.12 s | 0.074 s | 0.080 s | 2.355 s | 2.354 s | 0.452 |
 
-首次参考编码（不命中缓存）：zh cold 总耗时 1.183 s，en cold 1.392 s
-（含 `ref_vae` 224 ms、`speaker` 106–126 ms）。完整日志见
-`reports/board_bench_cpp.log`、`reports/board_samples_cpp.log`。
+首次参考编码（不命中缓存）：zh cold 总耗时 1.667 s，en cold 1.838 s
+（含 `ref_vae` 224 ms、`speaker` 130 ms）。1-step 回退
+（`--diffusion-steps 1`）中文 warm 总耗时约 0.85 s、RTF 0.25。
+完整日志见 `reports/board_bench_cpp.log`、`reports/board_samples_cpp.log`。
