@@ -66,7 +66,7 @@ python model_convert/prepare_compile.py --run      # 编译全部 9 个子图
 ```
 
 配置要点：
-- `target_hardware=AX650`；`npu_mode`：全部子图 NPU3
+- `target_hardware=AX650`；`npu_mode`：默认全部子图 NPU1（`HOJO_NPU_MODE=NPU3` 可编译 NPU3 版本）；发布包同时提供 `models/`（NPU1 默认）与 `models_npu3/`（NPU3 对比）
 - 默认激活 U16 / 权重 S8 / 输出 U16，`enable_smooth_quant=true`，`highest_mix_precision=false`
 - Qwen prefill/decode 开启 `transformer_opt_level=1`
 - 流式 VAE decoder 的 `Concat/Slice` 与 18 个 state 路径保持 FP32，避免多帧累加漂移

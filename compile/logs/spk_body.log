@@ -31,12 +31,12 @@
 +--------------------+----------------------------+
 |     Model Size     |          93.06 MB          |
 +--------------------+----------------------------+
-2026-12-18 01:13:26.583 | WARNING  | axnn.yamain.command.build:fill_default:247 - force onnxsim due to found op_type in {'ConstantOfShape', 'Constant'}
-2026-12-18 01:13:26.583 | WARNING  | axnn.yamain.command.build:fill_default:318 - apply default output processor configuration to ['stats']
-2026-12-18 01:13:26.590 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/spk_body/logmel.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/spk_body/quant/dataset/logmel]...
-2026-12-18 01:13:26.614 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/spk_body/mask.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/spk_body/quant/dataset/mask]...
-2026-12-18 01:13:26.623 | WARNING  | axnn.yamain.command.load_model:optimize_onnx_model:900 - parse onnx with random data, because parse_input_samples is None or opt.input_tensor_infos is not None
-2026-12-18 01:13:26.912 | INFO     | axnn.frontend.parsers.onnx_parser:parse_onnx_model_proto:112 - onnxslim...
+2026-12-17 18:52:50.114 | WARNING  | axnn.yamain.command.build:fill_default:247 - force onnxsim due to found op_type in {'Constant', 'ConstantOfShape'}
+2026-12-17 18:52:50.114 | WARNING  | axnn.yamain.command.build:fill_default:318 - apply default output processor configuration to ['stats']
+2026-12-17 18:52:50.123 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/spk_body/logmel.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/spk_body/quant/dataset/logmel]...
+2026-12-17 18:52:50.146 | INFO     | axnn.yamain.common.util:extract_archive:149 - extract [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/calib_packed/spk_body/mask.tar.gz] to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/spk_body/quant/dataset/mask]...
+2026-12-17 18:52:50.155 | WARNING  | axnn.yamain.command.load_model:optimize_onnx_model:900 - parse onnx with random data, because parse_input_samples is None or opt.input_tensor_infos is not None
+2026-12-17 18:52:50.587 | INFO     | axnn.frontend.parsers.onnx_parser:parse_onnx_model_proto:112 - onnxslim...
 +--------------------+----------------------------+----------------------------+
 |     Model Name     |         OnnxModel          |         OnnxModel          |
 +--------------------+----------------------------+----------------------------+
@@ -72,13 +72,13 @@
 +--------------------+----------------------------+----------------------------+
 |     Model Size     |          93.06 MB          |          93.06 MB          |
 +--------------------+----------------------------+----------------------------+
-|    Elapsed Time    |                          1.08 s                         |
+|    Elapsed Time    |                          1.24 s                         |
 +--------------------+----------------------------+----------------------------+
-Building onnx ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:08
-2026-12-18 01:13:41.056 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [stats], (1, 6912), float32 successfully!
-2026-12-18 01:13:41.128 | WARNING  | axnn.yamain.command.load_model:optimize_onnx_model:920 - modify input shape to {'logmel': (1, 80, 801), 'mask': (1, 1, 801)}
-2026-12-18 01:13:50.661 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [stats], (1, 6912), float32 successfully!
-2026-12-18 01:13:50.666 | INFO     | axnn.yamain.command.build:quant:867 - save optimized onnx to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/spk_body/frontend/optimized.onnx]
+Building onnx ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:04
+2026-12-17 18:52:58.596 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx parser e2e [stats], (1, 6912), float32 successfully!
+2026-12-17 18:52:58.636 | WARNING  | axnn.yamain.command.load_model:optimize_onnx_model:920 - modify input shape to {'logmel': (1, 80, 801), 'mask': (1, 1, 801)}
+2026-12-17 18:53:02.724 | SUCCESS  | axnn.opset.utils:check_data:1528 - check onnx transformations e2e [stats], (1, 6912), float32 successfully!
+2026-12-17 18:53:02.728 | INFO     | axnn.yamain.command.build:quant:867 - save optimized onnx to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/spk_body/frontend/optimized.onnx]
                                Quant Config Table                               
 ┏━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━┳━━━━━┓
 ┃        ┃             ┃ Dataset      ┃             ┃ Tensor      ┃      ┃     ┃
@@ -540,11 +540,11 @@ Quantization calibration will be executed on cpu
 └────────────────────┴──────────────────────────┴─────────────┴──────────────┘
 Enable Smooth Quant, this pass is used for outlier activation.
 Transformer optimize level: 0
-Statistics Inf tensor:   0%|          | 0/1 [00:00<?, ?it/s]Statistics Inf tensor: 100%|██████████| 1/1 [00:01<00:00,  1.57s/it]Statistics Inf tensor: 100%|██████████| 1/1 [00:01<00:00,  1.57s/it]
+Statistics Inf tensor:   0%|          | 0/1 [00:00<?, ?it/s]Statistics Inf tensor: 100%|██████████| 1/1 [00:00<00:00,  1.25it/s]Statistics Inf tensor: 100%|██████████| 1/1 [00:00<00:00,  1.25it/s]
 [Info]Auto set ['/Mul_43', '/Add_23', '/Softmax'] to float which contain inf or big range(big than 10^6) in inputs
 [Info]These op contains very big range, maybe cause low precision: ['/Clip', '/Div', '/Div_1', '/Div_3', '/Div_4', '/BatchNormalization_27', '/Div_5', '/Div_6', '/Mul_42', '/ReduceSum_7', '/Sub_2', '/Clip_1', '/Div_7', '/Tanh', '/Mul_45']
-Analysing Smooth Quantization Error(Phrase 1):   0%|          | 0/13 [00:00<?, ?it/s]Analysing Smooth Quantization Error(Phrase 1):   8%|▊         | 1/13 [00:00<00:11,  1.01it/s]Analysing Smooth Quantization Error(Phrase 1):  15%|█▌        | 2/13 [00:02<00:12,  1.15s/it]Analysing Smooth Quantization Error(Phrase 1):  23%|██▎       | 3/13 [00:03<00:12,  1.20s/it]Analysing Smooth Quantization Error(Phrase 1):  31%|███       | 4/13 [00:04<00:10,  1.15s/it]Analysing Smooth Quantization Error(Phrase 1):  38%|███▊      | 5/13 [00:05<00:08,  1.09s/it]Analysing Smooth Quantization Error(Phrase 1):  46%|████▌     | 6/13 [00:06<00:07,  1.04s/it]Analysing Smooth Quantization Error(Phrase 1):  54%|█████▍    | 7/13 [00:07<00:06,  1.05s/it]Analysing Smooth Quantization Error(Phrase 1):  62%|██████▏   | 8/13 [00:08<00:05,  1.02s/it]Analysing Smooth Quantization Error(Phrase 1):  69%|██████▉   | 9/13 [00:09<00:03,  1.04it/s]Analysing Smooth Quantization Error(Phrase 1):  77%|███████▋  | 10/13 [00:10<00:02,  1.07it/s]Analysing Smooth Quantization Error(Phrase 1):  85%|████████▍ | 11/13 [00:11<00:01,  1.08it/s]Analysing Smooth Quantization Error(Phrase 1):  92%|█████████▏| 12/13 [00:12<00:00,  1.09it/s]Analysing Smooth Quantization Error(Phrase 1): 100%|██████████| 13/13 [00:12<00:00,  1.09it/s]Analysing Smooth Quantization Error(Phrase 1): 100%|██████████| 13/13 [00:12<00:00,  1.00it/s]
-Get Outlier Progress:   0%|          | 0/13 [00:00<?, ?it/s]Get Outlier Progress:   8%|▊         | 1/13 [00:02<00:25,  2.15s/it]Get Outlier Progress:  15%|█▌        | 2/13 [00:04<00:22,  2.02s/it]Get Outlier Progress:  23%|██▎       | 3/13 [00:05<00:19,  1.92s/it]Get Outlier Progress:  31%|███       | 4/13 [00:07<00:16,  1.89s/it]Get Outlier Progress:  38%|███▊      | 5/13 [00:09<00:14,  1.86s/it]Get Outlier Progress:  46%|████▌     | 6/13 [00:11<00:12,  1.83s/it]Get Outlier Progress:  54%|█████▍    | 7/13 [00:13<00:10,  1.81s/it]Get Outlier Progress:  62%|██████▏   | 8/13 [00:14<00:08,  1.76s/it]Get Outlier Progress:  69%|██████▉   | 9/13 [00:16<00:07,  1.79s/it]Get Outlier Progress:  77%|███████▋  | 10/13 [00:18<00:05,  1.72s/it]Get Outlier Progress:  85%|████████▍ | 11/13 [00:19<00:03,  1.65s/it]Get Outlier Progress:  92%|█████████▏| 12/13 [00:21<00:01,  1.58s/it]Get Outlier Progress: 100%|██████████| 13/13 [00:22<00:00,  1.52s/it]Get Outlier Progress: 100%|██████████| 13/13 [00:22<00:00,  1.73s/it]
+Analysing Smooth Quantization Error(Phrase 1):   0%|          | 0/13 [00:00<?, ?it/s]Analysing Smooth Quantization Error(Phrase 1):   8%|▊         | 1/13 [00:00<00:06,  1.80it/s]Analysing Smooth Quantization Error(Phrase 1):  15%|█▌        | 2/13 [00:01<00:06,  1.74it/s]Analysing Smooth Quantization Error(Phrase 1):  23%|██▎       | 3/13 [00:01<00:05,  1.76it/s]Analysing Smooth Quantization Error(Phrase 1):  31%|███       | 4/13 [00:02<00:05,  1.74it/s]Analysing Smooth Quantization Error(Phrase 1):  38%|███▊      | 5/13 [00:02<00:04,  1.75it/s]Analysing Smooth Quantization Error(Phrase 1):  46%|████▌     | 6/13 [00:03<00:04,  1.75it/s]Analysing Smooth Quantization Error(Phrase 1):  54%|█████▍    | 7/13 [00:04<00:03,  1.73it/s]Analysing Smooth Quantization Error(Phrase 1):  62%|██████▏   | 8/13 [00:04<00:02,  1.74it/s]Analysing Smooth Quantization Error(Phrase 1):  69%|██████▉   | 9/13 [00:05<00:02,  1.72it/s]Analysing Smooth Quantization Error(Phrase 1):  77%|███████▋  | 10/13 [00:05<00:01,  1.73it/s]Analysing Smooth Quantization Error(Phrase 1):  85%|████████▍ | 11/13 [00:06<00:01,  1.75it/s]Analysing Smooth Quantization Error(Phrase 1):  92%|█████████▏| 12/13 [00:06<00:00,  1.76it/s]Analysing Smooth Quantization Error(Phrase 1): 100%|██████████| 13/13 [00:07<00:00,  1.76it/s]Analysing Smooth Quantization Error(Phrase 1): 100%|██████████| 13/13 [00:07<00:00,  1.75it/s]
+Get Outlier Progress:   0%|          | 0/13 [00:00<?, ?it/s]Get Outlier Progress:   8%|▊         | 1/13 [00:01<00:12,  1.00s/it]Get Outlier Progress:  15%|█▌        | 2/13 [00:02<00:11,  1.00s/it]Get Outlier Progress:  23%|██▎       | 3/13 [00:02<00:09,  1.01it/s]Get Outlier Progress:  31%|███       | 4/13 [00:03<00:08,  1.01it/s]Get Outlier Progress:  38%|███▊      | 5/13 [00:04<00:07,  1.01it/s]Get Outlier Progress:  46%|████▌     | 6/13 [00:05<00:06,  1.02it/s]Get Outlier Progress:  54%|█████▍    | 7/13 [00:06<00:05,  1.01it/s]Get Outlier Progress:  62%|██████▏   | 8/13 [00:07<00:04,  1.02it/s]Get Outlier Progress:  69%|██████▉   | 9/13 [00:08<00:03,  1.02it/s]Get Outlier Progress:  77%|███████▋  | 10/13 [00:09<00:02,  1.01it/s]Get Outlier Progress:  85%|████████▍ | 11/13 [00:10<00:01,  1.01it/s]Get Outlier Progress:  92%|█████████▏| 12/13 [00:11<00:00,  1.02it/s]Get Outlier Progress: 100%|██████████| 13/13 [00:12<00:00,  1.02it/s]Get Outlier Progress: 100%|██████████| 13/13 [00:12<00:00,  1.01it/s]
 [Info][smooth quant] op conatains outlier: /Conv ratio(max/mean): 5.725950011143605
 [Info][smooth quant] op conatains outlier: /Relu ratio(max/mean): 6.497471826866826
 [Info][smooth quant] op conatains outlier: /BatchNormalization ratio(max/mean): 9.27682486615282
@@ -584,10 +584,10 @@ Transformer optimize level: 0
 [Info][smooth quant] op conatains outlier: /Relu_31 ratio(max/mean): 5.946164430243247
 [Info][smooth quant] op conatains outlier: /Conv_29 ratio(max/mean): 7.1055029635004905
 [Info][smooth quant] op conatains outlier: /Conv_30 ratio(max/mean): 5.760807186284873
-Analysing Smooth Quantization Error(Phrase 2):   0%|          | 0/13 [00:00<?, ?it/s]Analysing Smooth Quantization Error(Phrase 2):   8%|▊         | 1/13 [00:00<00:09,  1.30it/s]Analysing Smooth Quantization Error(Phrase 2):  15%|█▌        | 2/13 [00:01<00:08,  1.24it/s]Analysing Smooth Quantization Error(Phrase 2):  23%|██▎       | 3/13 [00:02<00:08,  1.23it/s]Analysing Smooth Quantization Error(Phrase 2):  31%|███       | 4/13 [00:03<00:07,  1.18it/s]Analysing Smooth Quantization Error(Phrase 2):  38%|███▊      | 5/13 [00:04<00:06,  1.17it/s]Analysing Smooth Quantization Error(Phrase 2):  46%|████▌     | 6/13 [00:05<00:05,  1.19it/s]Analysing Smooth Quantization Error(Phrase 2):  54%|█████▍    | 7/13 [00:05<00:05,  1.18it/s]Analysing Smooth Quantization Error(Phrase 2):  62%|██████▏   | 8/13 [00:06<00:04,  1.20it/s]Analysing Smooth Quantization Error(Phrase 2):  69%|██████▉   | 9/13 [00:07<00:03,  1.19it/s]Analysing Smooth Quantization Error(Phrase 2):  77%|███████▋  | 10/13 [00:08<00:02,  1.19it/s]Analysing Smooth Quantization Error(Phrase 2):  85%|████████▍ | 11/13 [00:09<00:01,  1.19it/s]Analysing Smooth Quantization Error(Phrase 2):  92%|█████████▏| 12/13 [00:10<00:00,  1.19it/s]Analysing Smooth Quantization Error(Phrase 2): 100%|██████████| 13/13 [00:10<00:00,  1.21it/s]Analysing Smooth Quantization Error(Phrase 2): 100%|██████████| 13/13 [00:10<00:00,  1.20it/s]
-[01:14:47] AX Set Float Op Table Pass Running ...         
-[01:14:47] AX Outlier Recode Pass Running ...             
-Get Outlier Progress:   0%|          | 0/13 [00:00<?, ?it/s]Get Outlier Progress:   8%|▊         | 1/13 [00:01<00:18,  1.56s/it]Get Outlier Progress:  15%|█▌        | 2/13 [00:02<00:16,  1.47s/it]Get Outlier Progress:  23%|██▎       | 3/13 [00:04<00:14,  1.48s/it]Get Outlier Progress:  31%|███       | 4/13 [00:05<00:13,  1.48s/it]Get Outlier Progress:  38%|███▊      | 5/13 [00:07<00:11,  1.47s/it]Get Outlier Progress:  46%|████▌     | 6/13 [00:08<00:09,  1.37s/it]Get Outlier Progress:  54%|█████▍    | 7/13 [00:09<00:07,  1.29s/it]Get Outlier Progress:  62%|██████▏   | 8/13 [00:10<00:06,  1.26s/it]Get Outlier Progress:  69%|██████▉   | 9/13 [00:12<00:04,  1.22s/it]Get Outlier Progress:  77%|███████▋  | 10/13 [00:13<00:03,  1.18s/it]Get Outlier Progress:  85%|████████▍ | 11/13 [00:14<00:02,  1.16s/it]Get Outlier Progress:  92%|█████████▏| 12/13 [00:16<00:01,  1.35s/it]Get Outlier Progress: 100%|██████████| 13/13 [00:17<00:00,  1.39s/it]Get Outlier Progress: 100%|██████████| 13/13 [00:17<00:00,  1.34s/it]
+Analysing Smooth Quantization Error(Phrase 2):   0%|          | 0/13 [00:00<?, ?it/s]Analysing Smooth Quantization Error(Phrase 2):   8%|▊         | 1/13 [00:00<00:07,  1.61it/s]Analysing Smooth Quantization Error(Phrase 2):  15%|█▌        | 2/13 [00:01<00:06,  1.72it/s]Analysing Smooth Quantization Error(Phrase 2):  23%|██▎       | 3/13 [00:01<00:05,  1.74it/s]Analysing Smooth Quantization Error(Phrase 2):  31%|███       | 4/13 [00:02<00:05,  1.76it/s]Analysing Smooth Quantization Error(Phrase 2):  38%|███▊      | 5/13 [00:02<00:04,  1.78it/s]Analysing Smooth Quantization Error(Phrase 2):  46%|████▌     | 6/13 [00:03<00:03,  1.79it/s]Analysing Smooth Quantization Error(Phrase 2):  54%|█████▍    | 7/13 [00:03<00:03,  1.78it/s]Analysing Smooth Quantization Error(Phrase 2):  62%|██████▏   | 8/13 [00:04<00:02,  1.79it/s]Analysing Smooth Quantization Error(Phrase 2):  69%|██████▉   | 9/13 [00:05<00:02,  1.79it/s]Analysing Smooth Quantization Error(Phrase 2):  77%|███████▋  | 10/13 [00:05<00:01,  1.79it/s]Analysing Smooth Quantization Error(Phrase 2):  85%|████████▍ | 11/13 [00:06<00:01,  1.80it/s]Analysing Smooth Quantization Error(Phrase 2):  92%|█████████▏| 12/13 [00:06<00:00,  1.80it/s]Analysing Smooth Quantization Error(Phrase 2): 100%|██████████| 13/13 [00:07<00:00,  1.78it/s]Analysing Smooth Quantization Error(Phrase 2): 100%|██████████| 13/13 [00:07<00:00,  1.78it/s]
+[18:53:36] AX Set Float Op Table Pass Running ...         
+[18:53:36] AX Outlier Recode Pass Running ...             
+Get Outlier Progress:   0%|          | 0/13 [00:00<?, ?it/s]Get Outlier Progress:   8%|▊         | 1/13 [00:00<00:11,  1.01it/s]Get Outlier Progress:  15%|█▌        | 2/13 [00:01<00:10,  1.03it/s]Get Outlier Progress:  23%|██▎       | 3/13 [00:02<00:09,  1.01it/s]Get Outlier Progress:  31%|███       | 4/13 [00:03<00:08,  1.02it/s]Get Outlier Progress:  38%|███▊      | 5/13 [00:04<00:07,  1.02it/s]Get Outlier Progress:  46%|████▌     | 6/13 [00:05<00:06,  1.02it/s]Get Outlier Progress:  54%|█████▍    | 7/13 [00:06<00:05,  1.02it/s]Get Outlier Progress:  62%|██████▏   | 8/13 [00:07<00:04,  1.01it/s]Get Outlier Progress:  69%|██████▉   | 9/13 [00:08<00:03,  1.01it/s]Get Outlier Progress:  77%|███████▋  | 10/13 [00:09<00:02,  1.02it/s]Get Outlier Progress:  85%|████████▍ | 11/13 [00:10<00:01,  1.02it/s]Get Outlier Progress:  92%|█████████▏| 12/13 [00:12<00:01,  1.06s/it]Get Outlier Progress: 100%|██████████| 13/13 [00:13<00:00,  1.04s/it]Get Outlier Progress: 100%|██████████| 13/13 [00:13<00:00,  1.00s/it]
 
 
     Ratio of outliers in tensor【 level=Log(Max_Pertensor/Max_Perchannel) 】    
@@ -646,21 +646,21 @@ Transformer optimize level: 0
 ├────────────┼────────────┼────────────┼────────────┼─────────────┼────────────┤
 │ /Conv_30_… │ 0.0        │ 0.1247106… │ 0.0002893… │ 0.0         │ 0.0        │
 └────────────┴────────────┴────────────┴────────────┴─────────────┴────────────┘
-[01:15:05] AX Set MixPrecision Pass Running ...           
-[01:15:05] AX Set LN Quant dtype Quant Pass Running ...   
-[01:15:05] AX Refine Operation Config Pass Running ...    
-[01:15:06] AX Tanh Operation Format Pass Running ...      
-[01:15:06] AX Confused Op Refine Pass Running ...         
-[01:15:06] AX Quantization Fusion Pass Running ...        
-[01:15:06] AX Quantization Simplify Pass Running ...      
-[01:15:06] AX Parameter Quantization Pass Running ...     
-[01:15:10] AX Runtime Calibration Pass Running ...        
-Calibration Progress(Phase 1):   0%|          | 0/13 [00:00<?, ?it/s]Calibration Progress(Phase 1):   8%|▊         | 1/13 [00:01<00:18,  1.52s/it]Calibration Progress(Phase 1):  15%|█▌        | 2/13 [00:02<00:16,  1.46s/it]Calibration Progress(Phase 1):  23%|██▎       | 3/13 [00:04<00:14,  1.41s/it]Calibration Progress(Phase 1):  31%|███       | 4/13 [00:05<00:12,  1.40s/it]Calibration Progress(Phase 1):  38%|███▊      | 5/13 [00:07<00:11,  1.41s/it]Calibration Progress(Phase 1):  46%|████▌     | 6/13 [00:08<00:09,  1.41s/it]Calibration Progress(Phase 1):  54%|█████▍    | 7/13 [00:09<00:08,  1.40s/it]Calibration Progress(Phase 1):  62%|██████▏   | 8/13 [00:11<00:06,  1.39s/it]Calibration Progress(Phase 1):  69%|██████▉   | 9/13 [00:12<00:05,  1.38s/it]Calibration Progress(Phase 1):  77%|███████▋  | 10/13 [00:13<00:04,  1.37s/it]Calibration Progress(Phase 1):  85%|████████▍ | 11/13 [00:15<00:02,  1.36s/it]Calibration Progress(Phase 1):  92%|█████████▏| 12/13 [00:16<00:01,  1.36s/it]Calibration Progress(Phase 1): 100%|██████████| 13/13 [00:17<00:00,  1.35s/it]Calibration Progress(Phase 1): 100%|██████████| 13/13 [00:17<00:00,  1.38s/it]
-[01:15:28] AX Quantization Alignment Pass Running ...     
-[01:15:28] AX Refine Int Parameter Pass Running ...       
-[01:15:29] AX Refine Scale Pass Running ...               
-[01:15:29] AX Passive Parameter Quantization Running ...  
-[01:15:29] AX Parameter Baking Pass Running ...           
+[18:53:50] AX Set MixPrecision Pass Running ...           
+[18:53:50] AX Set LN Quant dtype Quant Pass Running ...   
+[18:53:50] AX Refine Operation Config Pass Running ...    
+[18:53:50] AX Tanh Operation Format Pass Running ...      
+[18:53:50] AX Confused Op Refine Pass Running ...         
+[18:53:50] AX Quantization Fusion Pass Running ...        
+[18:53:50] AX Quantization Simplify Pass Running ...      
+[18:53:50] AX Parameter Quantization Pass Running ...     
+[18:53:53] AX Runtime Calibration Pass Running ...        
+Calibration Progress(Phase 1):   0%|          | 0/13 [00:00<?, ?it/s]Calibration Progress(Phase 1):   8%|▊         | 1/13 [00:01<00:16,  1.35s/it]Calibration Progress(Phase 1):  15%|█▌        | 2/13 [00:02<00:14,  1.29s/it]Calibration Progress(Phase 1):  23%|██▎       | 3/13 [00:03<00:12,  1.27s/it]Calibration Progress(Phase 1):  31%|███       | 4/13 [00:05<00:11,  1.26s/it]Calibration Progress(Phase 1):  38%|███▊      | 5/13 [00:06<00:10,  1.26s/it]Calibration Progress(Phase 1):  46%|████▌     | 6/13 [00:07<00:08,  1.26s/it]Calibration Progress(Phase 1):  54%|█████▍    | 7/13 [00:08<00:07,  1.26s/it]Calibration Progress(Phase 1):  62%|██████▏   | 8/13 [00:10<00:06,  1.25s/it]Calibration Progress(Phase 1):  69%|██████▉   | 9/13 [00:11<00:04,  1.25s/it]Calibration Progress(Phase 1):  77%|███████▋  | 10/13 [00:12<00:03,  1.25s/it]Calibration Progress(Phase 1):  85%|████████▍ | 11/13 [00:13<00:02,  1.26s/it]Calibration Progress(Phase 1):  92%|█████████▏| 12/13 [00:15<00:01,  1.25s/it]Calibration Progress(Phase 1): 100%|██████████| 13/13 [00:16<00:00,  1.25s/it]Calibration Progress(Phase 1): 100%|██████████| 13/13 [00:16<00:00,  1.26s/it]
+[18:54:10] AX Quantization Alignment Pass Running ...     
+[18:54:10] AX Refine Int Parameter Pass Running ...       
+[18:54:11] AX Refine Scale Pass Running ...               
+[18:54:11] AX Passive Parameter Quantization Running ...  
+[18:54:11] AX Parameter Baking Pass Running ...           
 --------- Network Snapshot ---------
 Num of Op:                    [222]
 Num of Quantized Op:          [219]
@@ -1371,28 +1371,28 @@ Building native ━━━━━━━━━━━━━━━━━━━━━�
 │ stats_… │ AxDequa… │ stats   │   (1,    │ FP32  │  FP32  │ 0.99989 │ 0.00118 │
 │         │          │         │  6912)   │       │        │         │         │
 └─────────┴──────────┴─────────┴──────────┴───────┴────────┴─────────┴─────────┘
-2026-12-18 01:15:40.708 | INFO     | axnn.yamain.command.precision_analysis:quant_precision_analysis:404 - save precision analysis table to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/spk_body/quant/debug/precision_analysis_table.txt]
-2026-12-18 01:15:40.712 | INFO     | axnn.yamain.command.precision_analysis:quant_precision_analysis:412 - save precision analysis graph to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/spk_body/quant/debug/precision_analysis.mmd]
+2026-12-17 18:54:21.311 | INFO     | axnn.yamain.command.precision_analysis:quant_precision_analysis:404 - save precision analysis table to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/spk_body/quant/debug/precision_analysis_table.txt]
+2026-12-17 18:54:21.315 | INFO     | axnn.yamain.command.precision_analysis:quant_precision_analysis:412 - save precision analysis graph to [/ai_data/AX615/hy/workspace/TTS_Train/TTS_quant/quant/Hojo-TTS-Light-V2.AXERA/compile/work/spk_body/quant/debug/precision_analysis.mmd]
 Building native ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00
-2026-12-18 01:15:40.882 | INFO     | axnn.yamain.command.build:compile_ptq_model:1169 - group 0 compiler transformation
-2026-12-18 01:15:40.884 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [stats]
-2026-12-18 01:15:40.886 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: logmel, float32, (1, 80, 801)
-2026-12-18 01:15:40.886 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: mask, float32, (1, 1, 801)
-2026-12-18 01:15:41.186 | INFO     | axnn.yamain.command.build:compile_ptq_model:1190 - group 0 QuantAxModel macs: 37,575,538,848
-2026-12-18 01:15:41.315 | INFO     | axnn.yamain.command.build:compile_ptq_model:1325 - subgraph [0], group: 0, type: GraphType.NPU
-2026-12-18 01:15:41.315 | INFO     | axnn.yamain.compiler.npu_backend_compiler:compile:207 - compile npu subgraph [0]
-tiling op...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 280/280 0:00:19
+2026-12-17 18:54:21.461 | INFO     | axnn.yamain.command.build:compile_ptq_model:1169 - group 0 compiler transformation
+2026-12-17 18:54:21.462 | WARNING  | axnn.yamain.command.load_model:post_process:632 - postprocess tensor [stats]
+2026-12-17 18:54:21.464 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: logmel, float32, (1, 80, 801)
+2026-12-17 18:54:21.464 | INFO     | axnn.yamain.command.load_model:ir_compiler_transformation:827 - use quant data as gt input: mask, float32, (1, 1, 801)
+2026-12-17 18:54:21.721 | INFO     | axnn.yamain.command.build:compile_ptq_model:1190 - group 0 QuantAxModel macs: 37,575,538,848
+2026-12-17 18:54:21.837 | INFO     | axnn.yamain.command.build:compile_ptq_model:1325 - subgraph [0], group: 0, type: GraphType.NPU
+2026-12-17 18:54:21.837 | INFO     | axnn.yamain.compiler.npu_backend_compiler:compile:207 - compile npu subgraph [0]
+tiling op...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 330/330 0:00:10
 new_ddr_tensor = []
-build op serially...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 968/968 0:00:28
-build op...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1426/1426 0:00:00
-add ddr swap...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6917/6917 0:00:07
-calc input dependencies...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9649/9649 0:00:03
-calc output dependencies...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9649/9649 0:00:04
-assign eu heuristic   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9649/9649 0:00:01
-assign eu onepass   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9649/9649 0:00:00
-assign eu greedy   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9649/9649 0:00:00
-2026-12-18 01:16:52.540 | INFO     | axnn.yasched.test_onepass:results2model_gen:3380 - clear job deps
-2026-12-18 01:16:52.540 | INFO     | axnn.yasched.test_onepass:results2model_gen:3381 - max_cycle = 19,280,072
-build jobs   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9649/9649 0:00:08
-2026-12-18 01:17:03.925 | INFO     | axnn.yamain.compiler.npu_backend_compiler:compile:318 - assemble model [0] [subgraph_npu_0] b1
-2026-12-18 01:17:22.384 | INFO     | axnn.yamain.command.build:compile_ptq_model:1372 - fuse 1 subgraph(s)
+build op serially...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2939/2939 0:00:45
+build op...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3767/3767 0:00:00
+add ddr swap...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13118/13118 0:00:29
+calc input dependencies...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17947/17947 0:00:06
+calc output dependencies...   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17947/17947 0:00:09
+assign eu heuristic   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17947/17947 0:00:01
+assign eu onepass   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17947/17947 0:00:00
+assign eu greedy   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17947/17947 0:00:00
+2026-12-17 18:56:14.808 | INFO     | axnn.yasched.test_onepass:results2model_gen:3380 - clear job deps
+2026-12-17 18:56:14.808 | INFO     | axnn.yasched.test_onepass:results2model_gen:3381 - max_cycle = 59,130,535
+build jobs   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17947/17947 0:00:15
+2026-12-17 18:56:33.533 | INFO     | axnn.yamain.compiler.npu_backend_compiler:compile:318 - assemble model [0] [subgraph_npu_0] b1
+2026-12-17 18:57:03.329 | INFO     | axnn.yamain.command.build:compile_ptq_model:1372 - fuse 1 subgraph(s)

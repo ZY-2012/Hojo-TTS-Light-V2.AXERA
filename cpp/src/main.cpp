@@ -323,9 +323,10 @@ int main(int argc, char** argv) {
         struct stat stt;
         if (stat(args.reference.c_str(), &stt) == 0) {
             char key[512];
-            std::snprintf(key, sizeof(key), "%s_%lld_%lld_norm%d_v3",
-                          args.reference.c_str(), (long long)stt.st_size,
-                          (long long)stt.st_mtime, args.normalize_ref ? 1 : 0);
+            std::snprintf(key, sizeof(key), "%s_%s_%lld_%lld_norm%d_v3",
+                          args.model_dir.c_str(), args.reference.c_str(),
+                          (long long)stt.st_size, (long long)stt.st_mtime,
+                          args.normalize_ref ? 1 : 0);
             cache_file = args.ref_cache + "/" + std::to_string(std::hash<std::string>{}(key)) + ".ref";
         }
     }

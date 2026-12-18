@@ -20,3 +20,4 @@ samples/listen_host/
 samples/listen_host_old_1step/
 samples/reference_*_old.wav
 samples/reference_zh_norm.wav
+models_npu3/*.axmodel

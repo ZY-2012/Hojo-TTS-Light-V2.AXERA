@@ -1,6 +1,6 @@
 # Hojo-TTS-Light-V2.AXERA C++ runtime (AX650)
 
-纯 C++（AX_ENGINE + STL）实现完整 TTS 链路，不依赖 Python/numpy；全部 9 个 axmodel 编译为 NPU3：
+纯 C++（AX_ENGINE + STL）实现完整 TTS 链路，不依赖 Python/numpy；默认全部 9 个 axmodel 编译为 NPU1，另提供 `models_npu3/` 全 NPU3 版本（`--npu3` 或 `--model-dir models_npu3` 切换）：
 
 ```
 参考 wav ─ audio_vae_encode ─┐
@@ -61,20 +61,23 @@ export LD_LIBRARY_PATH=/soc/lib:$LD_LIBRARY_PATH
 ## 参考特征缓存
 
 同一参考 wav 第一次运行后会写入 `cache/ref/<hash>.ref`（n_lat + latent + speaker），
-下次跳过 `audio_vae_encode`（约 224 ms）与 `spk_body`（约 92 ms，含 logmel）；
-缓存 key 包含归一化开关与 schema 版本（模型更新后自动失效）；文件写入放在计时结束之后，不污染首个音频时延。
+下次跳过 `audio_vae_encode`（约 464 ms）与 `spk_body`（约 132 ms，含 logmel）；
+缓存 key 包含模型目录、归一化开关与 schema 版本（切换 NPU1/NPU3 或模型更新后自动失效）；文件写入放在计时结束之后，不污染首个音频时延。
 
-## 板端实测（AX650N，`10.126.29.50`，全部 NPU3，4-step + 参考归一化 + 干净参考，缓存命中）
+## 板端实测（AX650N，`10.126.29.50`，默认全 NPU1，4-step + 参考归一化 + 干净参考，缓存命中）
 
 | 用例 | 音频 | TTFT（首 latent） | TTFA（首音频） | 总耗时（非流式） | 总耗时（流式） | RTF |
 |---|---:|---:|---:|---:|---:|---:|
-| zh_default | 3.44 s | 0.041 s | 0.047 s | 1.124 s | 1.213 s | 0.324–0.325 |
-| en_default | 3.28 s | 0.040 s | 0.047 s | 1.082 s | 1.106 s | 0.325–0.327 |
-| zh_long | 9.68 s | 0.048 s | 0.055 s | 3.471 s | 3.498 s | 0.357 |
-| en_long | 6.32 s | 0.049 s | 0.055 s | 2.284 s | 2.309 s | 0.359 |
-| zh_other | 5.76 s | 0.048 s | 0.054 s | 2.077 s | 2.113 s | 0.358–0.360 |
+| zh_default | 3.44 s | 0.065 s | 0.075 s | 1.468 s | 1.472 s | 0.409 |
+| en_default | 3.28 s | 0.065 s | 0.075 s | 1.355 s | 1.392 s | 0.410–0.412 |
+| zh_long | 9.68 s | 0.074 s | 0.084 s | 4.736 s | 4.785 s | 0.487–0.488 |
+| en_long | 6.32 s | 0.074 s | 0.083 s | 3.101 s | 3.167 s | 0.488–0.490 |
+| zh_other | 5.12 s | 0.074 s | 0.084 s | 2.537 s | 2.571 s | 0.493–0.494 |
 
-首次参考编码（不命中缓存）：zh cold 总耗时 1.605 s，en cold 1.512 s
-（含 `ref_vae` 224 ms、`speaker` 92 ms）。1-step 回退
-（`--diffusion-steps 1`）中文 warm 总耗时 0.719 s、RTF 0.211。
+- 首次参考编码（不命中缓存）：zh 约 2.2 s、en 约 2.1 s（含 `ref_vae` 464 ms、`speaker` 132 ms）。
+- 1-step 回退（`--diffusion-steps 1`）：中文 warm 总耗时 1.025 s、RTF 0.292。
+- 全 NPU3 对比（`--npu3`，同配置）：zh_default 1.213 s / RTF 0.324、en_default 1.106 s / 0.325、
+  zh_long 3.498 s / 0.357、en_long 2.309 s / 0.359、zh_other 2.113 s / 0.360；
+  TTFT 0.040–0.049 s，TTFA 0.047–0.055 s。
+
 完整日志见 `reports/board_bench_cpp.log`、`reports/board_samples_cpp.log`。
